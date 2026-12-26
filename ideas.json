@@ -1,6 +1,73 @@
 {
   "ideas": [
     {
+      "postid": 2136672703889482144,
+      "title": "UCI Aldrich Park 滑板游戏：可在浏览器完整运行的新版本",
+      "who": "@kumarpranav",
+      "llm": "用 Claude Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者发布了 UCI Aldrich Park 滑板游戏的新版本，并说明它仍然完全在浏览器中运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/kumarpranav/status/2136672703889482144",
+      "play_url": "https://skate.kumarpranav.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136672661594050560/vid/avc1/1920x1080/lnpiB4waaKDRX3cz.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:57:24.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136658278826590635,
+      "title": "只用圆顶球场空调操作争夺日本第一的游戏",
+      "who": "@20rakichi01",
+      "llm": "用 Google 的 AI「Gemini」制作",
+      "models": [
+        "Gemini"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "玩法限定为操作圆顶球场的空调，以此目标争夺日本第一。",
+      "hype_note": null,
+      "post_url": "https://x.com/20rakichi01/status/2136658278826590635",
+      "play_url": "https://rakichi668.github.io/domerun-maker/",
+      "media_url": "https://pbs.twimg.com/media/HaXVaRKbMAA_t8H.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:00:05.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136647521493795150,
+      "title": "受头文字D、午夜俱乐部和极限竞速启发的开放世界竞速游戏",
+      "who": "@krishhgg",
+      "llm": "用 opus 5.6 和 6.3 astra 在 35 小时内做成",
+      "models": [
+        "opus 5.6",
+        "6.3 astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可在樱花下漂移、穿过茶田、爬上积雪山路，夜里进入霓虹城市；有包括黎明雾和暴雨在内的八种天气与时段，并有偏 JDM 风格的车。作者称开源且可直接在浏览器玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/krishhgg/status/2136647521493795150",
+      "play_url": "https://initial-midnight.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136646344513290240/vid/avc1/1152x648/BR9G7L_B3RsjxyVL.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T02:17:20.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
       "postid": 2136624015301087307,
       "title": "舒适风格的匹克球：Opus 5.6、Blender 和 Three.js 做成",
       "who": "@jhello26",
@@ -93,6 +160,33 @@
       "_generated_at": "2026-12-26T01:12:00Z"
     },
     {
+      "postid": 2136608130482201047,
+      "title": "Opus 5.6 制作的反重力竞速游戏",
+      "who": "@kian_xyz",
+      "llm": "让 Opus 5.6 做了一款反重力竞速游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "fal mcp",
+        "Blender",
+        "Three.js",
+        "WebGPU"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Claude 编写物理、对手 AI 和在线对战，fal mcp 生成飞船、美术、音乐和语音；城市在 Blender 中搭建，灵感来自《阿基拉》。",
+      "hype_note": null,
+      "post_url": "https://x.com/kian_xyz/status/2136608130482201047",
+      "play_url": "https://kaido-9.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136607949334208512/vid/avc1/1280x720/Drwx5ciFAMojxDbu.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:40:49.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
       "postid": 2136607349523767486,
       "title": "三维摩托艇：大浪、实时水面和跳跃",
       "who": "@motionsitesai",
@@ -135,6 +229,31 @@
       "posted_at": "2026-12-25T23:00:00Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136597205540810774,
+      "title": "QWERTIES：把键盘当作控制器的机器人滑行游戏",
+      "who": "@opdgame",
+      "llm": "用 Opus 5.6 做了一款发生在键盘上的游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "threejs",
+        "VerseZero"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不打字，用手指在键帽上拖动，小机器人就跟着滑行；可在同一键盘上最多 4 人各用一根手指，或在线与朋友玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/opdgame/status/2136597205540810774",
+      "play_url": "https://versezero.com/games/qwerties",
+      "media_url": "https://video.twimg.com/amplify_video/2136596545634197504/vid/avc1/3840x2160/EwPH_vqW46bwdtAv.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T22:57:24.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
     },
     {
       "postid": 2136586503178592306,
@@ -181,6 +300,122 @@
       "_generated_at": "2026-12-26T01:12:00Z"
     },
     {
+      "postid": 2136512584153260171,
+      "title": "Super Era Humanoid Weapon：用圣诞树当武器、保护圣诞老人的机甲圣诞特别篇",
+      "who": "@pv_moss",
+      "llm": "花两天用 GPT-6.3 Astra 为机甲游戏制作圣诞特别篇",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "限时圣诞战场的任务是保护圣诞老人和礼物，玩家驾驶机甲，武器是一棵圣诞树；作者说这台机甲十年前只存在于自己的科幻漫画里，目前排行榜有 100 名玩家。",
+      "hype_note": null,
+      "post_url": "https://x.com/pv_moss/status/2136512584153260171",
+      "play_url": "https://super.firesilicon.com/arena",
+      "media_url": "https://video.twimg.com/amplify_video/2136512165905682432/vid/avc1/1920x1080/H8mRnthqo4pKVvAY.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:21:09.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136495576459997635,
+      "title": "ユキダルマーケット：滚雪球比谁堆出更大雪人的 3D 浏览器对战游戏",
+      "who": "@kazu88es",
+      "llm": "配合圣诞，用 AI 做的 3D 浏览器游戏",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "在线对战中滚动雪球，比谁堆出最大的雪人；无需注册，手机和电脑都能直接玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/kazu88es/status/2136495576459997635",
+      "play_url": "https://snowmarket.pages.dev/",
+      "media_url": "https://pbs.twimg.com/media/HaZbYTGXYAADCy1.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T16:13:34.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136489962778566744,
+      "title": "八人一蟹：八人各控制一条蟹腿的协作游戏",
+      "who": "@frog_tadano",
+      "llm": "从企划到公开都由 Claude Opus 5.6 完成",
+      "models": [
+        "Claude Opus 5.6",
+        "GPT"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "八个人各控制螃蟹的一条腿，有人节奏错开就会摔倒；后期厨房会追来，掉进锅里会变大，改由厨师逃跑。单人只需两个按钮，也可把链接发给朋友最多 8 人一起玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/frog_tadano/status/2136489962778566744",
+      "play_url": "https://apps.junno.dev/x/kani/",
+      "media_url": "https://video.twimg.com/ext_tw_video/2136489909305344000/pu/vid/avc1/1080x1350/Tr39vLjA7tB9N0dc.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:51:15.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136478641848463818,
+      "title": "Claude Opus 5.6 与 Higgsfield MCP 制作的可玩滑板游戏",
+      "who": "@higgsfield_ai",
+      "llm": "用 Claude Opus 5.6 和 Higgsfield MCP 制作了可玩的滑板游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Higgsfield MCP",
+        "Three.js",
+        "WebGPU"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Claude 负责游戏逻辑、移动物理和技巧系统，Higgsfield MCP 生成角色、贴图和环境资产，Three.js 与 WebGPU 在浏览器中运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/higgsfield_ai/status/2136478641848463818",
+      "play_url": "https://downhill-sf.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2136477077704454144/vid/avc1/1920x1080/kIOtQ2AScqMZOnAU.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:06:16.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136477603162648771,
+      "title": "绕地球扔球、砸中自己后脑勺的浏览器游戏",
+      "who": "@mkeremturhan",
+      "llm": "让 Claude Opus 5.6 在作者睡觉时自己决定做什么",
+      "models": [
+        "Claude Opus 5.6",
+        "Sonnet 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称模型从 42 个想法里选出这个玩法：把球绕整个地球扔出去，打中自己的后脑勺；可用鼠标、手指或方向键转向，并要躲开一头牛。",
+      "hype_note": "主帖说让模型在作者睡觉时自由发挥，作者回复则说全程约 5 小时，前 3 小时在睡觉，之后给过一些反馈。",
+      "post_url": "https://x.com/mkeremturhan/status/2136477603162648771",
+      "play_url": "https://kerem-turhan.github.io/back-of-the-head/",
+      "media_url": "https://video.twimg.com/amplify_video/2136477243782156289/vid/avc1/1920x1080/J6HtpExhZr2FSYQH.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:02:09.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
       "postid": 2136465732909281480,
       "title": "悬崖自行车：按住旋转，松手时机不对就坠毁",
       "who": "@HosamAPK",
@@ -223,9 +458,130 @@
       "posted_at": "2026-12-25T14:11:29Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136449641919201743,
+      "title": "お菓子の森と小さな住人たち：敲碎水晶、建造糖果屋的 3D 游戏",
+      "who": "@maiwai1168",
+      "llm": "与 Claude Opus5.6 一起制作",
+      "models": [
+        "Claude Opus5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "玩法是敲碎水晶、赶走哥布林并建造糖果屋；坐上火车还能遇到夕阳下的海盗船。免费、无需登录、无广告。",
+      "hype_note": null,
+      "post_url": "https://x.com/maiwai1168/status/2136449641919201743",
+      "play_url": "https://osenbeiandtea.github.io/sugarwood-hollow/",
+      "media_url": "https://video.twimg.com/amplify_video/2136448983593832448/vid/avc1/1080x1920/SQc4xB3HkKBfq_SQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:11:02.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136443090978091293,
+      "title": "Midnight Circuit：霓虹城市里的 3D 赛车游戏",
+      "who": "@ManuAGI01",
+      "llm": "用 Claude Opus 5.6 做了一款 3D 赛车游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js",
+        "Sculta",
+        "Three Roads",
+        "Rapier",
+        "Yuka",
+        "Postprocessing",
+        "Three.js DevTools MCP",
+        "Playwright CLI",
+        "Claude Code",
+        "Google Antigravity"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从灰色路面上的黄色方块起步，做成有霓虹城市、物理碰撞和 3 名驾驶风格不同的 AI 对手的赛车；作者称自动驾驶跑完一圈用时 0:26.52。",
+      "hype_note": null,
+      "post_url": "https://x.com/ManuAGI01/status/2136443090978091293",
+      "play_url": "https://chatteach.github.io/midnight-circuit/",
+      "media_url": "https://video.twimg.com/amplify_video/2136407121004736512/vid/avc1/1920x1080/DxjjO9YU8s3JJTVb.mp4",
+      "repo_url": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "posted_at": "2026-12-25T12:45:00.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136441831949005144,
+      "title": "「0円の名画」：选出最贵的一幅画，选到赝品就得 0 円",
+      "who": "@nagi_zero_ai",
+      "llm": "用 Claude Opus 5.6 反复运行做出了游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "规则是选出最贵的一幅画，如果选到赝品就得 0 円；作者说是用 Claude 假期双倍用量把 Opus 5.6 反复跑出来的。",
+      "hype_note": null,
+      "post_url": "https://x.com/nagi_zero_ai/status/2136441831949005144",
+      "play_url": "https://novelium-games.itch.io/zero-dollar-masterpiece",
+      "media_url": "https://video.twimg.com/amplify_video/2136440361224708096/vid/avc1/1080x1920/djhrAQ76VEhb6As3.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T12:40:00.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136434306222604718,
+      "title": "鏡餅ぴったり重ね：拖动年糕和橘子对准虚线的叠镜饼游戏",
+      "who": "@yuru_seimitsu",
+      "llm": "AI制作、人工检查",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "把大年糕、小年糕和橘子拖到虚线上对齐；压过头会变扁，悬空则会下沉并倾斜。三局约一分钟，免费且无需注册。",
+      "hype_note": null,
+      "post_url": "https://x.com/yuru_seimitsu/status/2136434306222604718",
+      "play_url": "https://yuru-seimitsu.itch.io/perfect-kagami-mochi",
+      "media_url": "https://pbs.twimg.com/media/HaYjqESbgAIMq9l.png",
+      "repo_url": null,
+      "posted_at": "2026-12-25T12:10:06.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136432783212023956,
+      "title": "Claude Opus 5.6 一条提示词做出的黑暗哥特风吸血鬼游戏",
+      "who": "@cheaf25master",
+      "llm": "让 Claude Opus 5.6 做了一款黑暗哥特风吸血鬼游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不用 Unity 或 Unreal，只用 Three.js 和自定义着色器，在浏览器标签页运行；作者称从一条提示词起共 3 小时。",
+      "hype_note": null,
+      "post_url": "https://x.com/cheaf25master/status/2136432783212023956",
+      "play_url": "https://claude.ai/artifact/KgxB4isUYEsjJE3CgUxEEQ",
+      "media_url": "https://video.twimg.com/amplify_video/2136401160907165696/vid/avc1/1920x1080/f7d0LP5D1ZSmlsp4.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T12:04:03.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T04:02:52Z"
     }
   ],
-  "last_generated_at": "2026-12-26T01:12:00Z",
-  "last_updated": "2026-12-26T03:19:24.137319+00:00",
-  "total_count": 10
+  "last_generated_at": "2026-12-26T04:02:52Z",
+  "last_updated": "2026-12-26T04:03:11.233262+00:00",
+  "total_count": 25
 }
