@@ -20,19 +20,23 @@ async function save(request: Request, env: Env) {
   const text = await request.text();
   if (encoder.encode(text).length > 524288) return json({ detail: "Batch too large" }, 413);
   const { rows, generated } = parseBatch(text);
+  const timestamp = new Date().toISOString();
   const [inserted, , stats] = await env.DB.batch<Record<string, unknown>>([
     env.DB.prepare(insertSQL).bind(JSON.stringify(rows)),
     env.DB.prepare(
       "UPDATE catalog SET last_generated_at=coalesce(?,last_generated_at), last_updated=? WHERE id=1",
-    ).bind(generated, new Date().toISOString()),
+    ).bind(generated, timestamp),
     env.DB.prepare(statsSQL),
   ]);
   const ids = inserted.results.map((row) => row.postid);
+  const added = ids.length;
+  const skipped = rows.length - added;
+  console.log({ event: "save_batch", timestamp, received: rows.length, added, skipped });
   return json({
     status: "ok",
     backend: "d1",
-    added: ids.length,
-    skipped: rows.length - ids.length,
+    added,
+    skipped,
     added_postids: ids,
     ...stats.results[0],
     store_path: "d1:ideas",

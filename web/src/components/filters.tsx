@@ -1,5 +1,5 @@
-import * as Dialog from "@radix-ui/react-dialog";
-import { CodeXml, Gamepad2, SlidersHorizontal, X } from "lucide-react";
+import { useId } from "react";
+import { ChevronDown, CodeXml, Gamepad2, X } from "lucide-react";
 import { LANG_LABEL, named, PLATFORM_LABEL } from "../lib/ideas";
 import type { Filters, Group, Page } from "../lib/filters";
 
@@ -29,119 +29,71 @@ function toggle(filters: Filters, group: Group, key: string) {
   return { ...filters, [group]: values.size ? [...values] : undefined };
 }
 
-function facetCount(filters: Filters) {
-  return groups.reduce((sum, [key]) => sum + (filters[key]?.length ?? 0), 0);
-}
-
 export function hasFilters(filters: Filters) {
-  return Boolean(facetCount(filters) || filters.playable || filters.repo);
+  return Boolean(filters.playable || filters.repo || groups.some(([name]) => filters[name]?.length));
 }
 
-function AccessFilters({ filters, update }: Omit<FilterProps, "facets">) {
+export function FilterBar({ filters, facets, update }: FilterProps) {
+  const id = useId();
   return (
-    <>
+    <div
+      role="group"
+      aria-label="筛选游戏"
+      className="-mx-2 flex items-center gap-3 overflow-x-auto px-2 py-2"
+    >
+      {groups.map(([name, title]) => {
+        const items = facets?.filter((item) => item.kind === name);
+        const selected = filters[name] ?? [];
+        const menuId = id + name;
+        return (
+          <div key={name} className="filter-group shrink-0">
+            <button
+              type="button"
+              className="key"
+              popoverTarget={menuId}
+              disabled={!items?.length}
+              data-active={selected.length > 0}
+            >
+              {title}{selected.length > 0 && ` (${selected.length})`}
+              <ChevronDown size={16} aria-hidden="true" />
+            </button>
+            <div id={menuId} popover="auto" role="group" aria-label={title} className="filter-menu">
+              {items?.map((item) => (
+                <label
+                  key={item.key}
+                  className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm font-bold hover:bg-inset has-checked:bg-accent"
+                >
+                  <input
+                    type="checkbox"
+                    className="size-4 shrink-0 cursor-pointer accent-black"
+                    checked={selected.includes(item.key)}
+                    onChange={() => update(toggle(filters, name, item.key))}
+                  />
+                  <span className="wrap-anywhere">{label(name, item.label)}</span>
+                  <span className="ml-auto text-xs tabular-nums opacity-75">{item.count}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        );
+      })}
       <button
         type="button"
-        className="key key-small"
+        className="key"
         aria-pressed={!!filters.playable}
         onClick={() => update({ ...filters, playable: filters.playable ? undefined : 1 })}
       >
-        <Gamepad2 size={17} className="max-sm:hidden" /> 可试玩
+        <Gamepad2 size={17} /> 可试玩
       </button>
       <button
         type="button"
-        className="key key-small"
+        className="key"
         aria-pressed={!!filters.repo}
         onClick={() => update({ ...filters, repo: filters.repo ? undefined : 1 })}
       >
-        <CodeXml size={17} className="max-sm:hidden" /> 有源码
+        <CodeXml size={17} /> 有源码
       </button>
-    </>
-  );
-}
-
-export function QuickFilters(props: FilterProps) {
-  const { filters, update } = props;
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        className="key key-small"
-        aria-pressed={!hasFilters(filters)}
-        onClick={() => update({ q: filters.q, sort: filters.sort })}
-      >
-        全部
-      </button>
-      <AccessFilters {...props} />
-      <FilterButton {...props} more />
     </div>
-  );
-}
-
-export function FilterButton({ filters, facets, update, more }: FilterProps & { more?: boolean }) {
-  const count = facetCount(filters) + (more ? 0 : Number(!!filters.playable) + Number(!!filters.repo));
-  return (
-    <Dialog.Root>
-      <Dialog.Trigger
-        type="button"
-        className={more ? "key key-small relative" : "key relative max-sm:px-2 max-sm:text-xs"}
-      >
-        <SlidersHorizontal size={16} className={more ? "max-[23rem]:hidden" : ""} />
-        {more ? "更多筛选" : "筛选"}
-        {count > 0 && (
-          <span className="bg-accent px-1 text-xs max-sm:absolute max-sm:-top-3 max-sm:-right-2 max-sm:border-2">
-            {count}
-          </span>
-        )}
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60" />
-        <Dialog.Content className="modal">
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b-4 bg-accent px-4 py-3 sm:px-6">
-            <Dialog.Title className="text-xl font-black">筛选游戏</Dialog.Title>
-            <Dialog.Close className="key key-square" aria-label="关闭筛选">
-              <X size={20} />
-            </Dialog.Close>
-          </div>
-          <div className="space-y-5 p-4 sm:p-6">
-            <Dialog.Description className="text-sm text-muted">
-              同一组可多选，满足其中任意一项即可。不同组的条件需要同时满足。
-            </Dialog.Description>
-            <div className="flex flex-wrap gap-2">
-              <AccessFilters filters={filters} update={update} />
-            </div>
-            {groups.map(([name, title]) => {
-              const items = facets?.filter((item) => item.kind === name);
-              if (!items?.length) return null;
-              return (
-                <fieldset key={name}>
-                  <legend className="mb-2 font-extrabold">{title}</legend>
-                  <div className="flex flex-wrap gap-2.5">
-                    {items.map((item) => (
-                      <button
-                        key={item.key}
-                        className="key key-small"
-                        aria-pressed={filters[name]?.includes(item.key) ?? false}
-                        onClick={() => update(toggle(filters, name, item.key))}
-                      >
-                        {label(name, item.label)}
-                        <span className="text-xs tabular-nums opacity-75">{item.count}</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              );
-            })}
-          </div>
-          <div className="sticky bottom-0 flex justify-between gap-4 border-t-2 bg-white p-4 sm:px-6">
-            <button className="key" onClick={() => update({ q: filters.q, sort: filters.sort })}>
-              重置筛选
-            </button>
-            <Dialog.Close className="key key-dark px-8">完成</Dialog.Close>
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
   );
 }
 

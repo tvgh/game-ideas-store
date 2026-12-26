@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   ArrowDown,
@@ -12,9 +12,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { fetchPage, type Filters } from "../lib/filters";
+import { fetchPage, fetchTotal, refreshNotice, type Filters } from "../lib/filters";
 import type { Idea } from "../lib/ideas";
-import { FilterButton, hasFilters, QuickFilters, SelectedFilters } from "./filters";
+import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { IdeaCard, IdeaDetail } from "./idea";
 
 export function Gallery() {
@@ -26,7 +26,6 @@ export function Gallery() {
   const [query, setQuery] = useState(filters.q ?? "");
   const [openIdea, setOpenIdea] = useState<Idea | null>(null);
   const ideaTrigger = useRef<HTMLElement | null>(null);
-  const fresh = useRef(false);
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
   useLayoutEffect(() => {
@@ -54,16 +53,31 @@ export function Gallery() {
     queryKey: ["ideas", filters],
     placeholderData: keepPreviousData,
     initialPageParam: null as string | null,
-    queryFn: ({ pageParam, signal }) => fetchPage(filters, pageParam, fresh.current, signal),
+    queryFn: ({ pageParam, signal }) => fetchPage(filters, pageParam, signal),
     getNextPageParam: (page) => page.next_cursor,
+    refetchOnWindowFocus: false,
   });
   const first = catalog.data?.pages[0];
+  const { data: total, dataUpdatedAt: checkedAt } = useQuery({
+    queryKey: ["catalog-total"],
+    queryFn: ({ signal }) => fetchTotal(signal),
+    refetchInterval: 30_000,
+  });
+  // Only a newer check can invalidate the list. Keep its pages and facets in sync.
+  const { refetch, dataUpdatedAt } = catalog;
+  useEffect(() => {
+    if (checkedAt > dataUpdatedAt && first && total !== undefined && total !== first.total) {
+      void refetch({ cancelRefetch: false });
+    }
+  }, [checkedAt, dataUpdatedAt, first, total, refetch]);
+
   const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
   const refreshing = catalog.isFetching;
   const error = catalog.error?.message;
   const filterProps = { filters, facets: first?.facets, update };
   const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
-  const heading = filters.q ? "搜索结果" : hasFilters(filters) ? "筛选结果" : "全部游戏";
+  const showAll = !filters.q && !hasFilters(filters);
+  const heading = showAll ? "全部游戏" : filters.q ? "搜索结果" : "筛选结果";
   const resultCount = catalog.isPlaceholderData ? "更新中…" : "已显示 " + filtered.length + " 款";
 
   function showIdea(idea: Idea) {
@@ -73,27 +87,22 @@ export function Gallery() {
   }
 
   async function load() {
-    fresh.current = true;
     setNotice("");
-    try {
-      const result = await catalog.refetch();
-      if (result.error) return;
-      const known = new Set(filtered.map((idea) => idea.postid));
-      const added = result.data?.pages.flatMap((p) => p.ideas).filter((i) => !known.has(i.postid)) ?? [];
-      setNewIds(new Set(added.map((i) => i.postid)));
-      setNotice(added.length ? "新增 " + added.length + " 款游戏" : "已是最新");
-    } finally {
-      fresh.current = false;
-    }
+    const result = await refetch();
+    if (!result.isSuccess) return;
+    const known = new Set(filtered.map((idea) => idea.postid));
+    const added = result.data.pages.flatMap((p) => p.ideas).filter((i) => !known.has(i.postid));
+    setNewIds(new Set(added.map((i) => i.postid)));
+    setNotice(refreshNotice(first?.total, result.data.pages[0].total));
   }
 
   return (
     <main className="min-h-screen pb-16">
       <header className="border-b-4 bg-coral pb-6 md:pb-7">
         <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-6" aria-label="游戏导航">
-          <a href="/" className="key gap-2 px-3 text-xl font-black">
+          <a href="/" className="key gap-2 px-3 text-xl font-black max-[23rem]:px-2">
             <img src="/favicon.svg" width="32" height="25" alt="" />
-            可玩集
+            游戏点子
           </a>
           <div className="flex items-center gap-2">
             <button
@@ -126,10 +135,10 @@ export function Gallery() {
         <div className="px-4 pt-6 text-center md:pt-8">
           <h1>
             <span className="masthead block" lang="en">
-              AI GAME GALLERY
+              AI GAME IDEA
             </span>
             <a href="#games" className="title-stamp">
-              可玩集
+              游戏点子
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 48"
@@ -159,29 +168,23 @@ export function Gallery() {
               results?.scrollIntoView();
             }}
           >
-            <div className="flex min-h-36 min-w-0 flex-col justify-between gap-6 border bg-inset p-3 md:min-h-40 md:p-4">
-              <div className="flex items-center focus-within:shadow-[0_2px_0_#000]">
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  aria-label="搜索游戏"
-                  maxLength={80}
-                  placeholder="搜索游戏名、作者或玩法"
-                  className="h-9 w-full min-w-0 font-semibold outline-none placeholder:text-[#727b8c] md:text-lg"
-                />
-                {query && (
-                  <button type="button" aria-label="清空搜索" onClick={() => setQuery("")} className="p-2">
-                    <X size={18} />
-                  </button>
-                )}
-              </div>
-              <div>
-                <p className="mb-2 text-xs font-bold text-muted">快速筛选</p>
-                <QuickFilters {...filterProps} />
-              </div>
+            <div className="flex min-w-0 items-center border bg-inset px-3 focus-within:shadow-[0_2px_0_#000]">
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                aria-label="搜索游戏"
+                maxLength={80}
+                placeholder="搜索游戏名、作者或玩法"
+                className="h-9 min-w-0 flex-1 font-semibold outline-none placeholder:text-[#727b8c] md:text-lg"
+              />
+              {query && (
+                <button type="button" aria-label="清空搜索" onClick={() => setQuery("")} className="p-2">
+                  <X size={18} />
+                </button>
+              )}
             </div>
-            <button className="key key-dark min-h-14 text-xl font-black shadow-key md:flex-col" type="submit">
-              <Search size={28} strokeWidth={2.5} />
+            <button className="key key-dark min-h-12 shadow-key max-sm:px-2 md:min-h-14 md:text-lg" type="submit">
+              <Search size={21} strokeWidth={2.5} />
               搜索
             </button>
           </form>
@@ -191,17 +194,16 @@ export function Gallery() {
               className="inline-flex min-h-8 items-center gap-1.5 rounded-full border bg-white/90 px-3 text-xs font-extrabold shadow-key hover:bg-accent"
             >
               <Sparkles size={14} />
-              {notice ||
-                (first ? (
-                  <span>
-                    已收录 {first.total.toLocaleString("zh-CN")} 款游戏
-                    <span className="sm:hidden"> · {resultCount}</span>
-                  </span>
-                ) : catalog.isPending ? (
-                  "正在读取游戏目录…"
-                ) : (
-                  "目录暂时无法加载"
-                ))}
+              {first ? (
+                <span>
+                  已收录 {first.total.toLocaleString("zh-CN")} 款游戏
+                  {notice ? <span> · {notice}</span> : <span className="sm:hidden"> · {resultCount}</span>}
+                </span>
+              ) : catalog.isPending ? (
+                "正在读取游戏目录…"
+              ) : (
+                "目录暂时无法加载"
+              )}
             </a>
           </div>
         </div>
@@ -213,16 +215,17 @@ export function Gallery() {
         className="mx-auto max-w-[1248px] px-4 pt-5 outline-none md:px-6 md:pt-8"
         aria-labelledby="games-title"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3 max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
-          <div className="flex items-baseline gap-4">
-            <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">
-              {heading}
-            </h2>
-            <span className="text-sm font-semibold text-muted max-sm:hidden" role="status">
-              {first && resultCount}
-            </span>
-          </div>
-          <div className="flex gap-2.5">
+        <div className="max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3">
+            <div className="flex items-baseline gap-4">
+              <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">
+                {heading}
+              </h2>
+              <span className="text-sm font-semibold text-muted max-sm:hidden" role="status">
+                {first && resultCount}
+                {first && showAll && !catalog.isPlaceholderData && `，共 ${first.total.toLocaleString("zh-CN")} 款`}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => update({ ...filters, sort: filters.sort ? undefined : "oldest" })}
@@ -231,8 +234,8 @@ export function Gallery() {
               <SortIcon size={16} />
               {filters.sort ? "最早在前" : "最新在前"}
             </button>
-            <FilterButton {...filterProps} />
           </div>
+          <FilterBar {...filterProps} />
         </div>
         <SelectedFilters {...filterProps} />
 

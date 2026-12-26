@@ -1,4 +1,4 @@
-# 可玩集双平台部署手册
+# 游戏点子双平台部署手册
 
 **默认发布方式**　向 [tvgh/game-ideas-store](https://github.com/tvgh/game-ideas-store) 的 `main` 推送一次。已有 [CI 工作流](.github/workflows/ci.yml) 负责测试、发布和初步验收。推送文档也会触发生产发布。已有成功部署且线上版本正确时，无需重复发布。
 

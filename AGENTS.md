@@ -1,4 +1,4 @@
-# 可玩集项目指引
+# 游戏点子项目指引
 
 ## 发布
 
@@ -7,6 +7,12 @@
 - 以 [.github/workflows/ci.yml](.github/workflows/ci.yml) 为准。检查目标 SHA 的运行结果，并验证主域名、Worker 域名和 Render 首页版本及读取接口。报告提交、运行链接和验收结果。
 - `npm run deploy` 只更新 Cloudflare。日常双平台发布无需手动部署、执行远程迁移、上传写入密钥或重建服务。涉及迁移或 `render.yaml` 变更时，遵循部署文档中的额外步骤。
 - 保留旧 Render 服务 `game-ideas-store` 给旧调用方。不要把它的 `ideas.json` 当作生产 D1，也不要向 Render 静态站发送写入密钥。
+
+## 查导入日志
+
+- 用户说“查导入日志”或提出类似请求时，直接在仓库根目录运行 `npm run logs:imports`，默认查最近 24 小时，无需再次确认。用户指定时长时按要求查询，例如 `npm run logs:imports -- 48` 查最近 48 小时，脚本支持 1 至 168 个整小时。
+- [查询脚本](scripts/import-logs.mjs) 复用本机 `cf` 的登录状态，通过 `cf o11y telemetry query` 只读查询线上 Worker `ke-wan-ji` 的 `save_batch` 事件。无需打开网站、使用写入密钥或触发部署。
+- 报告查询范围，按北京时间倒序列出每批时间、提交条数、成功新增条数和重复忽略条数，并汇总批次和各项条数。结果被截断时注明合计仅覆盖返回的批次。区分“未查到日志”和“查询失败”，不要将缺少日志解读为没有导入。
 
 ## 开发
 

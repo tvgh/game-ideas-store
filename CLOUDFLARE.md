@@ -1,4 +1,4 @@
-# 可玩集 Cloudflare 运维说明
+# 游戏点子 Cloudflare 运维说明
 
 项目采用 Cloudflare CLI 的 Workers Static Assets 模式，同一个域名提供静态文件和 API。生产 Worker 和 D1 均名为 `ke-wan-ji`。绑定见 [cloudflare.config.ts](cloudflare.config.ts)，其中只包含数据库标识，不包含写入密钥。
 
@@ -15,6 +15,27 @@ npm run dev
 ```
 
 已有本地密钥时跳过生成命令。另一个终端运行 `npm run seed:local`，再访问 [本地目录](http://127.0.0.1:8788/)。模拟器使用本地 D1，不会把测试数据写入线上。
+
+## 批量写入日志
+
+在仓库根目录运行以下任一命令。使用已登录且有日志读取权限的 Cloudflare CLI（`cf`），无需写入密钥。
+
+```sh
+npm run logs:imports        # 最近 24 小时
+npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
+```
+
+命令只查询线上 Worker `ke-wan-ji` 的 `save_batch` 事件，按北京时间倒序显示每批的提交、成功和重复忽略条数，末行汇总本次返回的批次。可查范围受 Cloudflare 日志保留期限限制。若结果被截断，可缩短时间范围。
+
+也可打开 [Cloudflare 线上日志](https://dash.cloudflare.com/?to=/:account/workers/services/view/ke-wan-ji/production/observability/logs)，选择时间范围，在事件视图筛选 `event = save_batch`。若进入账号选择页，选择对应账号，再从 Workers & Pages → ke-wan-ji → Observability → Logs 进入。
+
+记录从日志功能发布后开始，无法回查更早的批次。每次 `POST /save` 成功提交 D1 事务后记录一条；鉴权失败、校验失败和事务失败均不计入。以下为示例。
+
+```json
+{"event":"save_batch","timestamp":"2026-12-26T08:30:00.123Z","received":25,"added":18,"skipped":7}
+```
+
+`timestamp` 是本批写入时间，使用 UTC，精确到毫秒，与接口返回的 `last_updated` 一致。上例中，本批收到 25 条，成功新增 18 条，因 `postid` 重复忽略 7 条。重复包括库中已有和同批内重复。整批都重复时也会记录，`added` 为 0。
 
 ## 发布入口
 

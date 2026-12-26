@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
@@ -117,4 +118,48 @@ test("missing credentials fail before accessing D1", async () => {
   const request = () => new Request("https://example.org/save", { method: "POST", body: sample });
   assert.equal((await worker.fetch(request(), {}, {})).status, 503);
   assert.equal((await worker.fetch(request(), { SAVE_API_KEY: "required" }, {})).status, 401);
+});
+
+test("POST /save logs one count summary per committed batch, including duplicate-only retries", async (t) => {
+  // Workers exposes timingSafeEqual on SubtleCrypto, Node exposes it in node:crypto.
+  if (!crypto.subtle.timingSafeEqual) {
+    crypto.subtle.timingSafeEqual = timingSafeEqual;
+    t.after(() => delete crypto.subtle.timingSafeEqual);
+  }
+  const log = t.mock.method(console, "log", () => {});
+  const { db } = fixture();
+  t.after(() => db.close());
+  const DB = {
+    prepare: (sql) => ({ sql, bind: (...args) => ({ sql, args }) }),
+    batch(statements) {
+      return statements.map(({ sql, args = [] }) => ({ results: db.prepare(sql).all(...args) }));
+    },
+  };
+  const save = (ideas) =>
+    worker.fetch(
+      new Request("https://example.org/save", {
+        method: "POST",
+        headers: { Authorization: "Bearer test" },
+        body: JSON.stringify({ ideas }),
+      }),
+      { DB, SAVE_API_KEY: "test" },
+      {},
+    );
+  const idea = { postid: "1", title: "Game", posted_at: "2026-01-01T00:00:00Z" };
+  const other = { ...idea, postid: "2" };
+  assert.equal((await save([{}])).status, 400);
+  for (const [ideas, added, skipped] of [
+    [[idea], 1, 0],
+    [[idea, other, other], 1, 2],
+    [[idea, idea], 0, 2],
+  ]) {
+    const result = await (await save(ideas)).json();
+    assert.equal(result.added, added);
+    assert.equal(result.skipped, skipped);
+    assert.equal(new Date(result.last_updated).toISOString(), result.last_updated);
+    assert.deepEqual(log.mock.calls.at(-1)?.arguments, [
+      { event: "save_batch", timestamp: result.last_updated, received: ideas.length, added, skipped },
+    ]);
+  }
+  assert.equal(log.mock.callCount(), 3);
 });

@@ -1,10 +1,12 @@
-# 可玩集
+# 游戏点子
 
 [主站](https://www.gameidea.net/) · [Cloudflare 入口](https://ke-wan-ji.yiche.workers.dev/) · [Render 入口](https://ke-wan-ji.onrender.com/) · [数据统计](https://ke-wan-ji.yiche.workers.dev/stats) · [列表 API](https://ke-wan-ji.yiche.workers.dev/ideas?limit=5)
 
 React、Vite、Tailwind、TanStack Router 和 TanStack Query 构建展示页。Cloudflare Workers Static Assets 提供静态页面，同域 Worker 处理读写请求，D1 存储游戏、筛选索引和全文索引。线上写入无需重新构建网站。
 
 ## 外部系统写入
+
+在项目根目录运行 `npm run logs:imports` 查看最近 24 小时的[线上批量导入日志](CLOUDFLARE.md#批量写入日志)，或打开 [Cloudflare 线上日志](https://dash.cloudflare.com/?to=/:account/workers/services/view/ke-wan-ji/production/observability/logs) 筛选 `event = save_batch`。
 
 向 `https://ke-wan-ji.yiche.workers.dev/save` 发送 POST 请求。把生产密钥放在调用方的服务端密钥管理中，并通过 `Authorization: Bearer <SAVE_API_KEY>` 传入。避免把密钥放进前端或 URL。
 
@@ -15,11 +17,11 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
   --data-binary @sample.json
 ```
 
-- 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 100 条、512 KiB，建议每批 25 条。
+- 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 1000 条，请求体不超过 512 KiB。
 - 每条至少提供 `postid`、`title`、`posted_at`。日期使用带时区的 ISO 8601 格式。链接仅允许 HTTP 或 HTTPS。整批校验通过后才写入，记录内容会公开展示。
 - 建议把 `postid` 作为十进制字符串发送，例如 `"2136465732909281480"`。接口也接受未丢失精度的整数原文。JavaScript 调用方应在读取源数据时就保留字符串。
 - 按 `postid` 只新增，重复提交不会覆盖已有内容。返回 `added`、`skipped`、`total`、`added_postids` 等字段。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
-- 可用 `GET /ideas/<postid>` 立即验证写入。首页列表有一分钟边缘缓存，前端缓存的新鲜期也为一分钟。页面的刷新按钮使用 `fresh=1` 绕过边缘缓存。
+- 可用 `GET /ideas/<postid>` 立即验证写入。列表 API 默认缓存首屏一分钟，网页请求首屏时用 `fresh=1` 绕过缓存。页面在前台每 30 秒及切回标签页时检查 `/stats`，总数变化后自动更新已加载的列表和筛选计数。也可点击刷新按钮立即更新。每页加载 20 款，“已收录”表示全库总数，“已显示”表示当前已加载的款数。
 - 成功写入应返回 JSON，包含 `status: "ok"`、`backend: "d1"` 和 `added`、`skipped` 计数。不要向 Render 静态站发送密钥或写入请求。它没有配置 `/save` 转发，可能返回空的 HTTP 200。
 
 ## 查询
