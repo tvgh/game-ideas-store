@@ -1,4 +1,4 @@
-# 可玩集的 Cloudflare 运维说明
+# 可玩集双平台运维说明
 
 项目采用 Cloudflare CLI 的 Workers Static Assets 模式，同一个域名提供静态文件和 API。生产 Worker 和 D1 均名为 `ke-wan-ji`。绑定见 [cloudflare.config.ts](cloudflare.config.ts)，其中只包含数据库标识，不包含写入密钥。
 
@@ -16,7 +16,15 @@ npm run dev
 
 已有本地密钥时跳过生成命令。另一个终端运行 `npm run seed:local`，再访问 [本地目录](http://127.0.0.1:8788/)。模拟器使用本地 D1，不会把测试数据写入线上。
 
-## 发布
+## 双平台发布
+
+[Cloudflare](https://ke-wan-ji.yiche.workers.dev/) 和 [Render](https://ke-wan-ji.onrender.com/) 使用同一套 React 页面。Render 静态站根据 [render.yaml](render.yaml) 将 `/ideas`、`/ideas/*`、`/stats` 转发到 Worker。两站依赖同一个 Worker 和 D1，无法在 Cloudflare 中断时独立提供数据。
+
+推送到 `main` 或从该分支手动运行 [CI](https://github.com/tvgh/game-ideas-store/actions/workflows/ci.yml) 时，工作流执行测试、构建两个目标、比对产物，然后发布 Worker 并通过[部署钩子](https://render.com/docs/deploy-hooks)让 Render 构建同一个提交。最后检查两站首页的 `revision` 和统计接口。合并请求只运行构建检查。若一站发布失败，已发布的版本不会自动回滚，修复后重新运行最新提交的工作流。修改路由或构建设置时还需同步 Render Blueprint。
+
+GitHub Actions 使用仓库变量 `CLOUDFLARE_ACCOUNT_ID`、限定到该 Worker 的密钥 `KE_WAN_JI_CF_API_TOKEN` 和仅供新静态站使用的密钥 `KE_WAN_JI_RENDER_DEPLOY_HOOK`。生产写入密钥保留在 Worker。数据库结构变更需在发布依赖它的代码前执行兼容旧版本的迁移，日常自动发布不执行迁移。
+
+## 手动发布 Cloudflare
 
 ```sh
 cf auth whoami

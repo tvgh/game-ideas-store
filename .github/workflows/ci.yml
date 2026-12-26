@@ -26,3 +26,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.KE_WAN_JI_CF_API_TOKEN }}
         run: npx --yes cf@1.4.0 deploy --prebuilt --no-provision --message "main@$GITHUB_SHA"
+      - name: Deploy the same revision to Render
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          RENDER_HOOK: ${{ secrets.KE_WAN_JI_RENDER_DEPLOY_HOOK }}
+        run: curl -fsS --max-time 30 -X POST -o /dev/null "${RENDER_HOOK}&ref=${GITHUB_SHA}"
+      - name: Wait for both public sites to serve this revision
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        timeout-minutes: 8
+        run: |
+          for site in https://ke-wan-ji.yiche.workers.dev https://ke-wan-ji.onrender.com; do
+            echo "Checking $site"
+            until curl -fsS --max-time 10 "$site/?revision=$GITHUB_SHA" | grep -Fq "$GITHUB_SHA"; do
+              sleep 10
+            done
+            curl -fsS --max-time 15 "$site/stats" | jq -e '.store_path == "d1:ideas" and (.total | type == "number")'
+          done

@@ -20,6 +20,7 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 - 建议把 `postid` 作为十进制字符串发送，例如 `"2136465732909281480"`。接口也接受未丢失精度的整数原文。JavaScript 调用方应在读取源数据时就保留字符串。
 - 按 `postid` 只新增，重复提交不会覆盖已有内容。返回 `added`、`skipped`、`total`、`added_postids` 等字段。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
 - 可用 `GET /ideas/<postid>` 立即验证写入。首页列表有一分钟边缘缓存，前端缓存的新鲜期也为一分钟。页面的刷新按钮使用 `fresh=1` 绕过边缘缓存。
+- 成功写入应返回 JSON，包含 `status: "ok"`、`backend: "d1"` 和 `added`、`skipped` 计数。不要向 Render 静态站发送密钥或写入请求。它没有配置 `/save` 转发，可能返回空的 HTTP 200。
 
 ## 查询
 
