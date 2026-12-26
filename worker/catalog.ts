@@ -46,8 +46,8 @@ export function parseBatch(text: string) {
   } catch {
     throw new Invalid("Invalid JSON");
   }
-  if (!record(input) || !Array.isArray(input.ideas) || input.ideas.length > 100) {
-    throw new Invalid("Expected an ideas array with at most 100 items");
+  if (!record(input) || !Array.isArray(input.ideas) || input.ideas.length > 500) {
+    throw new Invalid("Expected an ideas array with at most 500 items");
   }
   const generated = string(input.generated_at ?? input.last_generated_at, "generated_at", 64) || null;
   if (generated && !Number.isFinite(Date.parse(generated))) throw new Invalid("Invalid generated_at");
