@@ -1,63 +1,19 @@
 name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
-
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Syntax check
-        run: |
-          python -m py_compile app.py ideas_store.py
-          echo "Syntax OK"
-
-      - name: Import check
-        run: |
-          python -c "import app; import ideas_store; print('Import OK')"
-
-      - name: Basic store test (local mode)
-        env:
-          STORE_BACKEND: local
-        run: |
-          python - << 'PY'
-          from ideas_store import save_incremental
-          sample = {
-              "generated_at": "2026-12-26T01:12:00Z",
-              "window": "test",
-              "ideas": [{
-                  "postid": 999999,
-                  "title": "CI test idea",
-                  "who": "@ci",
-                  "llm": "test",
-                  "models": ["test"],
-                  "tools": [],
-                  "platform": "test",
-                  "source_lang": "en",
-                  "evidence": "playable",
-                  "highlight": "test",
-                  "post_url": "https://example.com",
-                  "posted_at": "2026-12-26T00:00:00Z"
-              }]
-          }
-          result = save_incremental(sample)
-          print(result)
-          assert result["added"] == 1
-          print("Store test passed")
-          PY
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:cloudflare
+      - run: npm run build:render
+      - name: Check both sites serve identical assets
+        run: diff -qr dist .cloudflare/output/v1/workers/default/assets

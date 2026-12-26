@@ -1,39 +1,24 @@
-name: Scheduled Status Check
-
+name: Export D1 catalog
 on:
   schedule:
-    # Every 6 hours, avoid minute 0 (peak load)
-    - cron: '17 */6 * * *'
+    - cron: "17 6 * * *"
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
-  check:
+  snapshot:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Report ideas.json status
-        run: |
-          if [ -f ideas.json ]; then
-            echo "ideas.json exists"
-            python3 -c "
-          import json
-          with open('ideas.json') as f:
-              data = json.load(f)
-          print(f'Total ideas: {data.get(\"total_count\", len(data.get(\"ideas\", [])))}')
-          print(f'Last updated: {data.get(\"last_updated\")}')
-          "
-          else
-            echo "ideas.json not found"
-          fi
-
-      - name: Optional service ping (set SERVICE_URL secret)
-        env:
-          SERVICE_URL: ${{ secrets.SERVICE_URL }}
-        run: |
-          if [ -n "$SERVICE_URL" ]; then
-            echo "Pinging $SERVICE_URL/stats"
-            curl -fsS "$SERVICE_URL/stats" || echo "Service unreachable (may be sleeping)"
-          else
-            echo "SERVICE_URL secret not set, skipping live check"
-          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check API and export a complete snapshot
+        run: node scripts/export.mjs https://ke-wan-ji.yiche.workers.dev catalog.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: game-ideas-d1
+          path: catalog.json
+          retention-days: 7
+          if-no-files-found: error
