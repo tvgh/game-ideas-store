@@ -46,3 +46,16 @@ print(result)
 - `sample.json`：示例数据
 
 存储路径默认为当前目录下的 `ideas.json`。
+
+## Render 免费实例持久化（推荐）
+
+设置环境变量：
+
+```
+STORE_BACKEND=github
+GITHUB_TOKEN=ghp_...
+GITHUB_OWNER=tvgh
+GITHUB_REPO=game-ideas-store
+```
+
+数据会写入仓库的 `ideas.json`，重启/休眠不丢失。详见 [DEPLOY.md](DEPLOY.md)。

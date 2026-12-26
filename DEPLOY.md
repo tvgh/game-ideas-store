@@ -1,39 +1,53 @@
-# 一键部署到公网（推荐 Render 免费版）
+# 部署到 Render 免费实例 + 持久化存储
 
-## 步骤
+## 为什么需要特殊处理
+Render 免费 Web Service 的文件系统是临时的：
+- 服务休眠 / 重启 / 重新部署后，本地文件会丢失。
 
-1. 打开 https://render.com 并登录（可用 GitHub 登录）
-2. 点击 **New +** → **Web Service**
-3. 选择 **Connect a repository** → 找到并选择 `tvgh/game-ideas-store`
-4. 配置：
-   - **Name**: game-ideas-store（或任意）
-   - **Region**: 任意
-   - **Branch**: main
-   - **Runtime**: Python 3
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `uvicorn app:app --host 0.0.0.0 --port $PORT`
-   - **Instance Type**: Free
-5. 点击 **Create Web Service**
+推荐使用 **GitHub 作为持久化后端**（免费、永久、已有仓库）。数据会自动提交到仓库的 `ideas.json`。
 
-几分钟后会得到一个 `https://xxxx.onrender.com` 的公网地址。
+## 部署步骤
+
+1. 打开 https://render.com 并用 GitHub 登录
+2. New + → Web Service → 选择仓库 `tvgh/game-ideas-store`
+3. 配置：
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn app:app --host 0.0.0.0 --port $PORT`
+   - Instance Type: Free
+4. **Environment Variables**（必须设置才能持久化）：
+
+   | Key              | Value                          |
+   |------------------|--------------------------------|
+   | STORE_BACKEND    | github                         |
+   | GITHUB_TOKEN     | ghp_...（见下方生成方式）      |
+   | GITHUB_OWNER     | tvgh                           |
+   | GITHUB_REPO      | game-ideas-store               |
+   | GITHUB_PATH      | ideas.json                     |
+   | GITHUB_BRANCH    | main                           |
+
+5. Create Web Service
+
+## 生成 GitHub Token
+1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens
+2. Generate new token
+3. Repository access: 仅选择 `game-ideas-store`
+4. Permissions: Contents → Read and write
+5. 复制 token 填入 Render 的 `GITHUB_TOKEN`
+
+（也可使用经典 Personal access token，勾选 `repo` 权限）
 
 ## 测试
-
 ```bash
-# 查看状态
 curl https://你的域名.onrender.com/stats
 
-# 提交新数据（用 sample.json）
 curl -X POST https://你的域名.onrender.com/save \
   -H "Content-Type: application/json" \
   -d @sample.json
 ```
 
-## 注意事项
+保存成功后，刷新仓库的 `ideas.json` 即可看到更新（每次保存会自动产生一次 commit）。
 
-- **免费版会休眠**：15 分钟无请求后休眠，第一次请求需等待 30-60 秒唤醒。
-- **数据持久化**：免费版文件系统是临时的，服务重启/休眠后 `ideas.json` 会丢失。
-  - 如需持久化：升级到付费实例并挂载 Persistent Disk，或把存储改为外部数据库 / Google Drive / GitHub 提交。
-- CORS 已全开，可直接从前端调用。
-
-仓库地址：https://github.com/tvgh/game-ideas-store
+## 其他说明
+- 默认 `STORE_BACKEND=local`（仅适合本地或付费持久磁盘）
+- 进程内有内存缓存，重启后从 GitHub 重新加载
+- 如需改用 Supabase / Neon 等数据库，可扩展 `ideas_store.py`
