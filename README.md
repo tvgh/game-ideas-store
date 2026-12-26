@@ -69,3 +69,7 @@ GITHUB_REPO=game-ideas-store
 ```
 
 数据会写入仓库的 `ideas.json`，重启/休眠不丢失。详见 [DEPLOY.md](DEPLOY.md)。
+
+## 展示页
+
+[web/](web/) 是「可玩集」前端源码：读取 `GET /ideas`，在卡片里播放 `media_url`，并用模型、工具、平台、语言做筛选。
