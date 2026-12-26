@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { format, parseISO } from "date-fns";
 import { zhCN } from "date-fns/locale";
@@ -8,14 +8,15 @@ import { twMerge } from "tailwind-merge";
 import {
   canonModel,
   EVIDENCE_LABEL,
-  fetchCatalog,
   isVideoUrl,
   LANG_LABEL,
   named,
   PLATFORM_LABEL,
-  type Catalog,
   type Idea,
-} from "@/lib/ideas";
+} from "../lib/ideas";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { fetchPage, type Filters, type Group } from "../lib/filters";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -30,34 +31,7 @@ function when(iso: string | null | undefined): string {
   }
 }
 
-function mediaSrc(url: string): string {
-  try {
-    const host = new URL(url).hostname;
-    if (host === "video.twimg.com" || host === "pbs.twimg.com") {
-      return `/api/media?u=${encodeURIComponent(url)}`;
-    }
-  } catch {
-    return url;
-  }
-  return url;
-}
-
 type Facet = { key: string; label: string; count: number };
-
-function facets(ideas: Idea[], pick: (idea: Idea) => string[]): Facet[] {
-  const map = new Map<string, Facet>();
-  for (const idea of ideas) {
-    for (const raw of pick(idea)) {
-      const label = raw.trim();
-      if (!label) continue;
-      const key = label.toLowerCase();
-      const current = map.get(key);
-      if (current) current.count += 1;
-      else map.set(key, { key, label, count: 1 });
-    }
-  }
-  return [...map.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "zh"));
-}
 
 function toggle(set: Set<string>, key: string): Set<string> {
   const next = new Set(set);
@@ -66,103 +40,84 @@ function toggle(set: Set<string>, key: string): Set<string> {
   return next;
 }
 
-export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
-  const [ideas, setIdeas] = useState<Idea[]>(initial.ideas);
-  const [total, setTotal] = useState(initial.total);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">(initial.error ? "error" : "ready");
-  const [error, setError] = useState(initial.error);
-  const [query, setQuery] = useState("");
-  const [models, setModels] = useState<Set<string>>(new Set());
-  const [tools, setTools] = useState<Set<string>>(new Set());
-  const [platforms, setPlatforms] = useState<Set<string>>(new Set());
-  const [langs, setLangs] = useState<Set<string>>(new Set());
-  const [playableOnly, setPlayableOnly] = useState(false);
-  const [repoOnly, setRepoOnly] = useState(false);
-  const [newestFirst, setNewestFirst] = useState(true);
+export function Gallery() {
+  const filters = useSearch({ from: "__root__" });
+  const navigate = useNavigate();
+  const set = (next: Filters, replace = false) => {
+    void navigate({ to: "/", search: next, replace, resetScroll: false });
+  };
+  const [query, setQuery] = useState(filters.q ?? "");
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
+  const [openIdea, setOpenIdea] = useState<Idea | null>(null);
+  const fresh = useRef(false);
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
-  const [openId, setOpenId] = useState<string | null>(null);
-  const ideasRef = useRef(ideas);
-  ideasRef.current = ideas;
+  useEffect(() => {
+    setQuery(filters.q ?? "");
+  }, [filters.q]);
+  useEffect(() => {
+    if (query.trim() === (filters.q ?? "")) return;
+    const timer = setTimeout(() => {
+      void navigate({
+        to: "/",
+        search: (old) => ({ ...old, q: query.trim() || undefined }),
+        replace: true,
+        resetScroll: false,
+      });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [query, filters.q, navigate]);
+
+  const catalog = useInfiniteQuery({
+    queryKey: ["ideas", filters],
+    placeholderData: keepPreviousData,
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam, signal }) => fetchPage(filters, pageParam, fresh.current, signal),
+    getNextPageParam: (page) => page.next_cursor,
+  });
+  const first = catalog.data?.pages[0];
+  const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
+  const status = catalog.data ? "ready" : catalog.isPending ? "loading" : "error";
+  const refreshing = catalog.isFetching;
+  const error = catalog.error?.message;
+  const total = first?.total ?? 0;
+  const newestFirst = !filters.sort;
+  const playableOnly = !!filters.playable;
+  const repoOnly = !!filters.repo;
+  const groups = ["model", "tool", "platform", "lang"] as const;
+  const activeCount =
+    groups.reduce((n, key) => n + (filters[key]?.length ?? 0), 0) +
+    Number(playableOnly) +
+    Number(repoOnly) +
+    Number(!!query);
+  const row = (name: Group) => {
+    const selected = new Set(filters[name]);
+    return {
+      selected,
+      items: first?.facets?.filter((item) => item.kind === name) ?? [],
+      onToggle: (key: string) => {
+        const next = [...toggle(selected, key)];
+        set({ ...filters, [name]: next.length ? next : undefined });
+      },
+    };
+  };
 
   async function load() {
-    setRefreshing(true);
-    setError("");
+    fresh.current = true;
     try {
-      const catalog = await fetchCatalog({ data: { fresh: Date.now() } });
-      const known = new Set(ideasRef.current.map((idea) => idea.postid));
-      const added = catalog.ideas.filter((idea) => !known.has(idea.postid));
-      setIdeas((prev) => {
-        const seen = new Set(prev.map((idea) => idea.postid));
-        const extra = catalog.ideas.filter((idea) => !seen.has(idea.postid));
-        return [...extra, ...prev].sort((a, b) => b.posted_at.localeCompare(a.posted_at));
-      });
-      setTotal(catalog.total);
-      setNewIds(new Set(added.map((idea) => idea.postid)));
-      setNotice(added.length ? `新增 ${added.length} 条` : "没有新内容");
-      setStatus("ready");
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "加载失败";
-      if (ideasRef.current.length) {
-        setNotice(message);
-        setStatus("ready");
-      } else {
-        setStatus("error");
-        setError(message);
-      }
+      const result = await catalog.refetch();
+      if (result.error) return;
+      const known = new Set(filtered.map((idea) => idea.postid));
+      const added = result.data?.pages.flatMap((p) => p.ideas).filter((i) => !known.has(i.postid)) ?? [];
+      setNewIds(new Set(added.map((i) => i.postid)));
+      setNotice(added.length ? "新增 " + added.length + " 条" : "已是最新");
     } finally {
-      setRefreshing(false);
+      fresh.current = false;
     }
   }
-
-  const modelFacets = useMemo(
-    () => facets(ideas, (idea) => idea.models.map(canonModel)),
-    [ideas],
-  );
-  const toolFacets = useMemo(() => facets(ideas, (idea) => idea.tools), [ideas]);
-  const platformFacets = useMemo(() => facets(ideas, (idea) => [idea.platform]), [ideas]);
-  const langFacets = useMemo(() => facets(ideas, (idea) => [idea.source_lang]), [ideas]);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = ideas.filter((idea) => {
-      if (q) {
-        const hay = [idea.title, idea.highlight, idea.llm, idea.who, idea.hype_note ?? ""]
-          .join("\n")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      if (models.size && !idea.models.some((model) => models.has(canonModel(model).toLowerCase()))) {
-        return false;
-      }
-      if (tools.size && !idea.tools.some((tool) => tools.has(tool.trim().toLowerCase()))) return false;
-      if (platforms.size && !platforms.has(idea.platform.toLowerCase())) return false;
-      if (langs.size && !langs.has(idea.source_lang.toLowerCase())) return false;
-      if (playableOnly && !idea.play_url) return false;
-      if (repoOnly && !idea.repo_url) return false;
-      return true;
-    });
-    list.sort((a, b) => {
-      const delta = a.posted_at.localeCompare(b.posted_at);
-      return newestFirst ? -delta : delta;
-    });
-    return list;
-  }, [ideas, query, models, tools, platforms, langs, playableOnly, repoOnly, newestFirst]);
-
-  const activeCount =
-    models.size + tools.size + platforms.size + langs.size + (playableOnly ? 1 : 0) + (repoOnly ? 1 : 0);
-  const openIdea = filtered.find((idea) => idea.postid === openId) ?? ideas.find((idea) => idea.postid === openId) ?? null;
-
   function clearFilters() {
-    setModels(new Set());
-    setTools(new Set());
-    setPlatforms(new Set());
-    setLangs(new Set());
-    setPlayableOnly(false);
-    setRepoOnly(false);
     setQuery("");
+    set({ sort: filters.sort });
   }
 
   return (
@@ -171,17 +126,22 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-medium tracking-wide text-primary">AI 做成的可玩游戏</p>
-            <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">可玩集</h1>
+            <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+              可玩集
+            </h1>
             <p className="mt-2 max-w-xl text-sm text-muted">
               {status === "ready"
-                ? `收录 ${total} 条，当前显示 ${filtered.length} 条。${notice ? notice + "。" : ""}点开卡片看演示，用模型和工具缩小范围。`
-                : "正在读取已部署的目录。免费实例刚醒来时可能要等一会儿。"}
+                ? `收录 ${total} 条，当前显示 ${filtered.length} 条。${notice ? notice + "。" : ""}`
+                : status === "loading"
+                  ? "正在读取游戏目录…"
+                  : "目录暂时无法加载"}
             </p>
           </div>
           <button
             type="button"
             onClick={() => void load()}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm text-fg"
+            disabled={refreshing}
+            className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface px-4 text-sm text-fg"
             aria-label="重新加载"
           >
             <RefreshCw className={cn("size-4", refreshing && "animate-spin")} />
@@ -194,6 +154,7 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
+              maxLength={80}
               placeholder="搜标题、作者、玩法"
               className="h-11 w-full rounded-full border border-border bg-surface pr-4 pl-10 text-sm text-fg outline-none placeholder:text-muted focus:border-primary"
             />
@@ -201,7 +162,7 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => setNewestFirst((value) => !value)}
+              onClick={() => set({ ...filters, sort: newestFirst ? "oldest" : undefined })}
               className="h-11 rounded-full border border-border bg-surface px-4 text-sm text-fg"
             >
               {newestFirst ? "最新在前" : "最早在前"}
@@ -218,28 +179,25 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
       </header>
 
       <section className={cn("mt-5 flex flex-col gap-4", !filtersOpen && "max-sm:hidden")}>
-        <FacetRow label="模型" items={modelFacets} selected={models} onToggle={(key) => setModels((set) => toggle(set, key))} />
-        <FacetRow label="工具" items={toolFacets} selected={tools} onToggle={(key) => setTools((set) => toggle(set, key))} />
+        <FacetRow label="模型" {...row("model")} />
+        <FacetRow label="工具" {...row("tool")} />
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1 text-xs tracking-wide text-muted">范围</span>
-          {platformFacets.map((item) => (
-            <Chip
-              key={item.key}
-              active={platforms.has(item.key)}
-              onClick={() => setPlatforms((set) => toggle(set, item.key))}
-            >
-              {named(PLATFORM_LABEL, item.label)} {item.count}
-            </Chip>
-          ))}
-          {langFacets.map((item) => (
-            <Chip key={item.key} active={langs.has(item.key)} onClick={() => setLangs((set) => toggle(set, item.key))}>
-              {named(LANG_LABEL, item.label)} {item.count}
-            </Chip>
-          ))}
-          <Chip active={playableOnly} onClick={() => setPlayableOnly((value) => !value)}>
+          {(["platform", "lang"] as const).map((name) => {
+            const { items, selected, onToggle } = row(name);
+            return items.map((item) => (
+              <Chip key={name + item.key} active={selected.has(item.key)} onClick={() => onToggle(item.key)}>
+                {named(name === "lang" ? LANG_LABEL : PLATFORM_LABEL, item.label)}
+              </Chip>
+            ));
+          })}
+          <Chip
+            active={playableOnly}
+            onClick={() => set({ ...filters, playable: playableOnly ? undefined : 1 })}
+          >
             有试玩地址
           </Chip>
-          <Chip active={repoOnly} onClick={() => setRepoOnly((value) => !value)}>
+          <Chip active={repoOnly} onClick={() => set({ ...filters, repo: repoOnly ? undefined : 1 })}>
             有源码
           </Chip>
           {activeCount > 0 || query ? (
@@ -281,7 +239,11 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
       {status === "ready" && filtered.length === 0 ? (
         <div className="mt-10 rounded-xl border border-border bg-surface p-6">
           <p className="font-display text-2xl text-fg">没有符合的条目</p>
-          <button type="button" onClick={clearFilters} className="mt-4 h-11 rounded-full bg-primary px-5 text-sm font-medium text-primary-fg">
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-4 h-11 rounded-full bg-primary px-5 text-sm font-medium text-primary-fg"
+          >
             清除筛选
           </button>
         </div>
@@ -290,12 +252,34 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
       {status === "ready" && filtered.length > 0 ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {filtered.map((idea) => (
-            <IdeaCard key={idea.postid} idea={idea} fresh={newIds.has(idea.postid)} onOpen={() => setOpenId(idea.postid)} />
+            <IdeaCard
+              key={idea.postid}
+              idea={idea}
+              fresh={newIds.has(idea.postid)}
+              onOpen={() => setOpenIdea(idea)}
+            />
           ))}
         </div>
       ) : null}
 
-      <Dialog.Root open={openIdea !== null} onOpenChange={(open) => !open && setOpenId(null)}>
+      {catalog.hasNextPage && (
+        <div className="mt-6 text-center">
+          <button
+            className="h-11 rounded-full border border-primary px-8 text-primary"
+            disabled={refreshing}
+            onClick={() => void catalog.fetchNextPage()}
+          >
+            {catalog.isFetchingNextPage ? "加载中…" : "加载更多"}
+          </button>
+        </div>
+      )}
+      {error && first && (
+        <p role="alert" className="mt-4 text-center text-muted">
+          {error}
+        </p>
+      )}
+
+      <Dialog.Root open={openIdea !== null} onOpenChange={(open) => !open && setOpenIdea(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-bg/80" />
           <Dialog.Content className="fixed inset-x-3 top-3 z-50 max-h-[calc(100vh-1.5rem)] overflow-y-auto rounded-xl border border-border bg-surface p-4 shadow-none sm:inset-x-auto sm:top-8 sm:left-1/2 sm:w-full sm:max-w-3xl sm:-translate-x-1/2 sm:p-6">
@@ -326,10 +310,11 @@ function FacetRow({
   return (
     <div className="flex items-start gap-3">
       <span className="mt-3 w-10 shrink-0 text-xs tracking-wide text-muted">{label}</span>
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex min-w-0 flex-wrap gap-2 pb-1">
         {items.map((item) => (
           <Chip key={item.key} active={selected.has(item.key)} onClick={() => onToggle(item.key)}>
-            {item.label} {item.count}
+            {item.label}
+            <span className="ml-2 text-xs opacity-75 tabular-nums">{item.count}</span>
           </Chip>
         ))}
       </div>
@@ -368,7 +353,11 @@ function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => void; fre
         <Media url={idea.media_url} title={idea.title} />
         <div className="space-y-3 p-4">
           <h2 className="font-display text-xl leading-snug text-fg">
-            {fresh ? <span className="mr-2 rounded-full bg-primary px-2 py-1 text-xs font-sans text-primary-fg">新</span> : null}
+            {fresh ? (
+              <span className="mr-2 rounded-full bg-primary px-2 py-1 text-xs font-sans text-primary-fg">
+                新
+              </span>
+            ) : null}
             {idea.title}
           </h2>
           <p className="text-sm text-muted">
@@ -396,13 +385,16 @@ function IdeaDetail({ idea }: { idea: Idea }) {
     <div className="space-y-4 pr-12">
       <Dialog.Title className="font-display text-3xl leading-tight text-fg">{idea.title}</Dialog.Title>
       <Dialog.Description className="text-sm text-muted">
-        {idea.who} · {when(idea.posted_at)} · {named(LANG_LABEL, idea.source_lang)} · {named(EVIDENCE_LABEL, idea.evidence)}
+        {idea.who} · {when(idea.posted_at)} · {named(LANG_LABEL, idea.source_lang)} ·{" "}
+        {named(EVIDENCE_LABEL, idea.evidence)}
       </Dialog.Description>
       <Media url={idea.media_url} title={idea.title} priority controls />
       <p className="text-sm text-fg">{idea.highlight}</p>
       <p className="text-sm text-muted">{idea.llm}</p>
       {idea.hype_note ? (
-        <p className="rounded-lg border border-border bg-bg p-3 text-sm text-muted">夸大说明：{idea.hype_note}</p>
+        <p className="rounded-lg border border-border bg-bg p-3 text-sm text-muted">
+          夸大说明：{idea.hype_note}
+        </p>
       ) : null}
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <Meta label="模型" value={idea.models.map(canonModel).join("、") || "未注明"} />
@@ -466,7 +458,9 @@ function Media({
     if (priority) return;
     const node = frameRef.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.6 });
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.6,
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, [priority]);
@@ -484,7 +478,10 @@ function Media({
 
   if (!url || failed) {
     return (
-      <div ref={frameRef} className="flex aspect-video items-center justify-center bg-surface-2 text-sm text-muted">
+      <div
+        ref={frameRef}
+        className="flex aspect-video items-center justify-center bg-surface-2 text-sm text-muted"
+      >
         {url ? "媒体无法嵌入，详情里可以打开原地址" : "这条没有媒体"}
       </div>
     );
@@ -495,7 +492,7 @@ function Media({
       <div ref={frameRef} className="aspect-video bg-surface-2">
         <video
           ref={videoRef}
-          src={mediaSrc(url)}
+          src={url}
           muted
           loop
           playsInline
@@ -510,7 +507,14 @@ function Media({
 
   return (
     <div ref={frameRef} className="aspect-video bg-surface-2">
-      <img src={mediaSrc(url)} alt={title} className="h-full w-full object-cover" onError={() => setFailed(true)} />
+      <img
+        referrerPolicy="no-referrer"
+        loading="lazy"
+        src={url}
+        alt={title}
+        className="h-full w-full object-cover"
+        onError={() => setFailed(true)}
+      />
     </div>
   );
 }

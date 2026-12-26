@@ -1,9 +1,3 @@
-# 可玩集
+# 可玩集前端
 
-展示页源码，读取本仓库对应的公开接口 `GET /ideas`。
-
-- 卡片直接播放 `media_url`（视频经 `/api/media` 代理 Twitter 媒体）。
-- 模型、工具、平台、语言，以及「有试玩地址」「有源码」用作筛选。
-- 点开卡片看完整说明、试玩、原帖和源码。
-
-这些文件跑在 TanStack Start 应用里，不是可以单独 `npm install` 的完整工程。
+从仓库根目录执行 npm 命令，参见 [启动说明](../CLOUDFLARE.md)。页面入口是 `src/main.tsx`。TanStack Router 保存筛选条件，TanStack Query 请求同域 `/ideas` 并进行游标翻页。媒体直连原始地址。

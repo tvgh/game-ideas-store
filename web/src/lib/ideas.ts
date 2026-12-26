@@ -1,5 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
-
 export type Idea = {
   postid: string;
   title: string;
@@ -20,61 +18,6 @@ export type Idea = {
   _window?: string | null;
   _generated_at?: string | null;
 };
-
-export type Catalog = {
-  ideas: Idea[];
-  total: number;
-};
-
-const GITHUB_FILE =
-  "https://api.github.com/repos/tvgh/game-ideas-store/contents/ideas.json?ref=main";
-const API_FILE = "https://game-ideas-store.onrender.com/ideas?limit=500&fresh=1";
-
-function normalize(ideas: Idea[] | undefined, total: number | undefined): Catalog {
-  const list = (ideas ?? []).map((idea) => ({
-    ...idea,
-    postid: String(idea.postid),
-    models: idea.models ?? [],
-    tools: idea.tools ?? [],
-    media_url: idea.media_url || null,
-    play_url: idea.play_url || null,
-    repo_url: idea.repo_url || null,
-    hype_note: idea.hype_note || null,
-  }));
-  return { ideas: list, total: total ?? list.length };
-}
-
-function parseStore(text: string): Catalog {
-  const safe = text.replace(/"postid"\s*:\s*(-?\d+)/g, '"postid":"$1"');
-  const data = JSON.parse(safe) as { total?: number; total_count?: number; ideas?: Idea[] };
-  return normalize(data.ideas, data.total ?? data.total_count);
-}
-
-async function readLatest(): Promise<Catalog> {
-  const fresh = await fetch(`${GITHUB_FILE}&t=${Date.now()}`, {
-    cache: "no-store",
-    headers: {
-      Accept: "application/vnd.github.raw",
-      "User-Agent": "ke-wan-ji",
-    },
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (fresh.ok) return parseStore(await fresh.text());
-
-  const fallback = await fetch(`${API_FILE}&t=${Date.now()}`, {
-    cache: "no-store",
-    headers: { accept: "application/json" },
-    signal: AbortSignal.timeout(55_000),
-  });
-  if (!fallback.ok) {
-    throw new Error(`目录接口返回 ${fresh.status}`);
-  }
-  return parseStore(await fallback.text());
-}
-
-export const fetchCatalog = createServerFn({ method: "GET" })
-  .validator((input: { fresh?: number } | undefined) => ({ fresh: input?.fresh ?? 0 }))
-  .handler(async (): Promise<Catalog> => readLatest());
 
 export function canonModel(raw: string): string {
   const s = raw.toLowerCase().replace(/[\s._-]+/g, "");

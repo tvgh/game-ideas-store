@@ -19,3 +19,30 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.0
       # GITHUB_TOKEN must be set manually in Render dashboard after deploy
+
+  # A separate static site. The existing Python service above stays available for legacy clients.
+  - type: web
+    name: ke-wan-ji
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci --include=dev && npm test && npm run build:render
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    routes:
+      - type: rewrite
+        source: /ideas
+        destination: https://ke-wan-ji.yiche.workers.dev/ideas
+      - type: rewrite
+        source: /ideas/*
+        destination: https://ke-wan-ji.yiche.workers.dev/ideas/*
+      - type: rewrite
+        source: /stats
+        destination: https://ke-wan-ji.yiche.workers.dev/stats
+      - type: redirect
+        source: /web
+        destination: /

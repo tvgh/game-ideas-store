@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+import { insertSQL, Invalid, listQuery, parseBatch } from "../worker/catalog.ts";
+import worker from "../worker/index.ts";
+
+const schema = readFileSync("migrations/0001_catalog.sql", "utf8");
+const seed = readFileSync("ideas.json", "utf8");
+const sample = readFileSync("sample.json", "utf8");
+
+// node:sqlite treats SQLite's numbered placeholders as named keys.
+const bindings = (args) => Object.fromEntries(args.map((value, i) => ["?" + (i + 1), value]));
+
+function fixture() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(schema);
+  function save(text) {
+    return db
+      .prepare(insertSQL)
+      .all(JSON.stringify(parseBatch(text).rows))
+      .map((x) => x.postid);
+  }
+  function list(query) {
+    const { sql, args, limit } = listQuery(new URLSearchParams(query));
+    return db
+      .prepare(sql)
+      .all(bindings(args))
+      .slice(0, limit)
+      .map((row) => ({ ...JSON.parse(row.payload), cursor: row.cursor }));
+  }
+  return { db, save, list };
+}
+
+test("numeric and quoted post IDs are exact and deduplicate across requests", () => {
+  const { db, save } = fixture();
+  assert.deepEqual(save(sample), ["2136465732909281480"]);
+  assert.deepEqual(save(sample.replace("2136465732909281480", '"2136465732909281480"')), []);
+  assert.equal(db.prepare("SELECT total FROM catalog").get().total, 1);
+  assert.equal(db.prepare("SELECT count FROM facets WHERE kind='model'").get().count, 1);
+});
+
+test("multi-row insert, duplicate in batch and stable cursor at matching timestamps", () => {
+  const { save, list } = fixture();
+  const send = (ids) =>
+    save(
+      JSON.stringify({
+        ideas: ids.map((postid) => ({
+          postid,
+          title: "赛车游戏",
+          posted_at: "2026-01-01T00:00:00Z",
+          tools: ["Godot", "GODOT"],
+        })),
+      }),
+    );
+  assert.deepEqual(send([1, 2, 2, 3]), ["1", "2", "3"]);
+  assert.deepEqual(send([4, 5, 1]), ["4", "5"]);
+  for (const query of ["", "q=赛车", "tool=godot", "sort=oldest"]) {
+    const first = list(query + "&limit=2");
+    const second = list(query + "&cursor=" + first.at(-1).cursor);
+    const actual = [...first, ...second].map((row) => row.postid);
+    assert.equal(new Set(actual).size, 5);
+    assert.deepEqual(
+      actual,
+      list(query).map((row) => row.postid),
+    );
+    assert.deepEqual(list(query + "&offset=2"), second);
+  }
+});
+
+test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
+  const { db, save, list } = fixture();
+  const total = save(seed).length;
+  assert.equal(total, JSON.parse(seed).ideas.length);
+  assert.deepEqual(save(seed), []);
+  assert.equal(list("q=滑板")[0].postid, "2136672703889482144");
+  assert.ok(list("q=滑板")[0]._generated_at);
+  assert.ok(list("platform=browser&lang=en&model=opus+5.6").length);
+  assert.ok(
+    list("tool=three.js&tool=blender").every((idea) =>
+      idea.tools.some((t) => ["three.js", "blender"].includes(t.toLowerCase())),
+    ),
+  );
+  assert.ok(list("playable=1&repo=1").every((i) => i.play_url && i.repo_url));
+  assert.ok(list("sort=oldest")[0].posted_at < list("")[0].posted_at);
+  for (const q of ["q=游戏", "tool=blender", "tool=blender&tool=three.js", "platform=browser&lang=en"]) {
+    const { sql, args } = listQuery(new URLSearchParams(q));
+    const plan = db
+      .prepare("EXPLAIN QUERY PLAN " + sql)
+      .all(bindings(args))
+      .map((row) => row.detail);
+    assert.doesNotMatch(plan.join("\n"), /USE TEMP B-TREE|SCAN i\b/);
+  }
+});
+
+test("invalid requests cannot write data or inject query syntax", () => {
+  const { db, save, list } = fixture();
+  for (const input of [
+    "{}",
+    "null",
+    "{",
+    sample.replace("https:", "javascript:"),
+    sample.replace("2136465732909281480", "1e8"),
+  ]) {
+    assert.throws(() => save(input), Invalid);
+  }
+  assert.equal(db.prepare("SELECT total FROM catalog").get().total, 0);
+  for (const q of ["limit=0", "limit=101", "offset=-1", "cursor=0x10", "q=***"]) {
+    assert.throws(() => list(q), Invalid);
+  }
+  save(sample);
+  assert.equal(list("tool=' OR 1=1--").length, 0);
+  assert.equal(list('q=" OR *').length, 0);
+});
+
+test("missing credentials fail before accessing D1", async () => {
+  const request = () => new Request("https://example.org/save", { method: "POST", body: sample });
+  assert.equal((await worker.fetch(request(), {}, {})).status, 503);
+  assert.equal((await worker.fetch(request(), { SAVE_API_KEY: "required" }, {})).status, 401);
+});

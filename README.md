@@ -1,75 +1,40 @@
-# Game Ideas Incremental Store
+# 可玩集
 
-## 一键部署到公网
+[线上游戏目录](https://ke-wan-ji.yiche.workers.dev/) · [数据统计](https://ke-wan-ji.yiche.workers.dev/stats) · [列表 API](https://ke-wan-ji.yiche.workers.dev/ideas?limit=5)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tvgh/game-ideas-store)
+React、Vite、Tailwind、TanStack Router 和 TanStack Query 构建展示页。Cloudflare Workers Static Assets 提供静态页面，同域 Worker 处理读写请求，D1 存储游戏、筛选索引和全文索引。线上写入无需重新构建网站。
 
-点击上面按钮，登录/注册 Render 后确认即可。部署完成后在 Environment 中添加：
+## 外部系统写入
 
-- `GITHUB_TOKEN` = 你的 GitHub Fine-grained Token（Contents: Read and write）
+向 `https://ke-wan-ji.yiche.workers.dev/save` 发送 POST 请求。把生产密钥放在调用方的服务端密钥管理中，并通过 `Authorization: Bearer <SAVE_API_KEY>` 传入。避免把密钥放进前端或 URL。
 
-详见 [DEPLOY.md](DEPLOY.md)。
-
-服务接口，用于把定时任务产出的 JSON 增量保存到本地 `ideas.json` 文件。
-
-## 功能
-
-- POST `/save`：接收定时任务的完整 JSON，按 `postid` 去重后增量写入本地文件。
-- 新 idea 会附带 `_window` 和 `_generated_at` 元数据。
-- ideas 按 `posted_at` 降序排列（最新在前）。
-- GET `/stats`：查看当前存储统计。
-- GET `/ideas`：分页获取已保存的 ideas。
-
-## 本地运行
-
-```bash
-pip install -r requirements.txt
-uvicorn app:app --reload --host 0.0.0.0 --port 8000
-```
-
-## 调用示例
-
-```bash
-curl -X POST http://localhost:8000/save \
+```sh
+curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
+  -H "Authorization: Bearer $SAVE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d @sample.json
+  --data-binary @sample.json
 ```
 
-或者直接用 Python：
+- 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 100 条、512 KiB，建议每批 25 条。
+- 每条至少提供 `postid`、`title`、`posted_at`。日期使用带时区的 ISO 8601 格式。链接仅允许 HTTP 或 HTTPS。整批校验通过后才写入，记录内容会公开展示。
+- 建议把 `postid` 作为十进制字符串发送，例如 `"2136465732909281480"`。接口也接受未丢失精度的整数原文。JavaScript 调用方应在读取源数据时就保留字符串。
+- 按 `postid` 只新增，重复提交不会覆盖已有内容。返回 `added`、`skipped`、`total`、`added_postids` 等字段。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
+- 可用 `GET /ideas/<postid>` 立即验证写入。首页列表有一分钟边缘缓存，前端缓存的新鲜期也为一分钟。页面的刷新按钮使用 `fresh=1` 绕过边缘缓存。
 
-```python
-from ideas_store import save_incremental
-import json
+## 查询
 
-with open("sample.json") as f:
-    data = json.load(f)
+| 接口 | 说明 |
+| --- | --- |
+| `GET /stats` | 总量和最后更新时间 |
+| `GET /ideas?limit=20` | 最新在前，返回 `ideas`、全库 `total` 和 `next_cursor` |
+| `GET /ideas?limit=20&cursor=...` | 使用上页的字符串游标继续，保留原筛选和排序条件 |
+| `GET /ideas?sort=oldest&facets=1` | 最早在前，首屏附带全库标签计数 |
+| `GET /ideas?q=滑板&platform=browser` | 按标题、作者、玩法等全文检索，结合筛选 |
+| `GET /ideas?tool=blender&tool=three.js&lang=en&playable=1` | 同类标签取并集，不同类别取交集 |
+| `GET /ideas/2136672703889482144` | 单条详情，未收录时返回 404 |
 
-result = save_incremental(data)
-print(result)
-```
+其他筛选项有 `model` 和 `repo=1`。列表默认 50 条，上限 100 条。为兼容旧接口保留 `offset`，深翻页使用游标。查询和写入均使用参数绑定。D1 按读取行和写入行计算额度，索引、触发器和全文检索会影响用量。
 
-## 文件说明
+## 开发与上线
 
-- `ideas.json`：持久化存储文件（自动创建）
-- `ideas_store.py`：核心增量保存逻辑（可独立使用）
-- `app.py`：FastAPI 服务接口
-- `sample.json`：示例数据
-
-存储路径默认为当前目录下的 `ideas.json`。
-
-## Render 免费实例持久化（推荐）
-
-设置环境变量：
-
-```
-STORE_BACKEND=github
-GITHUB_TOKEN=ghp_...
-GITHUB_OWNER=tvgh
-GITHUB_REPO=game-ideas-store
-```
-
-数据会写入仓库的 `ideas.json`，重启/休眠不丢失。详见 [DEPLOY.md](DEPLOY.md)。
-
-## 展示页
-
-[web/](web/) 是「可玩集」前端源码：读取 `GET /ideas`，在卡片里播放 `media_url`，并用模型、工具、平台、语言做筛选。
+详见 [Cloudflare 运维说明](CLOUDFLARE.md)。当前生产环境不依赖 Python、GitHub 或 Render。旧版 Render 文件保留供切换期间参考。仓库中的 `ideas.json` 是初始快照，生产数据以 D1 为准。

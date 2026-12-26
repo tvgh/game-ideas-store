@@ -1,0 +1,11 @@
+node_modules
+dist/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+*.tsbuildinfo
+__pycache__/
+.DS_Store
+._*

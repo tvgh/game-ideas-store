@@ -1,0 +1,196 @@
+import { canonModel } from "../web/src/lib/ideas.ts";
+
+export class Invalid extends Error {}
+
+type Item = Record<string, unknown>;
+function record(value: unknown): value is Item {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function string(value: unknown, field: string, max = 4096) {
+  if (value == null) return "";
+  if (typeof value !== "string" || value.length > max || value.includes("\0")) {
+    throw new Invalid("Invalid " + field);
+  }
+  return value.trim();
+}
+
+function labels(value: unknown) {
+  if (value == null) return [];
+  if (!Array.isArray(value) || value.length > 32) throw new Invalid("Invalid tag list");
+  return [...new Set(value.map((label) => string(label, "label", 80)).filter(Boolean))];
+}
+
+function link(value: unknown) {
+  const url = string(value, "URL");
+  if (!url) return null;
+  if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) throw new Invalid("Invalid URL");
+  return url;
+}
+
+// Give FTS5 one token per CJK character, so short phrases also match inside a title.
+function tokenize(text: string) {
+  return text.normalize("NFKC").replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, " $& ");
+}
+
+export function parseBatch(text: string) {
+  let input: unknown;
+  try {
+    // JSON.parse rounds 19-digit integer IDs. Read the original JSON token instead.
+    input = JSON.parse(text, (key, value, context?: { source?: string }) => {
+      if (key === "postid" && typeof value === "number") {
+        return context?.source ?? (Number.isSafeInteger(value) ? String(value) : null);
+      }
+      return value;
+    });
+  } catch {
+    throw new Invalid("Invalid JSON");
+  }
+  if (!record(input) || !Array.isArray(input.ideas) || input.ideas.length > 100) {
+    throw new Invalid("Expected an ideas array with at most 100 items");
+  }
+  const generated = string(input.generated_at ?? input.last_generated_at, "generated_at", 64) || null;
+  if (generated && !Number.isFinite(Date.parse(generated))) throw new Invalid("Invalid generated_at");
+  const window = string(input.window, "window", 200) || null;
+  const rows = input.ideas.map((raw: unknown) => {
+    if (!record(raw) || typeof raw.postid !== "string" || !/^\d{1,30}$/.test(raw.postid)) {
+      throw new Invalid("Expected a decimal postid");
+    }
+    const title = string(raw.title, "title", 512);
+    const posted_at = string(raw.posted_at, "posted_at", 64);
+    const stamp = Date.parse(posted_at);
+    if (!title || !Number.isFinite(stamp) || stamp < 0 || stamp > 9000000000000)
+      throw new Invalid("Missing title or invalid posted_at");
+    const payload = {
+      ...raw,
+      postid: raw.postid,
+      title,
+      posted_at,
+      who: string(raw.who, "who", 200),
+      llm: string(raw.llm, "llm"),
+      highlight: string(raw.highlight, "highlight"),
+      hype_note: string(raw.hype_note, "hype_note") || null,
+      models: labels(raw.models),
+      tools: labels(raw.tools),
+      platform: string(raw.platform, "platform", 80) || "unspecified",
+      source_lang: string(raw.source_lang, "source_lang", 80) || "unspecified",
+      evidence: string(raw.evidence, "evidence", 80),
+      media_url: link(raw.media_url),
+      post_url: link(raw.post_url),
+      repo_url: link(raw.repo_url),
+      play_url: link(raw.play_url),
+      _window: window ?? (string(raw._window, "_window", 200) || null),
+      _generated_at: string(raw._generated_at, "_generated_at", 64) || generated,
+    };
+    const groups = {
+      model: payload.models.map(canonModel),
+      tool: payload.tools,
+      platform: [payload.platform],
+      lang: [payload.source_lang],
+      has: [payload.play_url ? "play" : "", payload.repo_url ? "repo" : ""].filter(Boolean),
+    };
+    const tags = Object.entries(groups).flatMap(([kind, items]) =>
+      Array.from(new Map(items.map((label) => [label.toLowerCase(), label])), ([value, label]) => ({
+        kind,
+        value,
+        label,
+      })),
+    );
+    const search = tokenize(
+      [
+        title,
+        payload.who,
+        payload.highlight,
+        payload.llm,
+        payload.hype_note,
+        ...payload.models,
+        ...payload.tools,
+      ].join(" "),
+    );
+    return { payload, tags, stamp, search };
+  });
+  return { rows, generated };
+}
+
+// All statements in a D1 batch are transactional. Duplicate IDs never fire the insert trigger.
+// Encoding time in rowid lets FTS5 and tag indexes stream results in date order.
+// Reserve a million positions per millisecond. SQL alone handles the 64-bit values.
+// Each batch starts above previously committed rows with the same timestamp.
+export const insertSQL = `
+  WITH incoming AS MATERIALIZED (
+    SELECT key, value, (value->>'stamp')*1000000 AS base FROM json_each(?)
+  )
+  INSERT INTO ideas(id, postid, stamp, payload, tags, search_text)
+  SELECT coalesce((SELECT max(id)+1 FROM ideas WHERE id BETWEEN base AND base+999999),base)+key,
+    value->>'$.payload.postid', value->>'stamp', value->'payload', value->'tags', value->>'search'
+  FROM incoming WHERE true
+  ON CONFLICT(postid) DO NOTHING RETURNING postid`;
+
+export const statsSQL = "SELECT total, last_generated_at, last_updated FROM catalog WHERE id=1";
+
+function numberParam(value: string | null, fallback: number, min: number, max: number) {
+  if (value === null) return fallback;
+  if (!/^\d+$/.test(value) || +value < min || +value > max) throw new Invalid("Invalid pagination");
+  return +value;
+}
+
+export function listQuery(params: URLSearchParams) {
+  const limit = numberParam(params.get("limit"), 50, 1, 100);
+  const offset = numberParam(params.get("offset"), 0, 0, 100000);
+  const after = params.get("cursor");
+  const asc = params.get("sort") === "oldest";
+  const dir = asc ? "ASC" : "DESC";
+  const args: (string | number)[] = [];
+  const where: string[] = [];
+  const bind = (value: string | number) => "?" + args.push(value);
+  let branches: string[] = [];
+  const q = string(params.get("q"), "q", 80);
+  let from = "ideas i";
+  let timeline = "i.id";
+  if (q) {
+    const words = q.normalize("NFKC").match(/[\p{L}\p{N}]+/gu) ?? [];
+    if (!words.length) throw new Invalid("Search requires letters or numbers");
+    from = "search CROSS JOIN ideas i ON i.id=search.rowid";
+    timeline = "search.rowid";
+    const phrase = words.map((word) => '"' + tokenize(word).trim() + '"*').join(" AND ");
+    where.push("search MATCH " + bind(phrase));
+  }
+
+  const groups = ["model", "tool", "platform", "lang"].map((kind) => ({
+    kind,
+    values: params
+      .getAll(kind)
+      .filter(Boolean)
+      .map((s) => (kind === "model" ? canonModel(s) : s).toLowerCase()),
+  }));
+  if (params.get("playable") === "1") groups.push({ kind: "has", values: ["play"] });
+  if (params.get("repo") === "1") groups.push({ kind: "has", values: ["repo"] });
+  if (groups.flatMap((g) => g.values).length > 32) throw new Invalid("Too many filters");
+  // Merge ordered streams for multi-select instead of scanning the whole timeline.
+  // Numbered placeholders let each UNION branch reuse the other predicates.
+  for (const { kind, values } of groups.sort((a, b) => a.values.length - b.values.length)) {
+    if (!values.length) continue;
+    const kindParam = bind(kind);
+    if (!q && timeline === "i.id") {
+      from = "tags t CROSS JOIN ideas i ON i.id=t.idea_id";
+      timeline = "t.idea_id";
+      branches = values.map((value) => `t.kind=${kindParam} AND t.value=${bind(value)}`);
+    } else {
+      where.push(`EXISTS (SELECT 1 FROM tags f WHERE f.kind=${kindParam}
+        AND f.value IN (${values.map(bind).join(",")}) AND f.idea_id=i.id)`);
+    }
+  }
+  if (after) {
+    if (!/^\d{1,19}$/.test(after) || offset) throw new Invalid("Invalid cursor");
+    where.push(`${timeline} ${asc ? ">" : "<"} CAST(${bind(after)} AS INTEGER)`);
+  }
+  const parts = (branches.length ? branches : [""]).map((predicate) => {
+    const clauses = [...where, predicate].filter(Boolean);
+    return `SELECT i.payload, CAST(i.id AS TEXT) AS cursor, ${timeline} AS sort_key
+      FROM ${from} ${clauses.length ? "WHERE " + clauses.join(" AND ") : ""}`;
+  });
+  const sql = `SELECT payload,cursor FROM (
+    ${parts.join(" UNION ")} ORDER BY sort_key ${dir} LIMIT ${bind(limit + 1)} OFFSET ${bind(offset)}
+  )`;
+  return { sql, args, limit, offset };
+}

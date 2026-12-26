@@ -1,0 +1,112 @@
+import { insertSQL, Invalid, listQuery, parseBatch, statsSQL } from "./catalog.ts";
+
+type Env = { DB: D1Database; SAVE_API_KEY: string };
+type Stats = { total: number; last_generated_at: string | null; last_updated: string | null };
+const json = (data: unknown, status = 200) =>
+  Response.json(data, {
+    status,
+    headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+  });
+
+async function save(request: Request, env: Env) {
+  if (!env.SAVE_API_KEY) return json({ detail: "Writes unavailable" }, 503);
+  const encoder = new TextEncoder();
+  const actual = encoder.encode(request.headers.get("Authorization") ?? "");
+  const expected = encoder.encode("Bearer " + env.SAVE_API_KEY);
+  if (actual.length !== expected.length || !crypto.subtle.timingSafeEqual(actual, expected)) {
+    return json({ detail: "Unauthorized" }, 401);
+  }
+  if (Number(request.headers.get("content-length")) > 524288) return json({ detail: "Batch too large" }, 413);
+  const text = await request.text();
+  if (encoder.encode(text).length > 524288) return json({ detail: "Batch too large" }, 413);
+  const { rows, generated } = parseBatch(text);
+  const [inserted, , stats] = await env.DB.batch<Record<string, unknown>>([
+    env.DB.prepare(insertSQL).bind(JSON.stringify(rows)),
+    env.DB.prepare(
+      "UPDATE catalog SET last_generated_at=coalesce(?,last_generated_at), last_updated=? WHERE id=1",
+    ).bind(generated, new Date().toISOString()),
+    env.DB.prepare(statsSQL),
+  ]);
+  const ids = inserted.results.map((row) => row.postid);
+  return json({
+    status: "ok",
+    backend: "d1",
+    added: ids.length,
+    skipped: rows.length - ids.length,
+    added_postids: ids,
+    ...stats.results[0],
+    store_path: "d1:ideas",
+  });
+}
+
+async function read(url: URL, db: D1Database) {
+  const detail = /^\/ideas\/(\d{1,30})$/.exec(url.pathname);
+  if (detail) {
+    const data = await db
+      .prepare("SELECT payload FROM ideas WHERE postid=?")
+      .bind(detail[1])
+      .first<string>("payload");
+    return data ? json(JSON.parse(data)) : json({ detail: "Not found" }, 404);
+  }
+  if (url.pathname !== "/ideas" && url.pathname !== "/stats") return json({ detail: "Not found" }, 404);
+  const stats = await db.prepare(statsSQL).first<Stats>();
+  if (!stats) throw new Error("Catalog unavailable");
+  if (url.pathname === "/stats") return json({ ...stats, total_ideas: stats.total, store_path: "d1:ideas" });
+
+  const { sql, args, limit, offset } = listQuery(url.searchParams);
+  const { results } = await db
+    .prepare(sql)
+    .bind(...args)
+    .all<{ payload: string; cursor: string }>();
+  const page = results.slice(0, limit);
+  const end = page.at(-1);
+  const facets =
+    url.searchParams.get("facets") === "1" && !url.searchParams.has("cursor")
+      ? (
+          await db
+            .prepare(
+              "SELECT kind,value AS key,label,count FROM facets WHERE kind!='has' ORDER BY count DESC,label",
+            )
+            .all()
+        ).results
+      : undefined;
+  return json({
+    total: stats.total,
+    offset,
+    limit,
+    ideas: page.map((row) => JSON.parse(row.payload)),
+    facets,
+    next_cursor: results.length > limit && end ? end.cursor : null,
+  });
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    try {
+      const url = new URL(request.url);
+      if (url.pathname === "/save") {
+        return request.method === "POST" ? await save(request, env) : json({ detail: "POST required" }, 405);
+      }
+      if (request.method !== "GET") return json({ detail: "GET required" }, 405);
+      if (url.pathname !== "/ideas" || url.searchParams.has("fresh") || url.searchParams.has("cursor")) {
+        return await read(url, env.DB);
+      }
+      // Cache public first pages for one minute. Manual refresh bypasses edge cache.
+      url.searchParams.sort();
+      const key = new Request(url);
+      const cache = caches.default;
+      const hit = await cache.match(key);
+      if (hit) return hit;
+      const response = await read(url, env.DB);
+      if (response.ok) {
+        response.headers.set("Cache-Control", "public, max-age=0, s-maxage=60");
+        ctx.waitUntil(cache.put(key, response.clone()).catch(() => {}));
+      }
+      return response;
+    } catch (error) {
+      if (error instanceof Invalid) return json({ detail: error.message }, 400);
+      console.error(error);
+      return json({ detail: "Catalog unavailable" }, 503);
+    }
+  },
+};
