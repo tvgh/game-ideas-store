@@ -108,9 +108,9 @@ def _github_save(data: Dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
-def load_store(path: Path = DEFAULT_STORE_PATH) -> Dict[str, Any]:
+def load_store(path: Path = DEFAULT_STORE_PATH, refresh: bool = False) -> Dict[str, Any]:
     global _cache
-    if _cache is not None:
+    if _cache is not None and not refresh:
         return _cache
 
     if STORE_BACKEND == "github":
