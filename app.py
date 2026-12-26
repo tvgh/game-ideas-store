@@ -67,7 +67,7 @@ async def save_ideas(payload: Dict[str, Any] = Body(...)):
 
 @app.get("/stats", summary="Get current store stats")
 async def get_stats():
-    store = load_store()
+    store = load_store(refresh=True)
     return {
         "total_ideas": store["total_count"],
         "last_generated_at": store.get("last_generated_at"),
@@ -77,7 +77,7 @@ async def get_stats():
 
 @app.get("/ideas", summary="Get all stored ideas")
 async def get_ideas(limit: int = 50, offset: int = 0):
-    store = load_store()
+    store = load_store(refresh=True)
     ideas = store["ideas"][offset:offset + limit]
     return {
         "total": store["total_count"],
