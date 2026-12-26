@@ -1,5 +1,15 @@
 # Game Ideas Incremental Store
 
+## 一键部署到公网
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tvgh/game-ideas-store)
+
+点击上面按钮，登录/注册 Render 后确认即可。部署完成后在 Environment 中添加：
+
+- `GITHUB_TOKEN` = 你的 GitHub Fine-grained Token（Contents: Read and write）
+
+详见 [DEPLOY.md](DEPLOY.md)。
+
 服务接口，用于把定时任务产出的 JSON 增量保存到本地 `ideas.json` 文件。
 
 ## 功能

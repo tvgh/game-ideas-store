@@ -6,5 +6,16 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     envVars:
+      - key: STORE_BACKEND
+        value: github
+      - key: GITHUB_OWNER
+        value: tvgh
+      - key: GITHUB_REPO
+        value: game-ideas-store
+      - key: GITHUB_PATH
+        value: ideas.json
+      - key: GITHUB_BRANCH
+        value: main
       - key: PYTHON_VERSION
         value: 3.12.0
+      # GITHUB_TOKEN must be set manually in Render dashboard after deploy
