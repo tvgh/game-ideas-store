@@ -17,7 +17,7 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
   --data-binary @sample.json
 ```
 
-- 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 500 条，请求体不超过 512 KiB。
+- 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 1000 条，请求体不超过 512 KiB。
 - 每条至少提供 `postid`、`title`、`posted_at`。日期使用带时区的 ISO 8601 格式。链接仅允许 HTTP 或 HTTPS。整批校验通过后才写入，记录内容会公开展示。
 - 建议把 `postid` 作为十进制字符串发送，例如 `"2136465732909281480"`。接口也接受未丢失精度的整数原文。JavaScript 调用方应在读取源数据时就保留字符串。
 - 按 `postid` 只新增，重复提交不会覆盖已有内容。返回 `added`、`skipped`、`total`、`added_postids` 等字段。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
