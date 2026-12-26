@@ -15,6 +15,8 @@ Worker 和 D1 都名为 `ke-wan-ji`，数据库通过 [cloudflare.config.ts](clo
 
 ## 1. 确定要发布的提交
 
+媒体域名使用独立 Worker。CI 检查其构建，主站部署令牌仅发布原有站点。变更 `media-worker/` 时按[独立媒体服务说明](CLOUDFLARE.md#独立媒体服务)单独发布和验证。同步脚本更新需同时复制到 Mac mini。
+
 在仓库根目录使用 Git、已登录的 GitHub CLI（`gh`）、Bash、curl 和 jq。下列命令在同一 Bash 会话中执行。先核对仓库、分支及工作区，保留其他人的未提交改动。
 
 ```bash

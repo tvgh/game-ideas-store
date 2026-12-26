@@ -1,16 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { format, parseISO } from "date-fns";
-import { ArrowRight, ArrowUpRight, CodeXml, Film, Gamepad2, ImageOff, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CodeXml, Film, Gamepad2, ImageOff, Play, X } from "lucide-react";
 import {
   canonModel,
   EVIDENCE_LABEL,
+  hasOnlyPlayLink,
   isVideoUrl,
   LANG_LABEL,
   named,
   PLATFORM_LABEL,
   type Idea,
 } from "../lib/ideas";
+import { mediaLinks } from "../lib/media";
 
 function when(iso: string | null | undefined, dateOnly = false): string {
   if (!iso) return "";
@@ -57,7 +59,18 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
         aria-haspopup="dialog"
         onClick={onOpen}
       >
-        <Media url={idea.media_url} title={idea.title} />
+        {hasOnlyPlayLink(idea) ? (
+          <span
+            aria-hidden="true"
+            className="relative flex aspect-video w-full items-center justify-center overflow-hidden border-2 bg-inset shadow-key"
+            style={{ backgroundImage: "radial-gradient(#0002 1px, transparent 1px)", backgroundSize: "12px 12px" }}
+          >
+            <Gamepad2 className="size-20 -rotate-12 fill-accent" strokeWidth={1.6} />
+            <span className="absolute bottom-2 left-2 border-2 bg-white px-2 py-1 text-xs font-bold">可试玩</span>
+          </span>
+        ) : (
+          <Media key={idea.media_url} url={idea.media_url} title={idea.title} />
+        )}
         <span className="flex w-full flex-1 flex-col border-2 bg-inset group-hover:bg-[#fffceb]">
           <span className="flex items-center gap-1 bg-black px-2 py-1 text-[11px] font-bold text-white">
             查看游戏详情 <ArrowRight size={13} />
@@ -99,6 +112,8 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
 }
 
 export function IdeaDetail({ idea }: { idea: Idea }) {
+  const playOnly = hasOnlyPlayLink(idea);
+  const mirror = mediaLinks(idea.media_url);
   const info = [
     ["模型", idea.models.map(canonModel).join("、")],
     ["工具", idea.tools.join("、")],
@@ -126,7 +141,7 @@ export function IdeaDetail({ idea }: { idea: Idea }) {
         </Dialog.Close>
       </div>
       <div className="space-y-4 p-4 sm:p-6">
-        <Media url={idea.media_url} title={idea.title} controls />
+        {!playOnly && <Media key={idea.media_url} url={idea.media_url} title={idea.title} controls />}
         <div className="flex flex-wrap gap-2.5">
           {idea.play_url && <PlayLink href={idea.play_url} />}
           {idea.post_url && (
@@ -139,9 +154,9 @@ export function IdeaDetail({ idea }: { idea: Idea }) {
               <CodeXml size={17} /> 源码
             </a>
           )}
-          {idea.media_url && (
+          {idea.media_url && !playOnly && (
             <a className="key" href={idea.media_url} target="_blank" rel="noreferrer">
-              <Film size={17} /> 打开媒体
+              <Film size={17} /> {mirror ? "原始媒体" : "打开媒体"}
             </a>
           )}
         </div>
@@ -162,62 +177,71 @@ export function IdeaDetail({ idea }: { idea: Idea }) {
 }
 
 function Media({ url, title, controls = false }: { url: string | null; title: string; controls?: boolean }) {
-  const frameRef = useRef<HTMLSpanElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [inView, setInView] = useState(controls);
+  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+  const mirror = mediaLinks(url);
   const video = url && isVideoUrl(url);
+  const image = controls ? mirror?.file : mirror?.preview;
+  const preview = video ? mirror?.preview : imageFailed ? url : image ?? url;
+  const frame = "relative block aspect-video w-full overflow-hidden border-2 shadow-key";
 
-  useEffect(() => {
-    const node = frameRef.current;
-    if (!node || controls || !video) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [controls, video]);
-
-  useEffect(() => {
-    const player = videoRef.current;
-    if (!player || controls) return;
-    if (inView && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void player.play().catch(() => undefined);
-    } else {
-      player.pause();
-    }
-  }, [inView, controls]);
-
-  return (
-    <span
-      ref={frameRef}
-      className="relative block aspect-video w-full overflow-hidden border-2 bg-paper shadow-key"
-    >
-      {!url || failed ? (
+  if (!url || failed) {
+    return (
+      <span className={frame + " bg-paper"}>
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3 text-center text-sm font-medium text-muted">
           <ImageOff size={24} />
           {!url ? "暂无演示" : controls ? "预览加载失败，可打开原始媒体" : "演示暂时无法预览"}
         </span>
-      ) : video ? (
-        <video
-          ref={videoRef}
-          src={url}
-          muted
-          loop
-          playsInline
-          controls={controls}
-          preload={inView ? "metadata" : "none"}
-          className={controls ? "size-full bg-black object-contain" : "size-full object-cover"}
-          onError={() => setFailed(true)}
-        />
-      ) : (
+      </span>
+    );
+  }
+
+  // Don't attach an MP4 source until the visitor explicitly presses play.
+  if (playing) {
+    return (
+      <video
+        src={mirror?.file ?? url}
+        poster={imageFailed ? undefined : mirror?.preview}
+        aria-label={title}
+        controls
+        autoPlay
+        playsInline
+        className={frame + " bg-black object-contain"}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  const cover = (
+    <>
+      {preview && !(video && imageFailed) && (
         <img
           referrerPolicy="no-referrer"
           loading={controls ? "eager" : "lazy"}
-          src={url}
+          src={preview}
           alt={title}
           className={controls ? "size-full bg-black object-contain" : "size-full object-cover"}
-          onError={() => setFailed(true)}
+          onError={() => {
+            if (video || (mirror && !imageFailed)) setImageFailed(true);
+            else setFailed(true);
+          }}
         />
       )}
-    </span>
+      {video && (
+        <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <span className="key bg-accent group-hover:bg-white">
+            <Play size={18} fill="currentColor" /> {controls ? "播放演示" : "视频演示"}
+          </span>
+        </span>
+      )}
+    </>
+  );
+  return video && controls ? (
+    <button type="button" className={"group bg-paper " + frame} aria-label="播放演示" onClick={() => setPlaying(true)}>
+      {cover}
+    </button>
+  ) : (
+    <span className={frame + " bg-paper"}>{cover}</span>
   );
 }

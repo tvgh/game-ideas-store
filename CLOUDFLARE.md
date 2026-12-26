@@ -81,10 +81,62 @@ node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788 catalog.json
 
 第二条命令用于向本地 D1 恢复。脚本按 25 条一批调用接口，已存在的 ID 会被跳过。生产恢复前先在本地校验。大批量回填需分日安排，观察 D1 的写入行数。修改原始迁移不会更新已有数据库，请新增编号迁移。
 
-[定时导出工作流](.github/workflows/scheduled-check.yml) 每天 UTC 06:17 计划运行，从公开 API 读取数据，无需生产写入密钥。在 [导出记录](https://github.com/tvgh/game-ideas-store/actions/workflows/scheduled-check.yml) 选择成功的运行，下载保留 7 天的 `game-ideas-d1` 构件，解压后得到 `catalog.json`。R2 未启用。
+[定时导出工作流](.github/workflows/scheduled-check.yml) 每天 UTC 06:17 计划运行，从公开 API 读取数据，无需生产写入密钥。在 [导出记录](https://github.com/tvgh/game-ideas-store/actions/workflows/scheduled-check.yml) 选择成功的运行，下载保留 7 天的 `game-ideas-d1` 构件，解压后得到 `catalog.json`。媒体同步使用独立的 R2 桶，不在这份快照内。
 
 ## 容量和媒体
 
 以当前 25 条数据为样本，按不同 ID 和时间模拟 10 万条，含标签、全文索引的本地 SQLite 约 264 MB。实际占用取决于文本、标签、插入顺序和数据库碎片。不要将这个结果视作容量保证。D1 免费单库上限为 500 MB，每日 500 万行读、10 万行写。每天 1 万次查询时，平均每次预算约 500 行，还需扣除备份和其他访问。关注 D1 的 rows_read、rows_written、存储量和 Workers CPU 时间。
 
-媒体由浏览器直连外部链接，失败时可打开详情中的原帖。Worker 不代理或保存第三方视频。旧版 Render 与 D1 相互独立。切换采集任务时要更新目标 URL 和密钥，并核对切换期间新增的记录。
+主站 Worker 和 Render 不转发视频。游戏 D1 保留原始链接。旧版 Render 与 D1 相互独立。切换采集任务时要更新目标 URL 和密钥，并核对切换期间新增的记录。
+
+### 媒体费用和保护
+
+在本机仓库运行 `npm run media:budget`，使用现有 cf 登录状态只读查询媒体预算、存储桶公开状态和订阅。查看[账单](https://dash.cloudflare.com/?to=/:account/billing/billable-usage)确认实际用量。Cloudflare [预算告警](https://developers.cloudflare.com/billing/manage/budget-alerts/)在账户按量费用到达 1 美元时发送邮件，原有告警保留。告警不会停服，R2 暂无[按金额停用](https://developers.cloudflare.com/billing/manage/spend-management/)的开关。
+
+| 本项目 | 防护 | R2 Standard 每月免费量 |
+| --- | --- | --- |
+| 存储 | 8 GB 提醒，9 GB 前停止新增 | 10 GB 月 |
+| A 类 | 上传和列目录合计每 UTC 日最多 5,000 次 | 100 万次 |
+| B 类 | 每个媒体请求最多一次 R2 读取。Workers Free 账户每天共享 10 万请求 | 1,000 万次 |
+| 公网传输 | 浏览器缓存一年，边缘缓存，按需播放 | R2 出站免流量费 |
+
+按每个账期最多跨越 32 个 UTC 日期估算，本站路径的上界为 9 GB、16 万次 A 类和 320 万次 B 类，预计 R2 每月新增 0 美元。按[官方价](https://developers.cloudflare.com/r2/pricing/)，超过免费量后的 A、B 类每百万次分别为 4.50、0.36 美元，按整计费单位向上取整。本订阅的标准存储超额费在 2027 年 3 月 15 日从 0.015 调整到 0.0185 美元/GB 月。以上不含其他桶、直连 S3、人工操作或本机电费。升级 Workers 套餐、开放存储桶或新增其他项目时需要重新核算。免费请求额度耗尽时，主站 API 和媒体都可能暂时不可用。
+
+[媒体 Worker](media-worker/index.ts)只对外提供指定文件的 GET 和 HEAD。上传和列目录必须独立鉴权。每次先在专用 D1 中原子预留操作数和字节数，超额返回 429，记账失败返回 503。失败或中断的上传不自动退回额度。若预留值与实际存储相差很大，先暂停上传，核对所有对象、在途写入和历史账期峰值，再核销多预留的字节。不得清空预算表。缓存命中时无需回源。域名防盗链[规则](media-worker/firewall.json)拦截携带外站来源的请求，允许空来源，无法防止伪造来源。
+
+### 独立媒体服务
+
+媒体服务不使用主站 CI 的发布密钥。只有修改 `media-worker/` 时才需单独发布。项目使用私有 R2 Standard 桶 `ke-wan-ji-media`（亚太）和独立的 D1 `ke-wan-ji-media-budget`。禁止给桶绑定公网域名或打开 r2.dev。`media.gameidea.net` 绑定到媒体 Worker，关闭 workers.dev 和预览。新建空环境时先在专用 D1 执行 [budget.sql](media-worker/budget.sql)，仅空桶可从零记账。不得对游戏库执行该文件。
+
+```sh
+cd media-worker
+../node_modules/.bin/tsc --noEmit
+../node_modules/.bin/vite build
+cf deploy --prebuilt --no-provision --dry-run
+cf deploy --prebuilt --no-provision
+```
+
+首次发布或轮换凭据时，最后一条命令追加 `--secrets-file "$HOME/.config/ke-wan-ji/media-upload.env"`。文件仅含 `MEDIA_SYNC_TOKEN`，由 32 字节安全随机数生成 64 位十六进制字符串。Mac mini 上的同名文件通过 SSH 传递，双方权限 600。不要复用主站写入密钥。禁止在仓库、构建目录或日志保存凭据。
+
+### Mac mini 媒体同步
+
+[同步脚本](scripts/media-sync.mjs)读取主站公开目录，只处理[允许的路径](web/src/lib/media.ts)，包括 `video.twimg.com` 的 MP4 和 `pbs.twimg.com/media` 的图片。仅同步有权再分发的内容。两个前端共享同一份路径规则，详情保留原始链接。
+
+Mac mini 使用 Node.js 24、Homebrew 的 `ffmpeg` 和 `webp`。将 `scripts/media-sync.mjs`、`scripts/media-convert.mjs`、`scripts/install-media.sh`、`web/src/lib/media.ts` 按原目录结构复制到 `~/.local/share/ke-wan-ji-media/`，目录权限 700。使用安装时的 Node 绝对路径，升级 Node 后重新安装任务。更新时先暂停任务，再同步脚本和路径规则。
+
+```sh
+cd ~/.local/share/ke-wan-ji-media
+# pilot.txt 每行一个原始链接，最多 10 条
+node scripts/media-sync.mjs --pilot pilot.txt --prepare-only
+node scripts/media-sync.mjs --pilot pilot.txt
+# 核对 HTTP 206、Content-Range、Content-Type、Cache-Control 和实际播放
+curl -fsS -D - -o /dev/null --range 0-1023 https://media.gameidea.net/v1/v-2136682062593826816-DBVmRlbCjIqeHwf9.mp4
+bash scripts/install-media.sh --check
+bash scripts/install-media.sh --enable
+launchctl print "gui/$(id -u)/net.gameidea.media"
+tail -n 30 sync.log errors.log
+```
+
+用户登录后 LaunchAgent 每 10 分钟检查一次 `/stats`。总量变化时重新分页读取目录，覆盖补录的旧帖子。总量不变时每天核对一次。按文件名去重，最多同时转码两条。超过 50 个待同步条目时使用六个并发任务，其余时间只用两个。视频源上限 512 MB，图片 24 MB，单个上传文件 95 MB。使用 VideoToolbox 压缩至最高 720p，兼容的低码率视频直接复制视频流。上传成功后清理缓存，失败一小时后重试，持续失败则间隔一天。达到阈值时写入日志并尝试发送 macOS 通知。手动复查可运行 `node scripts/media-sync.mjs --sync --force`，仍执行容量保护。
+
+暂停至下次登录可用 `launchctl bootout "gui/$(id -u)/net.gameidea.media"`。长期停用时在暂停后移走 `~/Library/LaunchAgents/net.gameidea.media.plist`。已上传媒体可独立访问。回退前端按部署手册操作，保留存储桶和域名供已缓存页面使用。

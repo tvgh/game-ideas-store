@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mediaKeys, mediaLinks } from "../web/src/lib/media.ts";
+import { hasOnlyPlayLink, isVideoUrl } from "../web/src/lib/ideas.ts";
+import { missing, quota, readCatalog, uniqueMedia } from "../scripts/media-sync.mjs";
+
+const video = "https://video.twimg.com/amplify_video/2136682062593826816/vid/avc1/1008x1792/DBVmRlbCjIqeHwf9.mp4";
+const image = "https://pbs.twimg.com/media/photo_1.jpg";
+
+test("an imported game page is never fetched as a thumbnail", () => {
+  const game = "https://example.org/game/";
+  assert.equal(hasOnlyPlayLink({ media_url: game, play_url: game }), true);
+  for (const source of [null, video, image, game + "cover.png?size=small"]) {
+    assert.equal(hasOnlyPlayLink({ media_url: source, play_url: source }), false);
+  }
+  assert.equal(hasOnlyPlayLink({ media_url: image, play_url: game }), false);
+});
+
+test("Mac mini and both web builds use the same versioned filenames", () => {
+  const base = "https://media.gameidea.net/v1/v-2136682062593826816-DBVmRlbCjIqeHwf9";
+  assert.deepEqual(mediaLinks(video + "?tag=14"), { file: base + ".mp4", preview: base + ".webp" });
+  assert.equal(isVideoUrl(video + "#t=1"), true);
+  assert.equal(isVideoUrl(image + "?q=test.mp4"), false);
+  assert.equal(mediaKeys("https://video.twimg.com/tweet_video/abc.mp4").video, true);
+  assert.equal(mediaKeys("https://video.twimg.com/ext_tw_video/11/pu/vid/avc1/720x1280/A-B.mp4").file, "v1/v-11-A-B.mp4");
+  assert.equal(mediaKeys(image).preview, "v1/t-photo_1.webp");
+  assert.deepEqual(mediaKeys(image), mediaKeys("https://pbs.twimg.com/media/photo_1?format=jpg&name=small"));
+  assert.equal(uniqueMedia([video, video + "?tag=14", image, image, null]).length, 2);
+});
+
+test("unrelated URLs, alternate protocols, credentials and unsafe paths are never mirrored", () => {
+  for (const url of [null, "", "bad", "https://example.org/game.mp4", "https://pbs.twimg.com/",
+    image.replace("https:", "http:"), image.replace("com", "com.other.net"),
+    image.replace("com", "com:8080"), image.replace("pbs", "user@pbs"),
+    image.replace("photo", "%2Fphoto"), image.replace("jpg", "svg"), video.replace("mp4", "mov")]) {
+    assert.equal(mediaLinks(url), null);
+  }
+});
+
+test("inventory excludes complete pairs and retries incomplete uploads", () => {
+  const items = uniqueMedia([image, video]);
+  const inventory = new Map([[items[0].file, 100], [items[0].preview, 20], [items[1].file, 10000]]);
+  assert.deepEqual(missing(items, inventory), [items[1]]);
+  inventory.set(items[1].preview, 0);
+  assert.deepEqual(missing(items, inventory), [items[1]]);
+  inventory.set(items[1].preview, 20);
+  assert.deepEqual(missing(items, inventory), []);
+});
+
+test("the storage check reserves the complete batch before uploading", () => {
+  assert.equal(quota(7_900_000_000, 10_000), "ok");
+  assert.equal(quota(7_999_999_999, 1), "warn");
+  assert.equal(quota(8_999_999_999, 1), "warn");
+  assert.equal(quota(8_999_999_999, 2), "stop");
+});
+
+test("catalog handles backfills, duplicate links and aborts on inconsistent pagination", async () => {
+  const pages = [{ total: 3, ideas: [{ postid: "3", media_url: video }], next_cursor: "11" },
+    { total: 3, ideas: [{ postid: "2", media_url: video }, { postid: "1", media_url: image }], next_cursor: null }];
+  const results = await readCatalog(3, async path => pages[Number(path.includes("cursor=11"))]);
+  assert.deepEqual(results, uniqueMedia([video, image]));
+  await assert.rejects(readCatalog(2, async () => pages[0]), /catalog changed/);
+  await assert.rejects(readCatalog(3, async () => pages[0]), /duplicate page/);
+  await assert.rejects(readCatalog(3, async () => pages[1]), /incomplete/);
+});

@@ -71,9 +71,17 @@ test("multi-row insert, duplicate in batch and stable cursor at matching timesta
 
 test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
   const { db, save, list } = fixture();
-  const total = save(seed).length;
-  assert.equal(total, JSON.parse(seed).ideas.length);
-  assert.deepEqual(save(seed), []);
+  // The legacy catalog grows independently of the API's 1,000-row batch limit.
+  const { ideas, ...metadata } = JSON.parse(seed, (key, value, context) =>
+    key === "postid" && typeof value === "number" ? context.source : value,
+  );
+  for (let start = 0; start < ideas.length; start += 1000) {
+    const rows = ideas.slice(start, start + 1000);
+    const batch = JSON.stringify({ ...metadata, ideas: rows });
+    assert.equal(save(batch).length, rows.length);
+    assert.deepEqual(save(batch), []);
+  }
+  assert.equal(db.prepare("SELECT total FROM catalog").get().total, ideas.length);
   assert.equal(list("q=滑板")[0].postid, "2136672703889482144");
   assert.ok(list("q=滑板")[0]._generated_at);
   assert.ok(list("platform=browser&lang=en&model=opus+5.6").length);

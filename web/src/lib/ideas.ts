@@ -30,8 +30,15 @@ export function canonModel(raw: string): string {
 }
 
 export function isVideoUrl(url: string): boolean {
-  const path = url.split("?")[0].toLowerCase();
+  const path = url.split(/[?#]/, 1)[0].toLowerCase();
   return path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".mov");
+}
+
+// Some imports repeat the game page in both fields. Never fetch a game as a thumbnail.
+export function hasOnlyPlayLink(idea: Pick<Idea, "play_url" | "media_url">): boolean {
+  const url = idea.media_url;
+  return !!url && url === idea.play_url && !isVideoUrl(url) &&
+    !/\.(?:png|jpe?g|webp|avif|gif|svg)(?:[?#]|$)/i.test(url);
 }
 
 export const PLATFORM_LABEL: Record<string, string> = {

@@ -1,0 +1,8 @@
+[
+  {
+    "action": "block",
+    "description": "Gameidea media - reject unrecognized methods, paths and third-party embeds",
+    "expression": "(http.host eq \"media.gameidea.net\" and ((not http.request.method in {\"GET\" \"HEAD\" \"PUT\"}) or (http.request.uri.path ne \"/sync\" and not starts_with(http.request.uri.path, \"/v1/\")) or (http.referer ne \"\" and not starts_with(http.referer, \"http://www.gameidea.net/\") and not starts_with(http.referer, \"https://www.gameidea.net/\") and not starts_with(http.referer, \"https://gameidea.net/\") and not starts_with(http.referer, \"https://media.gameidea.net/\") and not starts_with(http.referer, \"https://ke-wan-ji.onrender.com/\") and not starts_with(http.referer, \"https://ke-wan-ji.yiche.workers.dev/\"))))",
+    "enabled": true
+  }
+]

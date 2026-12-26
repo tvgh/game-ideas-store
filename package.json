@@ -10,10 +10,12 @@
     "build": "npm run build:cloudflare",
     "build:cloudflare": "tsc --noEmit && tsc -p worker && vite build",
     "build:render": "tsc --noEmit && vite build --mode render",
+    "build:media": "cd media-worker && tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "db:local": "cf d1 migrations apply 15155a61-c838-4796-b0a3-dee4bca7b798 --local",
     "seed:local": "node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788",
     "logs:imports": "node scripts/import-logs.mjs",
+    "media:budget": "node scripts/media-budget.mjs",
     "deploy": "npm run build && cf deploy --prebuilt --no-provision",
     "db:remote": "cf d1 migrations apply 15155a61-c838-4796-b0a3-dee4bca7b798"
   },

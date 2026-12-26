@@ -24,6 +24,10 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 - 可用 `GET /ideas/<postid>` 立即验证写入。列表 API 默认缓存首屏一分钟，网页请求首屏时用 `fresh=1` 绕过缓存。页面在前台每 30 秒及切回标签页时检查 `/stats`，总数变化后自动更新已加载的列表和筛选计数。也可点击刷新按钮立即更新。每页加载 20 款，“已收录”表示全库总数，“已显示”表示当前已加载的款数。
 - 成功写入应返回 JSON，包含 `status: "ok"`、`backend: "d1"` 和 `added`、`skipped` 计数。不要向 Render 静态站发送密钥或写入请求。它没有配置 `/save` 转发，可能返回空的 HTTP 200。
 
+## 媒体和费用
+
+列表只显示视频封面，打开详情后点击「播放演示」才加载 MP4。原始媒体地址保留在详情和 API 中。Mac mini 定时同步 Twitter 视频和图片，两个前端共用 `media.gameidea.net`。在仓库运行 `npm run media:budget` 可以查看已预留容量、当日上传和列目录次数、免费额度估算。详见[费用保护和同步说明](CLOUDFLARE.md#媒体费用和保护)。
+
 ## 查询
 
 | 接口 | 说明 |

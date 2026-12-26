@@ -1,0 +1,114 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { timingSafeEqual } from "node:crypto";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import worker, { reserveSQL } from "../media-worker/index.ts";
+import { inventory } from "../scripts/media-sync.mjs";
+
+const url = "https://media.gameidea.net/v1/v-123-AB_CD.mp4";
+function createLedger() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../media-worker/budget.sql", import.meta.url), "utf8"));
+  return db;
+}
+
+test("ledger reserves bytes and Class A operations together and rolls only the operation counter daily", () => {
+  const db = createLedger();
+  const reserve = size => db.prepare(reserveSQL).get({ 1: size });
+  assert.equal(reserve(9_000_000_000).bytes, 9_000_000_000);
+  assert.equal(reserve(1), undefined);
+  assert.equal(reserve(0).operations, 2);
+  db.exec("UPDATE budget SET operations=4999");
+  assert.equal(reserve(0).operations, 5000);
+  assert.equal(reserve(0), undefined);
+  db.exec("UPDATE budget SET day='2020-01-01'");
+  assert.equal(reserve(0).operations, 1);
+  assert.equal(reserve(1), undefined);
+  db.exec("DELETE FROM budget");
+  assert.equal(reserve(0), undefined);
+  db.close();
+});
+
+test("untrusted paths, query variations and unauthenticated operations never touch R2", async () => {
+  const env = { MEDIA_SYNC_TOKEN: "test" };
+  for (const [target, method, status] of [
+    [url + "?x", "GET", 404], [url + ".js", "GET", 404], [url, "POST", 405],
+    [url, "PUT", 401], ["https://media.gameidea.net/sync", "GET", 401],
+  ]) {
+    const res = await worker.fetch(new Request(target, { method }), env);
+    assert.equal(res.status, status);
+    assert.match(res.headers.get("Cache-Control"), /no-store/);
+  }
+});
+
+test("authenticated writes and listings fail closed before R2 on quota exhaustion or a ledger failure", async t => {
+  if (!crypto.subtle.timingSafeEqual) {
+    crypto.subtle.timingSafeEqual = timingSafeEqual;
+    t.after(() => delete crypto.subtle.timingSafeEqual);
+  }
+  const key = "test";
+  const headers = { Authorization: "Bearer " + key };
+  let calls = 0;
+  const touch = () => { calls++; };
+  const charges = [];
+  for (const status of [429, 503]) {
+    const env = {
+      MEDIA_SYNC_TOKEN: key,
+      MEDIA: { put: touch, list: touch },
+      BUDGET: { prepare: () => ({ bind: size => ({ first() {
+        charges.push(size);
+        if (status === 503) throw new Error("unavailable");
+        return null;
+      } }) }) },
+    };
+    const put = new Request(url, { method: "PUT", headers: { ...headers, "Content-Length": "3" }, body: "abc" });
+    const list = new Request("https://media.gameidea.net/sync", { headers });
+    assert.equal((await worker.fetch(put, env)).status, status);
+    assert.equal((await worker.fetch(list, env)).status, status);
+  }
+  assert.deepEqual(charges, [3, 0, 3, 0]);
+  assert.equal(calls, 0);
+});
+
+test("a full R2 object with an implicit range is cached as 200, explicit ranges return 206 with one read", async () => {
+  let reads = 0;
+  const env = { MEDIA: { async get(key, options) {
+    reads++;
+    assert.equal(key, "v1/v-123-AB_CD.mp4");
+    return { body: options.range ? "bc" : "abcd", size: 4, httpEtag: '"test"',
+      range: options.range ? { offset: 1, length: 2 } : { offset: 0, length: 4 } };
+  } } };
+  const full = await worker.fetch(new Request(url), env);
+  assert.equal(full.status, 200);
+  assert.equal(full.headers.get("Content-Range"), null);
+  assert.match(full.headers.get("Cache-Control"), /immutable/);
+  assert.equal(await full.text(), "abcd");
+  const part = await worker.fetch(new Request(url, { headers: { Range: "bytes=1-2" } }), env);
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get("Content-Length"), "2");
+  assert.equal(part.headers.get("Content-Range"), "bytes 1-2/4");
+  assert.equal(await part.text(), "bc");
+  assert.equal(reads, 2);
+});
+
+test("inventory paginates, accounts for partial uploads, and rejects unbudgeted bytes", async () => {
+  const pages = [
+    { objects: [["first", 20]], cursor: "a+b", budget: { bytes: 100 } },
+    { objects: [["second", 50]], cursor: null, budget: { bytes: 100 } },
+  ];
+  const data = await inventory(async path => pages[Number(path === "sync?cursor=a%2Bb")]);
+  assert.equal(data.objects.size, 2);
+  assert.equal(data.bytes, 70);
+  assert.equal(data.budget.bytes, 100);
+  await assert.rejects(inventory(async () => ({ objects: [["a", 1]], budget: { bytes: 0 } })), /budget/);
+});
+
+test("pricing rounds each excess billing unit up independently", async () => {
+  const { estimate } = await import("../scripts/media-budget.mjs");
+  assert.equal(estimate(10, 1e6, 10e6), 0);
+  assert.equal(estimate(9, 5000 * 32, 100000 * 32), 0);
+  assert.equal(estimate(10.01, 0, 0), 0.0185);
+  assert.equal(estimate(0, 1e6 + 1, 0), 4.50);
+  assert.equal(estimate(0, 0, 10e6 + 1), 0.36);
+});
