@@ -7,7 +7,7 @@ export type HomeData = Catalog & { error: string };
 export const Route = createFileRoute("/")({
   loader: async (): Promise<HomeData> => {
     try {
-      const catalog = await fetchCatalog();
+      const catalog = await fetchCatalog({ data: { fresh: 0 } });
       return { ...catalog, error: "" };
     } catch (err) {
       return {
