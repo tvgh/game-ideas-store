@@ -6,6 +6,8 @@ React、Vite、Tailwind、TanStack Router 和 TanStack Query 构建展示页。C
 
 ## 外部系统写入
 
+在项目根目录运行 `npm run logs:imports` 查看最近 24 小时的[线上批量导入日志](CLOUDFLARE.md#批量写入日志)，或打开 [Cloudflare 线上日志](https://dash.cloudflare.com/?to=/:account/workers/services/view/ke-wan-ji/production/observability/logs) 筛选 `event = save_batch`。
+
 向 `https://ke-wan-ji.yiche.workers.dev/save` 发送 POST 请求。把生产密钥放在调用方的服务端密钥管理中，并通过 `Authorization: Bearer <SAVE_API_KEY>` 传入。避免把密钥放进前端或 URL。
 
 ```sh

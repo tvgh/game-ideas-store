@@ -8,6 +8,10 @@ export default defineConfig({
     entrypoint,
     workersDev: true,
     previewUrls: false,
+    observability: {
+      logs: { enabled: true, headSamplingRate: 1, invocationLogs: false },
+      redactQueryString: true,
+    },
     assets: { runWorkerFirst: ["/ideas", "/ideas/*", "/stats", "/save"] },
     env: {
       DB: bindings.d1({ id: "15155a61-c838-4796-b0a3-dee4bca7b798", name: "ke-wan-ji" }),
