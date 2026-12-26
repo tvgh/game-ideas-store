@@ -30,16 +30,24 @@ export function parseFilters(source: Record<string, unknown>): Filters {
   return filters;
 }
 
-export async function fetchPage(
-  filters: Filters,
-  cursor: string | null,
-  fresh: boolean,
-  signal: AbortSignal,
-): Promise<Page> {
+export async function fetchTotal(signal: AbortSignal): Promise<number> {
+  const response = await fetch("/stats", { signal });
+  if (!response.ok) throw new Error("目录总数暂时无法加载");
+  return (await response.json()).total;
+}
+
+export function refreshNotice(previous: number | undefined, total: number) {
+  if (previous === undefined || total < previous) return "";
+  return total > previous ? `全库新增 ${total - previous} 款游戏` : "已是最新";
+}
+
+export async function fetchPage(filters: Filters, cursor: string | null, signal: AbortSignal): Promise<Page> {
   const params = new URLSearchParams({ limit: "20" });
   if (cursor) params.set("cursor", cursor);
-  else params.set("facets", "1");
-  if (fresh) params.set("fresh", "1");
+  else {
+    params.set("facets", "1");
+    params.set("fresh", "1");
+  }
   for (const [key, value] of Object.entries(filters)) {
     if (value != null) for (const item of [value].flat()) params.append(key, String(item));
   }
