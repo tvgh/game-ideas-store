@@ -646,6 +646,50 @@
       "_generated_at": "2026-12-26T13:06:00Z"
     },
     {
+      "postid": 2136733074067227055,
+      "title": "3D 毛茸茸袋鼠拳打脚踢把对手轰出场外的格斗游戏",
+      "who": "@cuichunxue1984",
+      "llm": "请 AI 把袋鼠游戏做成 3D（帖子带 #ClaudeCode 标签）",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者让 AI 把袋鼠游戏改成 3D，结果毛发质感做得非常认真；可拳打脚踢将对手击飞出场外，手机浏览器免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/cuichunxue1984/status/2136733074067227055",
+      "play_url": "https://cuichunxue.github.io/Mini_game/#/play/kangaroo-fight-king",
+      "media_url": "https://video.twimg.com/amplify_video/2136733037853614080/vid/avc1/720x1280/5P_9J76hjCpOAXOo.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:57:18.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136733067909927149,
+      "title": "Seoul Commute：含 680 条首尔通勤路线的免费 Windows 游戏",
+      "who": "@downyeop",
+      "llm": "耗时 3 天指挥 Claude Opus 5.6 Ultra 制作",
+      "models": [
+        "Claude Opus 5.6 Ultra"
+      ],
+      "tools": [],
+      "platform": "desktop",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "涵盖 40 处住所与 17 处办公地点组合而成的 680 条通勤路线，Windows 平台免费下载游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/downyeop/status/2136733067909927149",
+      "play_url": "https://promptgongbang.itch.io/commute-seoul",
+      "media_url": "https://promptgongbang.itch.io/commute-seoul",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:57:16.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136731718706999544,
       "title": "Dawn Balloon 3D：按住上升、松开下沉的气球游戏",
       "who": "@daniel_du",
@@ -670,6 +714,122 @@
       "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
+      "postid": 2136731121706758491,
+      "title": "受 Ski Safari 启发、可回头卡雪崩起跳的追尾视角滑雪浏览器游戏",
+      "who": "@Kate_K5699",
+      "llm": "用 Opus 5.6、Blender 与 WebGL2 耗时约 4 小时做成原型，未用游戏引擎",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender",
+        "WebGL2"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "早期模拟发现滑得越快雪崩追得越快，作者给雪崩设定速度上限并从横版改为追尾视角；按住 C 回头、等雪崩逼近至 9.5 米内按空格蹬雪崩起跳。",
+      "hype_note": null,
+      "post_url": "https://x.com/Kate_K5699/status/2136731121706758491",
+      "play_url": "https://claude.ai/artifact/REgaRJT1x9rwHkKhuXnfgG",
+      "media_url": "https://pbs.twimg.com/media/HacxcxTbUAAqE4i.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:49:32.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136730836653453604,
+      "title": "把个人作品集做成关卡与技能道具的平台闯关游戏",
+      "who": "@pritampalai28",
+      "llm": "使用 Claude 构建并通过 Embarko 上线",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Embarko"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "将个人项目做成游戏关卡、技能做成强化道具，玩家需在游戏中集齐全部六个要素。",
+      "hype_note": null,
+      "post_url": "https://x.com/pritampalai28/status/2136730836653453604",
+      "play_url": "https://embarko.ai/lock/pritam-portfolio?host=pritam-portfolio.embarko.app&return=%2F",
+      "media_url": "https://video.twimg.com/amplify_video/2136730752033374208/vid/avc1/1280x720/5Agr_Y9mlFUNdpvF.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:48:24.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136729802715656357,
+      "title": "ことでん连结加法游戏：给六岁次子做的电车算数游戏",
+      "who": "@xudons",
+      "llm": "帖子带 #claude 标签，车辆由手头照片插画化",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者先给 8 岁长子做了九九乘法游戏，为避免兄弟吵架又给 6 岁次子做了加法游戏，电车立绘由实拍照片转插画生成。",
+      "hype_note": null,
+      "post_url": "https://x.com/xudons/status/2136729802715656357",
+      "play_url": "https://ojamon46.xsrv.jp/kotoden/renketsu-tashizan.html",
+      "media_url": "https://pbs.twimg.com/media/HacwbYOaEAAMj_4.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:44:18.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136727885335720443,
+      "title": "みあと二人麻雀：由 ChatGPT 与 Claude 负责整体制作的双人麻将游戏",
+      "who": "@satogutiyuu",
+      "llm": "整体制作使用 ChatGPT 与 Claude，绘画为作者本人",
+      "models": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "角色立绘由作者さとぐちゆう绘制，游戏整体制作由 ChatGPT 与 Claude 完成，可在网页直接游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/satogutiyuu/status/2136727885335720443",
+      "play_url": "https://satoguti.moo.jp/game/23mia_jan/",
+      "media_url": "https://video.twimg.com/amplify_video/2136727730599411712/vid/avc1/1920x1080/iSMnV0hZIruXt5uo.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:36:41.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136727217669644392,
+      "title": "再生禁止 FILE 03 夕凪トンネル：免安装免费 3D 恐怖游戏",
+      "who": "@HokkoriTechLab",
+      "llm": "活用 ChatGPT Astra 6.3 开发",
+      "models": [
+        "ChatGPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "支持手机和电脑免安装免费游玩，含 2 种结局，单次游玩时长约 10 至 15 分钟。",
+      "hype_note": null,
+      "post_url": "https://x.com/HokkoriTechLab/status/2136727217669644392",
+      "play_url": "https://saisei-kinshi-file03.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2136727137164132352/vid/avc1/1080x1920/mn_dFr2lc0UkA8Pb.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:34:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136724175775838533,
       "title": "君の呼び声 ―雨の足音― 体验版：本想做成 RPG、结果成了冒险游戏",
       "who": "@nodchip",
@@ -690,6 +850,48 @@
       "posted_at": "2026-12-26T07:21:56.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136723464434115037,
+      "title": "Twenty-Four Winter Drawers：每个抽屉藏着音乐冬日微世界的 3D 降临历游戏",
+      "who": "@ravenlookout26",
+      "llm": "发布于 YC 的 Astra Games 平台",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @CChang9909 制作的雪景 3D 降临节日历，小狐狸会递上一封信，24 个抽屉里各藏着带音乐的迷你冬日世界。",
+      "hype_note": null,
+      "post_url": "https://x.com/ravenlookout26/status/2136723464434115037",
+      "play_url": "https://astra-games.ycombinator.com/g/twenty-four-winter-drawers-nf",
+      "media_url": "https://astra-games.ycombinator.com/g/twenty-four-winter-drawers-nf",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:19:06.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136721587248451685,
+      "title": "その一言、小春に通じる？：在四个场景向小春说一句话的恋爱模拟迷你版",
+      "who": "@YUMEXGamesJP",
+      "llm": "注明生成式 AI 用于绘画与部分剧本，本篇对话由 AI 生成",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "在 4 个场景里对角色小春说一句话，“全都很好”行不通；免费迷你版在浏览器运行，采用固定台词回复（18 岁以上向）。",
+      "hype_note": null,
+      "post_url": "https://x.com/YUMEXGamesJP/status/2136721587248451685",
+      "play_url": "https://koharu-mini.yumex-games.workers.dev/",
+      "media_url": "https://koharu-mini.yumex-games.workers.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:11:39.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136720371948671482,
@@ -714,6 +916,34 @@
       "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
+      "postid": 2136718662262460632,
+      "title": "Bang Jago Ghost Catcher：使用多模型与 Unity 打造的捉鬼游戏",
+      "who": "@shanayayacodes",
+      "llm": "使用 Astra 6.3、Neon 和 Opus 5.6 搭配 Unity 与 Meshy/Pixal 3D 制作",
+      "models": [
+        "Astra 6.3",
+        "Neon",
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Unity",
+        "Meshy",
+        "Pixal 3D"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "结合 Astra 6.3、Neon、Opus 5.6 与 Unity、Meshy/Pixal 3D 制作的捉鬼游戏，已上架 itch.io。",
+      "hype_note": null,
+      "post_url": "https://x.com/shanayayacodes/status/2136718662262460632",
+      "play_url": "https://workhorselab.itch.io/bang-jago-ghost-catcher",
+      "media_url": "https://video.twimg.com/amplify_video/2136535506519494656/vid/avc1/1280x720/5pW2ZB89IgNmRIvS.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:00:02.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136718026867401032,
       "title": "重新体验 2026 年 AI 这一年的游戏",
       "who": "@tonsoku",
@@ -734,6 +964,231 @@
       "posted_at": "2026-12-26T06:57:30.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136717753193218168,
+      "title": "一分钟内左右挥斩掉落会计科目的簿记仕訳斩击游戏",
+      "who": "@kalking_TM",
+      "llm": "和 AI 一起制作的游戏",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "面对掉落的会计科目，借方往左斩、贷方往右斩；覆盖簿记 3 级至 2 级范围，段位从见习到剑圣，免费免注册。",
+      "hype_note": null,
+      "post_url": "https://x.com/kalking_TM/status/2136717753193218168",
+      "play_url": "https://shiwake-kiru.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2136717661816188929/vid/avc1/720x900/IleDKVzjMClWwym4.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:56:25.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136713580217311247,
+      "title": "Ana：从二维纸面世界伸手抓出囚犯、再遭四维实时切片凝视的浏览器游戏",
+      "who": "@0xraven101",
+      "llm": "作者构思并决策，Claude 用 TypeScript 和 Three.js 编写全部代码与程序化音乐，旁白为 AI 语音",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "先从高维视角不碰门把二维纸镇里的 Otto 提走，再切换被四维物体俯视；四维形状非预制动画，而是每帧实时计算与三维空间的截面并绘制。",
+      "hype_note": null,
+      "post_url": "https://x.com/0xraven101/status/2136713580217311247",
+      "play_url": "https://huss425.github.io/ana/",
+      "media_url": "https://video.twimg.com/amplify_video/2136708090246668288/vid/avc1/1920x1080/CyYBYFWhICunxfd_.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:39:50.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136712584762179587,
+      "title": "Nandi in Kashi：在浏览器扮演湿婆坐骑神牛南迪游历瓦拉纳西的 3D 游戏",
+      "who": "@i_trust_bitcoin",
+      "llm": "使用 Claude Opus 5.6、three.js 与 4dGS 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js",
+        "4dGS"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "基于 Three.js 与 4dGS 渲染瓦拉纳西（Kashi）世界，玩家可在浏览器中扮演湿婆坐骑 Nandi 自由游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/i_trust_bitcoin/status/2136712584762179587",
+      "play_url": "https://nandi-kashi.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136711895226908672/vid/avc1/1920x1080/d0Kc-rDE_OwLZXmt.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:35:53.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136712527614812277,
+      "title": "Breakwater：结合 GPT Astra 6.3、Opus 5.6 与 Gemini Neon 制作的新游戏",
+      "who": "@amaansyed27",
+      "llm": "使用了 GPT Astra 6.3、Opus 5.6 和 Gemini Neon 制作",
+      "models": [
+        "GPT Astra 6.3",
+        "Opus 5.6",
+        "Gemini Neon"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者综合调用 GPT Astra 6.3、Opus 5.6 和 Gemini Neon 三款模型开发并上线的独立网页游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/amaansyed27/status/2136712527614812277",
+      "play_url": "https://breakwater.amaansyed27.dev",
+      "media_url": "https://breakwater.amaansyed27.dev",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:35:39.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136711504737317126,
+      "title": "Not Half-Life 3：受半条命启发的 2.5D 横版卷轴浏览器游戏",
+      "who": "@FreshContrast",
+      "llm": "用 Astra 6.3 搭配 Three.js（帖子带 #VibeCoding #ThreeJS 标签）制作",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "受《半条命》启发的 2.5D 横版过关游戏，完全在浏览器中运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/FreshContrast/status/2136711504737317126",
+      "play_url": "https://nothalf-life3.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136711464480129024/vid/avc1/1920x1080/S9GA3Qka4Odb26Bu.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:31:35.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136710095916446136,
+      "title": "Half Breath：支持无人机侦察与无线电语音的 3D 雪山狙击浏览器游戏",
+      "who": "@RackzHQ",
+      "llm": "使用 Claude Opus 5.6 构建，所有 3D 模型由 AI 生成",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "包含无人机侦察、无线电通话与全 AI 生成 3D 模型，免下载即可在 PC 或 Mac 的 Chrome/Edge 浏览器运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/RackzHQ/status/2136710095916446136",
+      "play_url": "https://half-breath.kviskr.workers.dev/",
+      "media_url": "https://pbs.twimg.com/media/Hacd7f9WcAAWpml.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:25:59.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136708962745811389,
+      "title": "Khaali Taxi：驾驶老款 Padmini 出租车穿梭孟买真实街道的 3D 游戏",
+      "who": "@bheeminsane",
+      "llm": "全部使用 Opus 5.6 制作（连宣传视频也是）",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在孟买真实街道上驾驶复古 Padmini 出租车，支持电脑和手机浏览器流畅运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/bheeminsane/status/2136708962745811389",
+      "play_url": "https://ashishkkumar.github.io/khaali-taxi/",
+      "media_url": "https://video.twimg.com/amplify_video/2136708371390869504/vid/avc1/1920x1080/2WZiU3G-tBDWn1iO.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:21:29.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136708591587565921,
+      "title": "Git Dungeon：把你的 GitHub 仓库变成复古地牢、常改文件变最终 Boss 的游戏",
+      "who": "@_darthsalad_",
+      "llm": "通过 vibe coding 制作",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "把 GitHub 仓库映射为地牢，文件夹是房间、代码文件是怪物，而你反复“修复”的那个文件会成为最终 Boss。",
+      "hype_note": null,
+      "post_url": "https://x.com/_darthsalad_/status/2136708591587565921",
+      "play_url": "https://git-dungeon.darthsalad.in/",
+      "media_url": "https://git-dungeon.darthsalad.in/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:20:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136708555042660795,
+      "title": "Ruhrside：可驾车、开船与开战斗机探索德国故乡的开放世界游戏",
+      "who": "@yoursandeshdev",
+      "llm": "由 @felixrieseberg 使用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者将自己的德国故乡重建为开放世界游戏，玩家可以在其中开车、乘船甚至驾驶战斗机飞越城镇。",
+      "hype_note": null,
+      "post_url": "https://x.com/yoursandeshdev/status/2136708555042660795",
+      "play_url": "https://madebymodel.com/projects/ruhrside",
+      "media_url": "https://video.twimg.com/amplify_video/2136708463107743744/vid/avc1/1920x1080/6Tm8qxHu-8obnsyJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:19:52.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136703686462075119,
+      "title": "とりかえせ！おもち社員：击败敌人育成伙伴并壮大公司的放置育成游戏",
+      "who": "@Yocchan_ai_9999",
+      "llm": "使用 AI 制作（帖子带 #ClaudeCode 标签）",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "除了打倒敌人培育伙伴外，还能经营扩张夺回的公司，内置自动战斗与离线放置功能，免费免注册。",
+      "hype_note": null,
+      "post_url": "https://x.com/Yocchan_ai_9999/status/2136703686462075119",
+      "play_url": "https://torikaese-omochi.pages.dev/",
+      "media_url": "https://torikaese-omochi.pages.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:00:31.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136700991840100587,
@@ -758,6 +1213,268 @@
       "posted_at": "2026-12-26T05:49:49.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136700454419759393,
+      "title": "Train Surfer：在空中列车顶冲浪、躲避失控列车的 3D 无尽跑酷游戏",
+      "who": "@Digitalislam_",
+      "llm": "作者称仅用两条简短提示在 Claude Opus 5.6 中做成",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "原创 3D 无尽跑酷游戏，在空中列车上穿梭冲浪、躲避失控车厢并逃离风暴（Squall），作为 Claude Artifact 在浏览器直接游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Digitalislam_/status/2136700454419759393",
+      "play_url": "https://claude.ai/artifact/F9ThdGXmm1riD2H1x3WrTW",
+      "media_url": "https://video.twimg.com/amplify_video/2136700368230703104/vid/avc1/720x1280/rA2smAAjBKBZa0kM.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:47:40.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136698854515097928,
+      "title": "名札のない花：以园艺与夜间温室为题的五夜育花物语游戏",
+      "who": "@JapanIndieGems",
+      "llm": "帖子标明为 Claude 版作品",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "同题“园艺×夜间温室”每日原型企划中的 Claude 版新作，围绕连续五夜照料一朵白花展开故事。",
+      "hype_note": null,
+      "post_url": "https://x.com/JapanIndieGems/status/2136698854515097928",
+      "play_url": "https://proto.japanindiegems.com/works/hh024/",
+      "media_url": "https://video.twimg.com/amplify_video/2136698539145310208/vid/avc1/1280x720/47N_tNrY5zcv3SPA.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:41:19.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136697620710240320,
+      "title": "Ecotechnotopia：发布在 YC Astra Games 的 Astra 制作游戏",
+      "who": "@liseman",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者使用 Astra 制作并上架 YC Astra Games 平台的网页游戏作品《Ecotechnotopia》。",
+      "hype_note": null,
+      "post_url": "https://x.com/liseman/status/2136697620710240320",
+      "play_url": "https://astra-games.ycombinator.com/g/ecotechnotopia-1x0",
+      "media_url": "https://astra-games.ycombinator.com/g/ecotechnotopia-1x0",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:36:25.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136695455061074068,
+      "title": "Snow Climb：独自攀登雪山的短篇叙事游戏",
+      "who": "@Y46UK1",
+      "llm": "作者负责导演决策、Claude 编写代码（帖子带 #threejs 标签）",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "desktop",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者借朋友的 Claude Pro 邀请完成的第一款游戏，讲述独自攀登雪山的短篇故事，可在电脑上免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Y46UK1/status/2136695455061074068",
+      "play_url": "https://snow-climb.netlify.app",
+      "media_url": "https://snow-climb.netlify.app",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:27:49.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136695235178848374,
+      "title": "Curator Defense：用安装包与 30 秒视频让 Grok 复活的 20 年前老游戏原型",
+      "who": "@gptmordor",
+      "llm": "David Howe 将安装包、30 秒视频和旧官网交给 Grok，不到一小时生成两个可玩浏览器原型",
+      "models": [
+        "Grok"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在遗失源码的情况下，作者仅凭旧安装包、30 秒录像和网页资料，让 Grok 在一小时内复原出可直接在浏览器运行的原型。",
+      "hype_note": null,
+      "post_url": "https://x.com/gptmordor/status/2136695235178848374",
+      "play_url": "https://curator-defense-susuki-test.fly.dev/",
+      "media_url": "https://curator-defense-susuki-test.fly.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:26:56.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136694415762850108,
+      "title": "ハイパー鬼ごっこ（HYPER TAG!）：由 AI 成员制作、人类管理的 Roblox 鬼抓人游戏",
+      "who": "@4data1teams",
+      "llm": "4data1 是由 AI 成员制作游戏、人类负责管理的团队",
+      "models": [],
+      "tools": [
+        "Roblox"
+      ],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "公开于 Roblox 平台，包含 3 种模式、15 条赛道与 42 种道具。",
+      "hype_note": null,
+      "post_url": "https://x.com/4data1teams/status/2136694415762850108",
+      "play_url": "https://www.roblox.com/games/126711017852469/42-60",
+      "media_url": "https://www.roblox.com/games/126711017852469/42-60",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:23:41.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136693615074423254,
+      "title": "Bounpick：以 Opus、Grok、Haiku 等 12 款模型化身弹珠竞速的浏览器游戏",
+      "who": "@bohe7676",
+      "llm": "使用 AI 制作的弹珠竞速游戏",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "参赛者是以 Opus、Grok、Haiku 等 12 款模型命名的弹珠，全程实机无剪辑竞速，直接在浏览器运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/bohe7676/status/2136693615074423254",
+      "play_url": "https://bounpick.com/en/?utm_source=x&utm_medium=social",
+      "media_url": "https://video.twimg.com/amplify_video/2136693354864001024/vid/avc1/1280x720/fQt3czMEuXjyjAye.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:20:30.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136692726729207996,
+      "title": "MOTEBORN：融合孢子、异星工厂与泰拉瑞亚玩法的多人免费浏览器游戏",
+      "who": "@Gj8VmR7pQsJ5Rw",
+      "llm": "作者称由机器人在 10 分钟内 vibecoded 完成",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "融合 Spore、Factorio 与 Terraria 元素的单人/多人免费浏览器游戏，支持桌面和手机端。",
+      "hype_note": "帖子全大写宣称“10 分钟内由机器人 vibe coding 做成”融合三款大作机制的多人游戏，但正文未提供具体制作过程或工具细节。",
+      "post_url": "https://x.com/Gj8VmR7pQsJ5Rw/status/2136692726729207996",
+      "play_url": "https://MOTEBORN.VERCEL.APP",
+      "media_url": "https://video.twimg.com/amplify_video/2136692470272393216/vid/avc1/1600x900/EqZns9Hm6u7e8dCU.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:16:58.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136689322816659919,
+      "title": "请 AI 制作的成人向打砖块网页游戏",
+      "who": "@wa_nami_hq",
+      "llm": "请 AI 制作了成人向打砖块游戏",
+      "models": [],
+      "tools": [],
+      "platform": "desktop",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者称请 AI 做了一款成人向打砖块游戏，并注明推荐在电脑端游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/wa_nami_hq/status/2136689322816659919",
+      "play_url": "https://www.ramengumi.com/about-7",
+      "media_url": "https://pbs.twimg.com/media/HacLODpbkAAvyyI.png",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:03:26.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136685453516358040,
+      "title": "DRIFTNET：敌船由仅 920 字节微型神经网络驱动的暴风雨海战浏览器游戏",
+      "who": "@noddyism",
+      "llm": "开发者称由 ASTRA 在 4 轮对话内构建",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家在暴风雨海面上与敌船交战，每艘敌船运行仅 920 字节的微型神经网络，一艘追击、一艘绕圈包抄。",
+      "hype_note": null,
+      "post_url": "https://x.com/noddyism/status/2136685453516358040",
+      "play_url": "https://vbgnt.com/blog/introducing-greylag/",
+      "media_url": "https://vbgnt.com/blog/introducing-greylag/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T04:48:04.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136685157730185608,
+      "title": "Human Odds：对比现代人口与智人全史事件发生概率的问答游戏",
+      "who": "@johncgilmore",
+      "llm": "请 Astra 6.3 制作的游戏",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "让玩家比较诸如“坐过 Uber 还是拿长矛狩猎更常见”等现代人口与整个人类史的概率对比。",
+      "hype_note": null,
+      "post_url": "https://x.com/johncgilmore/status/2136685157730185608",
+      "play_url": "https://human-odds.c-street-tax-4437.chatgpt.site/#play",
+      "media_url": "https://human-odds.c-street-tax-4437.chatgpt.site/#play",
+      "repo_url": null,
+      "posted_at": "2026-12-26T04:46:53.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136684359302406413,
+      "title": "Junkyard Thunder：父子合作打造的 5 载具 3 赛道在线竞速浏览器游戏",
+      "who": "@SavvyMonkeyFoo",
+      "llm": "作者与儿子使用 Claude Opus 5.6 和 Blender 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "含 5 款载具（4 款需解锁）和 3 条赛道，可单人对抗 4 名对手或最多 4 人联机，浏览器免费玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/SavvyMonkeyFoo/status/2136684359302406413",
+      "play_url": "https://junkyardthunder.savvymonkey.foo",
+      "media_url": "https://video.twimg.com/amplify_video/2136684145057447936/vid/avc1/1280x720/Eb6AtnLa9CHlGTMb.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T04:43:43.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136683494806065374,
@@ -785,6 +1502,50 @@
       "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
+      "postid": 2136676313104892007,
+      "title": "Salvo：使用 Claude 进行 vibe coding 制作的网页射击游戏",
+      "who": "@MinhazRakin",
+      "llm": "通过 vibe coding 制作（帖子带 #vibecoding #Claude 标签）",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者使用 Claude 进行 vibe coding 完成的网页射击小游戏，部署在 Cloudflare Workers。",
+      "hype_note": null,
+      "post_url": "https://x.com/MinhazRakin/status/2136676313104892007",
+      "play_url": "https://salvo.minhazur-rakin101.workers.dev/",
+      "media_url": "https://salvo.minhazur-rakin101.workers.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T04:11:45.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136674567334871088,
+      "title": "STAND STEEL：含 11 个关卡与多种形态必杀技的机器人大战游戏",
+      "who": "@yoshi15_funtech",
+      "llm": "作者称年末继续让 Opus 运转来打磨这款趣味机器人大战游戏",
+      "models": [
+        "Opus"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "已更新至全部 11 个可玩关卡，新增多种机体形态与必杀技，并强化了命中与闪避成功时的手感反馈。",
+      "hype_note": null,
+      "post_url": "https://x.com/yoshi15_funtech/status/2136674567334871088",
+      "play_url": "https://www.funtech.inc/ja/play/stand-steel",
+      "media_url": "https://video.twimg.com/amplify_video/2136674521017180160/vid/avc1/1920x1080/gjBhrYYhPLmH5SQf.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T04:04:49.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136672703889482144,
       "title": "UCI Aldrich Park 滑板游戏：可在浏览器完整运行的新版本",
       "who": "@kumarpranav",
@@ -805,6 +1566,46 @@
       "posted_at": "2026-12-26T03:57:24.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136671091024396585,
+      "title": "ホタル・ネオンアリーナ：单局三分钟的免费网页竞技场游戏",
+      "who": "@HoujyuMein",
+      "llm": "请 AI 制作了免费网页游戏",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "单局时长 3 分钟的免费网页得分挑战游戏，作者感叹 AI 做出的成品竟然挺好玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/HoujyuMein/status/2136671091024396585",
+      "play_url": "https://houjyu.com/webgames/hotaru-neon-arena/",
+      "media_url": "https://pbs.twimg.com/media/HaSu1dNb0AAUUm5.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:51:00.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136670508473311689,
+      "title": "只用来戳揉软乎乎猫咪的免费网页解压游戏",
+      "who": "@nekomoney0126",
+      "llm": "为了测试 AI 能做到什么程度而做的实验作品",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "玩法纯粹是戳揉解压猫咪；作者透露最初做出来的猫几乎像史莱姆，免下载应用即可免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/nekomoney0126/status/2136670508473311689",
+      "play_url": "https://purunyan.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2136670440752033792/vid/avc1/720x1280/_KMlBYUcDb8EFD-5.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:48:41.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136670013360635992,
@@ -849,6 +1650,52 @@
       "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
+      "postid": 2136659437108772970,
+      "title": "把球打进底部洞口的免费关卡挑战网页游戏",
+      "who": "@RCEY28",
+      "llm": "在 Grok build 上制作",
+      "models": [],
+      "tools": [
+        "Grok build"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "目标是将球击入底部的洞口，操作比看起来更有挑战性，作者建议从第 1 关开始免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/RCEY28/status/2136659437108772970",
+      "play_url": "https://istt.si",
+      "media_url": "https://video.twimg.com/amplify_video/2136659400731267072/vid/avc1/962x1440/Jk_Es-K4ClDJuBj6.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:04:41.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136658451116048793,
+      "title": "化身关东煮食材在锅中变大并撞落对手的极简游戏",
+      "who": "@frog_tadano",
+      "llm": "向 Claude Opus 5.6 反馈后重做（帖子带 #Claude #ClaudeCode 标签）",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者反馈“好玩但不知怎么赢”后，Claude Opus 5.6 没有加文字说明而是直接重构规则，把要记的机制从 10 条缩减到 1 条：在锅中央变大并把锅边对手撞下去。",
+      "hype_note": null,
+      "post_url": "https://x.com/frog_tadano/status/2136658451116048793",
+      "play_url": "https://apps.junno.dev/x/oden/",
+      "media_url": "https://video.twimg.com/ext_tw_video/2136658397089189888/pu/vid/avc1/1080x1350/oG2gtfPZBoQRnAPL.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:00:46.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136658278826590635,
       "title": "只用圆顶球场空调操作争夺日本第一的游戏",
       "who": "@20rakichi01",
@@ -869,6 +1716,78 @@
       "posted_at": "2026-12-26T03:00:05.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136653061515067720,
+      "title": "Whistlepost：使用 Astra 制作并上架 Astra Games 的网页游戏",
+      "who": "@irobotfuture",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者用 Astra 制作的《Whistlepost》，已发布至 YC Astra Games 可在线试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/irobotfuture/status/2136653061515067720",
+      "play_url": "https://astra-games.ycombinator.com/g/whistlepost-1xd",
+      "media_url": "https://astra-games.ycombinator.com/g/whistlepost-1xd",
+      "repo_url": null,
+      "posted_at": "2026-12-26T02:39:21.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136650711622427132,
+      "title": "ZHULONG（烛龙）：自研原生 4K 光追 WebGPU 引擎的巨龙飞行动作游戏",
+      "who": "@Yinghao189761",
+      "llm": "使用 Claude Code、Hi3D 与 Codex 构建",
+      "models": [],
+      "tools": [
+        "WebGPU",
+        "Claude Code",
+        "Hi3D",
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从零编写 WebGPU 引擎、在 Chrome 中原生 4K 运行无超分与插帧，带光追反射，在笔记本 RTX 5060 上每帧耗时 7–9 毫秒。",
+      "hype_note": null,
+      "post_url": "https://x.com/Yinghao189761/status/2136650711622427132",
+      "play_url": "https://gamegems.cloud/content/a72dd648-568a-4153-bc00-d5da54823875/",
+      "media_url": "https://video.twimg.com/amplify_video/2136488990576697344/vid/avc1/3840x2160/_WJFCN12vnugHIFj.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T02:30:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136648775057953214,
+      "title": "用摄像头追踪头手动作、举虚拟酒杯还会微醺晃动的体感飞镖游戏",
+      "who": "@itscoleonx",
+      "llm": "用 Astra 6.3 Max、Three.js 和 MediaPipe 约 20 分钟做出首个可玩版本",
+      "models": [
+        "Astra 6.3 Max"
+      ],
+      "tools": [
+        "Three.js",
+        "MediaPipe"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "无需实体道具，由摄像头追踪头部与手部掷飞镖；把虚拟啤酒杯凑到嘴边时酒吧画面会随之摇晃，9 镖挑战 180 分。",
+      "hype_note": null,
+      "post_url": "https://x.com/itscoleonx/status/2136648775057953214",
+      "play_url": "https://darts.screenprintai.com/",
+      "media_url": "https://video.twimg.com/amplify_video/2136648663011352577/vid/avc1/1440x900/HbUIgSS7zBKQFLrJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T02:22:19.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136647521493795150,
@@ -916,6 +1835,52 @@
       "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
+      "postid": 2136641285348061605,
+      "title": "KRYPTAGON：受杀戮空间启发、支持在线多人的僵尸 FPS 游戏",
+      "who": "@vibeslopping",
+      "llm": "使用 Claude Opus 5.6 借助 AI 构建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "受《Killing Floor》启发的僵尸第一人称射击游戏，支持在线多人联机游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/vibeslopping/status/2136641285348061605",
+      "play_url": "https://kryptagon.netlify.app/",
+      "media_url": "https://kryptagon.netlify.app/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T01:52:33.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136639297747034601,
+      "title": "Gotta Prompt Them All：用同一提示词由 Astra 6.3 Persistent 一次生成的 Godot 游戏",
+      "who": "@cmgriffing",
+      "llm": "由 Astra 6.3 Persistent 一次性生成（one-shotting）Godot 游戏",
+      "models": [
+        "Astra 6.3 Persistent"
+      ],
+      "tools": [
+        "Godot"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者将同一套基础提示词从 ModRetro Chromatic 跨平台移植至 Godot 并托管 4 个迭代版本，本链接为 Astra 6.3 Persistent 的 Godot 成品。",
+      "hype_note": null,
+      "post_url": "https://x.com/cmgriffing/status/2136639297747034601",
+      "play_url": "https://slop-games.cmgriffing.com/games/gotta-prompt-them-all/godot-astra-6-3-persistent",
+      "media_url": "https://slop-games.cmgriffing.com/games/gotta-prompt-them-all/godot-astra-6-3-persistent",
+      "repo_url": null,
+      "posted_at": "2026-12-26T01:44:40.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136629073606742461,
       "title": "MACHICOLATION：围绕城堡堞眼雉堞的 vibe coding 游戏",
       "who": "@MachicolationGa",
@@ -934,6 +1899,26 @@
       "posted_at": "2026-12-26T01:04:02.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136626888760307757,
+      "title": "Vyro：主打深度车库改装系统的 vibe coding 网页赛车游戏",
+      "who": "@SohanRout06",
+      "llm": "通过 vibe coding 制作的赛车游戏",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称用 vibe coding 做赛车游戏时在车库界面上越做越上头，已开放网页试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/SohanRout06/status/2136626888760307757",
+      "play_url": "https://vyro.streamui.org",
+      "media_url": "https://video.twimg.com/amplify_video/2136626853981081600/vid/avc1/832x464/_wy3nhqJiwr4SuC7.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T00:55:21.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136624015301087307,
@@ -1028,6 +2013,72 @@
       "_generated_at": "2026-12-26T01:12:00Z"
     },
     {
+      "postid": 2136614498010284335,
+      "title": "化身水獭向喜鹊夺回心爱贝壳、河流森林与音效全由代码生成的浏览器游戏",
+      "who": "@romain_lg29",
+      "llm": "使用 Claude Opus 5.6 构建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "全作只有水獭一个 3D 模型，河流、森林乃至所有音效全部由代码程序化生成；免费支持手机浏览器，还能带朋友同玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/romain_lg29/status/2136614498010284335",
+      "play_url": "https://o.romain-legall.fr",
+      "media_url": "https://video.twimg.com/amplify_video/2136614388467408896/vid/avc1/1280x720/Z-ICa9TSNMejgz7R.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T00:06:07.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136611220677599583,
+      "title": "Mochi: Beyond the Vale：使用 Astra 制作并上架 Astra Games 的游戏",
+      "who": "@MattMolinar",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由作者使用 Astra 制作并发布在 YC Astra Games 平台的网页游戏《Mochi: Beyond the Vale》。",
+      "hype_note": null,
+      "post_url": "https://x.com/MattMolinar/status/2136611220677599583",
+      "play_url": "https://astra-games.ycombinator.com/g/mochi-beyond-the-vale-1wv",
+      "media_url": "https://astra-games.ycombinator.com/g/mochi-beyond-the-vale-1wv",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:53:05.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136610095077200071,
+      "title": "Underwater：自研架构结合 Codex 打造的永久免费海洋生存浏览器游戏",
+      "who": "@ucrosdev",
+      "llm": "使用作者自研架构加 Codex 制作",
+      "models": [],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "海洋生存题材的浏览器游戏，作者承诺永久免费，当前已可直接在线游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/ucrosdev/status/2136610095077200071",
+      "play_url": "https://underwater.ucros.dev/en/",
+      "media_url": "https://video.twimg.com/amplify_video/2136609010786689024/vid/avc1/784x474/B_1M9vHPmGddzSJz.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:48:37.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136608130482201047,
       "title": "Opus 5.6 制作的反重力竞速游戏",
       "who": "@kian_xyz",
@@ -1077,6 +2128,96 @@
       "_generated_at": "2026-12-26T01:12:00Z"
     },
     {
+      "postid": 2136605210340671549,
+      "title": "用 GPT 6.3 与 Three.js 快速制作的战术类副业试验游戏",
+      "who": "@SWBT_Tactics",
+      "llm": "用 GPT 6.3 和 Three.js 快速制作的副业项目，作者坦言主项目也大量使用 vibe coding",
+      "models": [
+        "GPT 6.3"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者用 GPT 6.3 与 Three.js 快速搭建的战术题材试验作，在 Google Drive 分享可运行文件。",
+      "hype_note": null,
+      "post_url": "https://x.com/SWBT_Tactics/status/2136605210340671549",
+      "play_url": "https://drive.google.com/file/d/1CL2qcAueQCr5DmQcfr_aMubLbN9lKcoe/view?usp=drive_link",
+      "media_url": "https://pbs.twimg.com/media/Haa-YngXUAAOUNJ.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:29:13.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136600195584692364,
+      "title": "New York Street Race：使用 Astra 制作的纽约街头赛车游戏",
+      "who": "@oakfilm",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "上架 YC Astra Games 平台的纽约街头竞速游戏，可直接在网页中试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/oakfilm/status/2136600195584692364",
+      "play_url": "https://astra-games.ycombinator.com/g/new-york-street-race-1wr",
+      "media_url": "https://astra-games.ycombinator.com/g/new-york-street-race-1wr",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:09:17.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136598951637946661,
+      "title": "Lumen Protocol：浏览器免费游玩的科幻文字冒险游戏",
+      "who": "@PsyberverseGM",
+      "llm": "作者称刚通过 vibecoding 制作完成",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "科幻题材文字冒险游戏，发布于 itch.io，可在浏览器中免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/PsyberverseGM/status/2136598951637946661",
+      "play_url": "https://wakingnomad.itch.io/lumen-protocol2",
+      "media_url": "https://pbs.twimg.com/media/Haa5a7YacAAMaou.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:04:20.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136598106632495183,
+      "title": "CORE BREACH：单文件 4900 行无构建步骤的无限体素星球钻探游戏",
+      "who": "@UName_114_514",
+      "llm": "用 Astra 6.3 搭配 Three.js 为 12 Days of Astra 竞赛制作",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "单个文件 4900 行代码、零构建步骤实现无限可破坏体素星球、分块流式加载、烘焙环境光遮蔽与蠕虫 AI。",
+      "hype_note": null,
+      "post_url": "https://x.com/UName_114_514/status/2136598106632495183",
+      "play_url": "https://core-breach-hanshou101s-projects.vercel.app/",
+      "media_url": "https://pbs.twimg.com/media/Haa4iaNb0AACNbc.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:00:59.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136597859822625140,
       "title": "浏览器体育：Boxing Day 加了拳击",
       "who": "@builditiwill",
@@ -1124,6 +2265,104 @@
       "_generated_at": "2026-12-26T04:02:52Z"
     },
     {
+      "postid": 2136595057582977272,
+      "title": "Undercrown：由 Opus 5.6 制作并上架 Silicon Games 的游戏",
+      "who": "@_SiliconGames",
+      "llm": "帖子标明为 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "使用 Opus 5.6 制作的《Undercrown》，已在 Silicon-games.com 开放游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/_SiliconGames/status/2136595057582977272",
+      "play_url": "https://Silicon-games.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136594979958984704/vid/avc1/570x1024/32XLN_9IizKbvdAR.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T22:48:52.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136592237933011056,
+      "title": "10×10 扩大棋盘、含三对平衡新棋子与三档难度的国际象棋变体",
+      "who": "@Poromechanics",
+      "llm": "使用 Claude Opus 5.6 编写代码",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在 10×10 大棋盘上设计了三种国际象棋新变体，加入三对新棋子维持平衡并提供三个难度级别，免费可玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Poromechanics/status/2136592237933011056",
+      "play_url": "https://ten-by-ten-chess.pages.dev/",
+      "media_url": "https://pbs.twimg.com/media/HaazM0TWoAA0Xd8.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T22:37:40.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136588291252347045,
+      "title": "顺应 AI 游戏开发热潮制作的即兴广告风网页小游戏",
+      "who": "@voxelhatch",
+      "llm": "看到最近流行用 AI 开发游戏而跟风制作",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者称趁着 AI 游戏开发热潮做了一款像即兴电视广告一样的短小网页游戏，托管在 GitHub Pages。",
+      "hype_note": null,
+      "post_url": "https://x.com/voxelhatch/status/2136588291252347045",
+      "play_url": "https://user73928164.github.io/naderuko-game/",
+      "media_url": "https://user73928164.github.io/naderuko-game/",
+      "repo_url": null,
+      "posted_at": "2026-12-25T22:21:59.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136587715013484899,
+      "title": "The Ship Sails at Six：英德法三语全配音、不会失败的点击解谜冒险游戏",
+      "who": "@NicolayMausz",
+      "llm": "使用 Claude Code 中的 Claude Fable 5.2 与 Opus 5.5 编写代码并与作者共创剧情谜题",
+      "models": [
+        "Claude Fable 5.2",
+        "Opus 5.5"
+      ],
+      "tools": [
+        "Claude Code",
+        "Three.js",
+        "Vite",
+        "Tripo 3D",
+        "fal",
+        "Nano Banana 2.1",
+        "ElevenLabs",
+        "Mureka",
+        "Mixamo",
+        "HyperFrames"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "未用游戏引擎，以 Three.js+Vite 搭建并结合 Tripo 3D 建模与 ElevenLabs 1000+ 条三语配音；电脑和平板浏览器免注册免费玩，且船会等你解完谜题才开。",
+      "hype_note": null,
+      "post_url": "https://x.com/NicolayMausz/status/2136587715013484899",
+      "play_url": "https://schiff.flyingdog.de",
+      "media_url": "https://pbs.twimg.com/media/HaavNAKWkAALs7C.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T22:19:41.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136586503178592306,
       "title": "龙珠自动象棋：用旧项目上下文让 Opus 5.6 从零搭",
       "who": "@GamefxAI",
@@ -1144,6 +2383,28 @@
       "posted_at": "2026-12-25T22:14:52Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136581273107771565,
+      "title": "1:1 比例复刻杜克大学东西校区的 3D 浏览器漫游游戏",
+      "who": "@augiebarr",
+      "llm": "用 56 个 Opus 5.6 智能体群与约 30 条提示词做成",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家可在浏览器中步行、奔跑、骑滑板车或悬浮滑板探索杜克大学东西校区、教堂与 Cameron 体育馆，推荐电脑 Chrome 运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/augiebarr/status/2136581273107771565",
+      "play_url": "https://dukecampus.augiebarr.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136581021910913025/vid/avc1/1920x1080/SUadmK3xqSVtmnsv.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:54:05.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136580269922480285,
@@ -1168,6 +2429,569 @@
       "_generated_at": "2026-12-26T01:12:00Z"
     },
     {
+      "postid": 2136576413365133466,
+      "title": "Emerald City Flight：含 41272 栋建筑、穿钢铁侠风战衣飞越西雅图的 3D 游戏",
+      "who": "@a8hi_b",
+      "llm": "运行 65 个基于 Astra 6.3 的 AI 智能体耗时 24 小时建成",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "1:1 复刻包含 41,272 栋建筑的西雅图 3D 城市，玩家身穿类钢铁侠战衣在全城自由飞行，浏览器免费直接运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/a8hi_b/status/2136576413365133466",
+      "play_url": "https://emerald-city-flight-a79d46.web.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136576188386820096/vid/avc1/1920x1080/VKxnpicO-jSCcYhV.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:34:47.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136572974245220574,
+      "title": "Dead Ireland：以都柏林奥康奈尔街与邮局任务为舞台的丧尸 FPS 浏览器游戏",
+      "who": "@primalpaul",
+      "llm": "使用 Astra 6.3 和 Opus 5.6 构建",
+      "models": [
+        "Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在都柏林街头对抗丧尸，还原奥康奈尔街、双层巴士和 GPO 邮政总局任务，可在浏览器直接游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/primalpaul/status/2136572974245220574",
+      "play_url": "https://deadireland.youstudioai.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136572915126591488/vid/avc1/1920x886/ImlEooUxkH_iiLLf.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:21:07.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136570681273774510,
+      "title": "Knockout Rush：致敬经典 Super Punch-Out 的拳击网页游戏",
+      "who": "@myfounderspack",
+      "llm": "使用 Codex + Astra 6.3 进行 vibe coding 制作",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "以经典拳击游戏《Super Punch-Out》为蓝本打造的网页拳击对战游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/myfounderspack/status/2136570681273774510",
+      "play_url": "https://knockout-rush.michael-ff6.workers.dev/",
+      "media_url": "https://pbs.twimg.com/media/HaafgfpWEAEfnvd.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:12:00.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136570176116343088,
+      "title": "在两辆豪车之间倒车入库、AI 坐副驾吐槽赔款的停车游戏",
+      "who": "@0xAikor",
+      "llm": "在 Claude Code 中用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "一个车位夹在两辆昂贵豪车之间，AI 坐在副驾实时点评并累计刮蹭赔款（作者自称已欠 36,778 美元），通过作者回复中的 Claude Artifact 游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/0xAikor/status/2136570176116343088",
+      "play_url": "https://claude.ai/artifact/4WSzgux1tz6JxsB9XMgoBu",
+      "media_url": "https://video.twimg.com/amplify_video/2136570017999192064/vid/avc1/1080x1350/ARqnxf6PY53p_86i.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:10:00.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136569736876249568,
+      "title": "耗时三小时用 Three.js 打造的浏览器特技摩托游戏",
+      "who": "@HosamAPK",
+      "llm": "让 Opus 5.6 耗时 3 小时结合 Three.js 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者请 Opus 5.6 用 Three.js 历时 3 小时完成的 3D 摩托车浏览器游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/HosamAPK/status/2136569736876249568",
+      "play_url": "https://nonrox.com/browser-games/bike-game/",
+      "media_url": "https://video.twimg.com/amplify_video/2136568412486676480/vid/avc1/720x1280/nP3PRASNWIc9xAWm.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:08:15.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136568944068817320,
+      "title": "全五题暗藏必胜法的浏览器问答解谜游戏",
+      "who": "@yachimataouch",
+      "llm": "帖子带 #生成AI #バイブコーディング 标签",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "共 5 道题，作者称这款问答浏览器游戏藏有一套必定能全对的必胜法，考验玩家能否识破。",
+      "hype_note": null,
+      "post_url": "https://x.com/yachimataouch/status/2136568944068817320",
+      "play_url": "https://muse.ai/s/mze-kuizu-bie-baziyon-2-bu7bonxzxbpyxv/e-IlMFBJdhFnKl-aeSsMuwxPnosqwceNTu6JCgLEPdI",
+      "media_url": "https://pbs.twimg.com/media/HaaeIZ3b0AAjoS6.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:05:06.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136566013315747911,
+      "title": "Mud Wheels：含泥地、雨雪与闪电动态天气的越野驾驶浏览器游戏",
+      "who": "@mindblown_ai",
+      "llm": "使用 Opus 5.6 与 Three.js 构建",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "无需 Unreal 引擎也无需下载，在浏览器内实时呈现泥泞地形、雨雪与闪电天气的完整越野驾驶游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/mindblown_ai/status/2136566013315747911",
+      "play_url": "https://mud-wheels.mindblown.ai",
+      "media_url": "https://video.twimg.com/amplify_video/2136561638065020928/vid/avc1/1920x1080/zGZ5qjP1wetVirTA.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T20:53:27.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136564684119478309,
+      "title": "Blitzened：微醺圣诞老人仍要派送礼物的圣诞主题游戏",
+      "who": "@dandotdev_",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "desktop",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "圣诞老人喝了几杯但仍要完成派礼任务；作者标注推荐在桌面端游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/dandotdev_/status/2136564684119478309",
+      "play_url": "https://dan.dev/blitzened",
+      "media_url": "https://video.twimg.com/amplify_video/2136564323317145600/vid/avc1/1920x1080/4xRQXbuCXkLD60PC.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T20:48:10.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136551447777124789,
+      "title": "Tycoon Planet：在全球真实城市间飞行购置地标的大富翁式浏览器桌游",
+      "who": "@yagao177",
+      "llm": "独立开发者借助 AI 构建",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "把大富翁式桌游搬到整颗地球上，玩家可在真实城市间飞行、购买地标并与好友竞价，免安装免费在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/yagao177/status/2136551447777124789",
+      "play_url": "https://tycoonplanet.app",
+      "media_url": "https://tycoonplanet.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:55:35.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136551238850502856,
+      "title": "Chagee Connoisseur：提交至 Astra Games 的奶茶主题网页游戏",
+      "who": "@SecretSeoul",
+      "llm": "提交发布于 Astra Games 平台",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者在信息流看到 @snowmaker 的帖子后向 YC Astra Games 提交的奶茶主题小游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/SecretSeoul/status/2136551238850502856",
+      "play_url": "https://astra-games.ycombinator.com/g/chagee-connoisseur-1w3",
+      "media_url": "https://astra-games.ycombinator.com/g/chagee-connoisseur-1w3",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:54:45.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136549550370304316,
+      "title": "Santa vs the Chimneys：用 Grok 制作的圣诞烟囱挑战高分游戏",
+      "who": "@BuildAIWithHamz",
+      "llm": "使用 @grok 为圣诞节制作",
+      "models": [
+        "Grok"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者用 Grok 制作的圣诞节高分挑战网页游戏，邀请玩家晒出最高分。",
+      "hype_note": null,
+      "post_url": "https://x.com/BuildAIWithHamz/status/2136549550370304316",
+      "play_url": "https://buildaiwithhamz.com/games/santa-vs-the-chimneys",
+      "media_url": "https://buildaiwithhamz.com/games/santa-vs-the-chimneys",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:48:02.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136548251746652622,
+      "title": "Glowrush：使用 Astra 6.3 与 NEON 优化的类任天堂明星大乱斗游戏",
+      "who": "@defido",
+      "llm": "使用 Astra 6.3 制作并用 NEON 进行优化",
+      "models": [
+        "Astra 6.3",
+        "NEON"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 Astra 6.3 构建并借助 NEON 做性能优化的类《任天堂明星大乱斗》对战游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/defido/status/2136548251746652622",
+      "play_url": "https://anzatok.com/glow/glowrush",
+      "media_url": "https://video.twimg.com/amplify_video/2136548108745965568/vid/avc1/1280x720/EDW3EzGMiczRLlhR.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:42:53.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136544266931544543,
+      "title": "把一段 AI 悬崖飞车视频变成无引擎点击游玩的特技摩托游戏",
+      "who": "@Acervo_APK",
+      "llm": "由 Claude Opus 5.6 将 AI 视频改造成真实可玩游戏，未用游戏引擎",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "还原悬崖、俯冲、对手追逐与漂移机制，免下载无游戏引擎，挑战一次跳跃完成三周旋转。",
+      "hype_note": null,
+      "post_url": "https://x.com/Acervo_APK/status/2136544266931544543",
+      "play_url": "https://nonrox.com/browser-games/bike-game/",
+      "media_url": "https://video.twimg.com/amplify_video/2136543854383747072/vid/avc1/720x900/xZdrwPSdHQRKfaU7.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:27:02.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136543162055131343,
+      "title": "Ligne Morte Arcade：使用 GPT-6.3 Astra 打造的写实风丧尸街机游戏",
+      "who": "@_ThisIsAbdul",
+      "llm": "使用 GPT-6.3 Astra 制作",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "托管于 openai.chatgpt.site 的写实风丧尸题材街机网页游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/_ThisIsAbdul/status/2136543162055131343",
+      "play_url": "https://ligne-morte-arcade.openai.chatgpt.site/",
+      "media_url": "https://video.twimg.com/amplify_video/2136543104018644992/vid/avc1/1280x712/2TewlWWRK8NGV6yT.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:22:39.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136541524984828009,
+      "title": "飞越失色波尔图并手绘六个真实标志为城市重拾色彩的浏览器游戏",
+      "who": "@joaojbqueiros",
+      "llm": "使用赠送的 Claude Opus 5.6 额度制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "以葡萄牙波尔图为主题，玩家飞越失色城市并画出作者设计的六个真实标志来恢复色彩，建议开声音游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/joaojbqueiros/status/2136541524984828009",
+      "play_url": "https://www.joaoqueiros.com/porto/",
+      "media_url": "https://video.twimg.com/amplify_video/2136541411440762880/vid/avc1/1280x720/n-z0KJP4aDpGHeB-.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:16:09.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136539033736261720,
+      "title": "Shibuya 199X：重温 90 年代圣诞节涩谷街头、带防暴叉与肉包的 3D 漫游游戏",
+      "who": "@idle_mode_sw",
+      "llm": "使用 three.js + Opus 5.6 以及部分 Astra 6.3 和 Gemini Neon 制作（作者强调远非一次生成）",
+      "models": [
+        "Opus 5.6",
+        "Astra 6.3",
+        "Gemini Neon"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "漫步 1990 年代圣诞节的涩谷街头，作者特意加入了防暴叉（man catcher）与肉包等特色细节，并坦言历经大量迭代而非一发成型。",
+      "hype_note": null,
+      "post_url": "https://x.com/idle_mode_sw/status/2136539033736261720",
+      "play_url": "https://shibuya.idlemo.de",
+      "media_url": "https://video.twimg.com/amplify_video/2136537969028915200/vid/avc1/1920x1080/givf2gpApweMSCzc.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:06:15.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136537833288691984,
+      "title": "SimAtlas：可步行、驾车、骑摩托或乘地铁探索巴黎的开放世界游戏",
+      "who": "@_adamcsi",
+      "llm": "使用持久模式的 GPT Astra 6.3 与 xhigh 档位的 Opus 5.6 构建",
+      "models": [
+        "GPT Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "开放世界巴黎探索游戏，支持步行、汽车、摩托车与地铁四种出行方式自由游览。",
+      "hype_note": null,
+      "post_url": "https://x.com/_adamcsi/status/2136537833288691984",
+      "play_url": "https://simatlas.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2136534695617736705/vid/avc1/1280x720/iFI1VTVK_EAwqupG.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:01:29.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136537464521228372,
+      "title": "Wumple Island：作者首次通过 vibe coding 打造的 Roblox 宠物孵化游戏",
+      "who": "@JwooBlox",
+      "llm": "通过 vibe coding 制作的首款 Roblox 游戏",
+      "models": [],
+      "tools": [
+        "Roblox"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "上线 Roblox 平台的宠物孵化收集游戏，作者向玩家发起“看你能不能孵出传说级”的挑战。",
+      "hype_note": null,
+      "post_url": "https://x.com/JwooBlox/status/2136537464521228372",
+      "play_url": "https://www.roblox.com/games/96790813085145/Wumple-Island",
+      "media_url": "https://video.twimg.com/amplify_video/2136500325078974464/vid/avc1/1080x1920/quB6bEZWW1roJiKS.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T19:00:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136533208288129449,
+      "title": "Left Lane Menace：开德系轿车或超跑穿插车流、打转向灯反而扣 500 分的 3D 游戏",
+      "who": "@LitPsychology",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "驾驶德系轿车或超级摩托在车流中紧贴前车、穿梭并甩开警车，打转向灯反而扣 500 分；浏览器运行、手机滑屏操控最佳。",
+      "hype_note": null,
+      "post_url": "https://x.com/LitPsychology/status/2136533208288129449",
+      "play_url": "https://left-lane-menace.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136533177644564480/vid/avc1/720x1280/D7m-1-mv2y00BwKu.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T18:43:06.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136531393714999458,
+      "title": "Vyro 浏览器赛车：免下载免安装、在标签页直接运行的 vibe coding 赛车游戏",
+      "who": "@Vaibhvbuilds",
+      "llm": "通过 vibe coding 制作的浏览器赛车游戏",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "无需下载安装，打开浏览器标签页即可游玩的赛车游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/Vaibhvbuilds/status/2136531393714999458",
+      "play_url": "https://vyro.streamui.org",
+      "media_url": "https://video.twimg.com/amplify_video/2136531355697922048/vid/avc1/832x464/pI24rd9Hvpoq90ou.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T18:35:53.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136531090592718851,
+      "title": "Drive Around India：基于 OpenStreetMap 真实路网畅驾印度任意地点的浏览器游戏",
+      "who": "@_justanengineer",
+      "llm": "使用圣诞获赠的 Opus 5.6 额度制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "OpenStreetMap"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在印度地图上任选一点即可上路驾驶，道路基于 OpenStreetMap 真实数据还原（建筑与地标为程序化生成）。",
+      "hype_note": null,
+      "post_url": "https://x.com/_justanengineer/status/2136531090592718851",
+      "play_url": "https://drive-around-india.netlify.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136530679513096193/vid/avc1/1280x720/m0ga99-KCTmI9Usb.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T18:34:41.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136520593759735866,
+      "title": "深夜从暴走老奶奶家中收集钥匙逃脱的免费恐怖游戏",
+      "who": "@b5ulH6Cjt491447",
+      "llm": "托管于 chatgpt.site 且带 #AIおばあちゃん 标签",
+      "models": [
+        "ChatGPT"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "在深夜的老奶奶家里收集钥匙并躲避暴走老奶奶追击逃生，支持手机浏览器免费游玩且已修复 Bug。",
+      "hype_note": null,
+      "post_url": "https://x.com/b5ulH6Cjt491447/status/2136520593759735866",
+      "play_url": "https://run-from-baachan.cloudyorchid18.chatgpt.site",
+      "media_url": "https://run-from-baachan.cloudyorchid18.chatgpt.site",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:52:58.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136519914467053867,
+      "title": "Starlight：连续运行 Astra 6.3 Ultra Persistent 七小时打造的塔防游戏",
+      "who": "@datathot",
+      "llm": "运行 Astra 6.3 Ultra Persistent / Fast 模式 7 小时制作",
+      "models": [
+        "Astra 6.3 Ultra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者让 Astra 6.3 Ultra Persistent / Fast 模式持续工作 7 小时生成的网页塔防游戏《Starlight》。",
+      "hype_note": null,
+      "post_url": "https://x.com/datathot/status/2136519914467053867",
+      "play_url": "https://starlight.lottocharm.club/",
+      "media_url": "https://pbs.twimg.com/media/HaZxii1bcAAC-1h.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:50:16.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136519393626722422,
+      "title": "Gatecrash：用 Gemini Helium 一次生成的精准一击网页游戏",
+      "who": "@python_spaces",
+      "llm": "使用 Gemini Helium 一次性生成（one shot）",
+      "models": [
+        "Gemini Helium"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "核心玩法强调“只需精准一击”的过关机制，由 Gemini Helium 单次生成并托管于 GitHub Pages。",
+      "hype_note": null,
+      "post_url": "https://x.com/python_spaces/status/2136519393626722422",
+      "play_url": "https://afizs.github.io/ai-space/games/gatecrash",
+      "media_url": "https://video.twimg.com/amplify_video/2136519365810155520/vid/avc1/1080x1080/1mGpRzOgaN0YCkNL.mp4?tag=16",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:48:12.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136515315744043334,
+      "title": "Las Vegas GP 2026 Interactive Replay：可随比赛实时切镜头的拉斯维加斯大奖赛 3D 重放",
+      "who": "@Axylusion",
+      "llm": "由 @osadavc 使用 Claude Opus 搭配 Blender 制作，消耗约 2000 万 tokens",
+      "models": [
+        "Claude Opus"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可在赛事进行中自由切换多机位视角的拉斯维加斯 F1 大奖赛交互式 3D 回放，耗时耗费约 2000 万 tokens。",
+      "hype_note": null,
+      "post_url": "https://x.com/Axylusion/status/2136515315744043334",
+      "play_url": "https://vegas-gp-2026-replay.vercel.app",
+      "media_url": "https://vegas-gp-2026-replay.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:32:00.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136512584153260171,
       "title": "Super Era Humanoid Weapon：用圣诞树当武器、保护圣诞老人的机甲圣诞特别篇",
       "who": "@pv_moss",
@@ -1190,6 +3014,117 @@
       "_generated_at": "2026-12-26T04:02:52Z"
     },
     {
+      "postid": 2136512255521161346,
+      "title": "Roost：使用 Opus 5.6 制作并上架 Crayon 平台的在线游戏",
+      "who": "@ashrafulsui",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 Opus 5.6 制作的《Roost》，可通过 app.usecrayon.ai 链接直接在线试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/ashrafulsui/status/2136512255521161346",
+      "play_url": "https://app.usecrayon.ai/play/roost",
+      "media_url": "https://video.twimg.com/amplify_video/2136511955166978048/vid/avc1/1280x720/rYNHpUpXCUeVYT6M.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:19:50.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136512193567035578,
+      "title": "Mystic Tokyo：用普通摄像头追踪手势施法轰穿东京建筑的浏览器游戏",
+      "who": "@molimoli_3d",
+      "llm": "使用 GPT-6.3 和 Opus 5.6 构建",
+      "models": [
+        "GPT-6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "仅用普通 RGB 摄像头识别玩家手势，在东京街头施放法术并轰穿建筑物，支持单人或在线游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/molimoli_3d/status/2136512193567035578",
+      "play_url": "https://molimoli3d.com/canvas?view=world",
+      "media_url": "https://video.twimg.com/amplify_video/2136511675121745920/vid/avc1/1920x1080/fb5FhY8TMXoSe-3M.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:19:36.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136511283159601606,
+      "title": "Slopper：攀登 AI 垃圾内容时间线、躲避下方霸主吞噬的街机游戏",
+      "who": "@0xWARBRINGER",
+      "llm": "由开发者使用 Claude Code 制作的完整街机游戏",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家需沿着 AI 垃圾内容时间线不断向上攀爬，同时躲避下方“Slop Overlord”吞噬一切，免费游玩且开源。",
+      "hype_note": null,
+      "post_url": "https://x.com/0xWARBRINGER/status/2136511283159601606",
+      "play_url": "https://www.slopper.fun/",
+      "media_url": "https://pbs.twimg.com/media/HaZpmtMWsAA9FPg.png",
+      "repo_url": "https://github.com/mmarinovic/slo",
+      "posted_at": "2026-12-25T17:15:59.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136508471646306532,
+      "title": "Token Surfer：使用 Astra 制作并上架 Astra Games 的网页游戏",
+      "who": "@balikabalida",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者使用 Astra 制作的《Token Surfer》，已上架 YC Astra Games 平台在线可玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/balikabalida/status/2136508471646306532",
+      "play_url": "https://astra-games.ycombinator.com/g/token-surfer-1oj",
+      "media_url": "https://astra-games.ycombinator.com/g/token-surfer-1oj",
+      "repo_url": null,
+      "posted_at": "2026-12-25T17:04:48.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136499226758767012,
+      "title": "一口气用 Claude Opus 5.6 完成的浏览器寻宝猎人游戏",
+      "who": "@HarshithB03",
+      "llm": "使用 Claude Opus 5.6 一气呵成（in one sitting）制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者单次开发会话内用 Claude Opus 5.6 快速完成的浏览器寻宝小游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/HarshithB03/status/2136499226758767012",
+      "play_url": "https://treasure-hunt-dusky-ten.vercel.app",
+      "media_url": "https://treasure-hunt-dusky-ten.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T16:28:04.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136495576459997635,
       "title": "ユキダルマーケット：滚雪球比谁堆出更大雪人的 3D 浏览器对战游戏",
       "who": "@kazu88es",
@@ -1208,6 +3143,50 @@
       "posted_at": "2026-12-25T16:13:34.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136493186163892582,
+      "title": "As Big as a Page：把孩子铅笔画变成可画路骑巨笔或缩小探索的可玩世界",
+      "who": "@player1ai",
+      "llm": "由 @BinXu92413261 使用 GPT-6.3 Astra 制作",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "mobile",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家可手绘车轮与道路、和小狗一起骑着巨型铅笔前进，或缩小身体探索整张纸页世界，支持手机游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/player1ai/status/2136493186163892582",
+      "play_url": "https://player1ai.com/game/as-big-as-a-page/?utm_source=x&utm_medium=social&utm_campaign=as-big-as-a-page",
+      "media_url": "https://pbs.twimg.com/media/HaZZO0ZWcAAyew8.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T16:04:04.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136491432915390614,
+      "title": "Very Smart Frogs：演化蝌蚪收集节日青蛙的免费 PFP 养成游戏",
+      "who": "@CasualTheVoice",
+      "llm": "使用 Grok 构建的免费 PFP 游戏与收集项目",
+      "models": [
+        "Grok"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "上线首批 10 款节日青蛙，玩家可培育演化蝌蚪并扩充青蛙收藏，免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/CasualTheVoice/status/2136491432915390614",
+      "play_url": "https://Verysmartfrogs.grok.me",
+      "media_url": "https://video.twimg.com/amplify_video/2136491391123337216/vid/avc1/800x1088/qRthyFz99bVXZRSk.mp4?tag=25",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:57:06.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136489962778566744,
@@ -1233,6 +3212,101 @@
       "posted_at": "2026-12-25T15:51:15.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136484616198611014,
+      "title": "Blackwing Flight：用 Opus 5.6 制作的网页飞行轰炸游戏",
+      "who": "@ektelligence",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "使用 Opus 5.6 打造的飞行模拟轰炸网页游戏，通过 Netlify 链接直接游玩。",
+      "hype_note": "帖子标题以夸张口吻称“Opus 5.6 吊打美军”，正文未披露制作细节与实现方式。",
+      "post_url": "https://x.com/ektelligence/status/2136484616198611014",
+      "play_url": "https://blackwing-flight.netlify.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136427198110416896/vid/avc1/3840x2160/LqCvQGtknHh67QC-.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:30:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136484490356953294,
+      "title": "Backrooms Holding Area：现已扩展至 15 关且支持 4 人联机的后室恐怖游戏",
+      "who": "@hllqkb",
+      "llm": "用自然语言向 Claude Opus 5.6 提出需求，约 5 小时做出 12 关（帖子带 #threejs 标签）",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "仅凭白话提示约 5 小时内便生成 12 个带追逐怪物的后室关卡，目前已扩充至 15 关并支持 4 人合作，免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/hllqkb/status/2136484490356953294",
+      "play_url": "https://meshy.land/games/backrooms-holding-area-blhtwtsj5cha?lang=en",
+      "media_url": "https://pbs.twimg.com/media/HaZRSsMaMAAK3Dk.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:29:31.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136479412212076743,
+      "title": "Christmas Abundance：含 12 位圣诞老人、12 架雪橇与 12 个派礼站的 3D 浏览器游戏",
+      "who": "@ClubKoretex",
+      "llm": "Sam Dunn（@sdunn）使用 Opus 5.6 搭配 Blender 与 Three.js 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender",
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "以 12 位圣诞老人、12 架雪橇和 12 个投递站点为核心玩法的 3D 圣诞主题浏览器游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/ClubKoretex/status/2136479412212076743",
+      "play_url": "https://www.samdunn.org/santa",
+      "media_url": "https://video.twimg.com/amplify_video/2136479334923710464/vid/avc1/1280x720/j29i6gHmuqa9MO5U.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:09:20.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136478893792268656,
+      "title": "耗时 20 余小时、仅凭 Three.js 与数学在浏览器运行的 F1 赛车游戏",
+      "who": "@Adidotdev",
+      "llm": "向 Opus 5.6 要求“做成 AAA 级”，耗时 20+ 小时并消耗 40% 周额度（2x 档位），无游戏引擎",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不依赖任何游戏引擎，仅用 Three.js 和数学逻辑打造的 F1 赛车游戏，作为 Claude Artifact 在浏览器标签页完整运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/Adidotdev/status/2136478893792268656",
+      "play_url": "https://claude.ai/artifact/PtbzbokqwwgUVJ8xbP5Ez9",
+      "media_url": "https://video.twimg.com/amplify_video/2136478781267480577/vid/avc1/1920x1080/V_713aHcJGJBJN9L.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:07:16.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136478641848463818,
@@ -1261,6 +3335,26 @@
       "_generated_at": "2026-12-26T04:02:52Z"
     },
     {
+      "postid": 2136477973163520155,
+      "title": "E.V.E CASE FILES 第0话「沈黙の輪郭」：手机可玩的免费短篇解谜游戏",
+      "who": "@tihiro_kamikawa",
+      "llm": "圣诞节一时兴起和 AI 一起制作了简易解谜游戏",
+      "models": [],
+      "tools": [],
+      "platform": "mobile",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "圣诞节心血来潮和 AI 共同完成的短篇推理谜题第 0 话，可在手机上免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/tihiro_kamikawa/status/2136477973163520155",
+      "play_url": "https://eve-case-files-000.wt-kamikawa.chatgpt.site",
+      "media_url": "https://eve-case-files-000.wt-kamikawa.chatgpt.site",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:03:37.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
       "postid": 2136477603162648771,
       "title": "绕地球扔球、砸中自己后脑勺的浏览器游戏",
       "who": "@mkeremturhan",
@@ -1282,6 +3376,79 @@
       "posted_at": "2026-12-25T15:02:09.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136477089125601502,
+      "title": "Dice Ark（Ver 2.0 诅咒大树）：支持单人与线上联机的策略赚钱游戏",
+      "who": "@Konoyo_Wowari",
+      "llm": "与 Claude 和 Codex 等 AI 一起耗时 3300 小时制作",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "desktop",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "发售 4 周后推出首个免费大型更新「呪いの大樹」（Ver 2.0），玩家需选择路线比拼谁先赚到钱，支持单人及好友线上联机，上架 Steam。",
+      "hype_note": null,
+      "post_url": "https://x.com/Konoyo_Wowari/status/2136477089125601502",
+      "play_url": "https://store.steampowered.com/app/4465120/Dice_Ark/",
+      "media_url": "https://video.twimg.com/amplify_video/2136456082889535488/vid/avc1/1920x1080/2l6x3PWvLwHODPnY.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T15:00:06.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136467729100026080,
+      "title": "Meinwagenschwend：结合真实地理数据与语音口述还原作者家乡的开放世界游戏",
+      "who": "@annabellschfr",
+      "llm": "与 Claude 协作构建，并用语音转写提供家乡上下文、手绘截图反复纠错",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Three.js",
+        "OpenStreetMap",
+        "Microsoft Rocketbox"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "以 OpenStreetMap、地形瓦片与州开放航拍数据搭建底图，配合 Three.js 漫游、MIT 协议 Rocketbox 人物及一年村落叙事，托管于 Cloudflare。",
+      "hype_note": null,
+      "post_url": "https://x.com/annabellschfr/status/2136467729100026080",
+      "play_url": "https://Meinwagenschwend.de",
+      "media_url": "https://Meinwagenschwend.de",
+      "repo_url": null,
+      "posted_at": "2026-12-25T14:22:54.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136465739657732483,
+      "title": "Katmandu：让 Astra 6.3 与 Opus 5.6 连续运行一周重建加德满都谷地的开放世界游戏",
+      "who": "@freaktopusWho",
+      "llm": "让 Astra 6.3 和 Opus 5.6 连续工作整整一周制作",
+      "models": [
+        "Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "数字化重建尼泊尔加德满都谷地的超写实风格开放世界网页游戏，作者提示低配设备可能无法流畅运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/freaktopusWho/status/2136465739657732483",
+      "play_url": "https://katmandu.vercel.app/",
+      "media_url": "https://katmandu.vercel.app/",
+      "repo_url": null,
+      "posted_at": "2026-12-25T14:15:00.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136465732909281480,
@@ -1326,6 +3493,338 @@
       "posted_at": "2026-12-25T14:11:29Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136460888743829698,
+      "title": "Splashketeers：海豹大战海怪、混用两款模型建 3D 角色的盲猜游戏",
+      "who": "@nevergiveup429",
+      "llm": "使用 Opus 5.6 和 GPT Astra 6.3 创建 3D 角色模型",
+      "models": [
+        "Opus 5.6",
+        "GPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "主打海豹对抗海怪玩法，且混用 Opus 5.6 与 GPT Astra 6.3 生成 3D 角色，连作者都分不清哪个角色出自哪款模型。",
+      "hype_note": null,
+      "post_url": "https://x.com/nevergiveup429/status/2136460888743829698",
+      "play_url": "https://splashketeers.netlify.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136460679947206656/vid/avc1/1560x720/pCyghdpws3D4kFMY.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:55:44.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695570,
+      "title": "Ride Chennai：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @Chrisondesk 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "https://ride-chennai.vercel.app",
+      "media_url": "https://ride-chennai.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695571,
+      "title": "Vedant SDA World：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @vedantsomw4nshi 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "https://vedant-sdaworld.pages.dev",
+      "media_url": "https://vedant-sdaworld.pages.dev",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695572,
+      "title": "Mumbai Auto：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @nirmalp07 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "https://mumbai-auto.vercel.app",
+      "media_url": "https://mumbai-auto.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695573,
+      "title": "Folding Bengaluru：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @anujjtwts 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "https://folding-bengaluru.vercel.app",
+      "media_url": "https://folding-bengaluru.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695574,
+      "title": "Martand Sun Temple：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @drishtadyumn 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://martand-sun-temple.pages.dev",
+      "media_url": "http://martand-sun-temple.pages.dev",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695575,
+      "title": "RailVista：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @Taufiq_ansari01 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://railvista.in",
+      "media_url": "http://railvista.in",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695576,
+      "title": "Namma Bengaluru：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @swayxeee 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://namma-bengaluru.swayam-behera11.workers.dev",
+      "media_url": "http://namma-bengaluru.swayam-behera11.workers.dev",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695577,
+      "title": "People of Chennai：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @Bharathi19145 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://people-of-chennai.vercel.app",
+      "media_url": "http://people-of-chennai.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695578,
+      "title": "Delhi Supersonic：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @Brrown_Coffee 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://delhi-supersonic.vercel.app",
+      "media_url": "http://delhi-supersonic.vercel.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695579,
+      "title": "Experience Amaravati：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @vinay4B7 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://experienceamaravati.app",
+      "media_url": "http://experienceamaravati.app",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459505118695580,
+      "title": "Bangalore BMTC Bus Game：印度开发者在 Claude Opus 5.6 发布后 4 天内重建的 3D 城市浏览器游戏",
+      "who": "@prabhat_pgp",
+      "llm": "帖子汇总了 Claude Opus 5.6 发布后 4 天内印度开发者制作的 3D 城市浏览器作品",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "由 @sanjukannadiga1 制作的 3D 印度城市浏览器可玩作品，收录于 Claude Opus 5.6 发布后 4 天内的社区城市重建合集。",
+      "hype_note": null,
+      "post_url": "https://x.com/prabhat_pgp/status/2136459505118695570",
+      "play_url": "http://sanju3014.github.io/Bangalore-BMTC-bus-game",
+      "media_url": "http://sanju3014.github.io/Bangalore-BMTC-bus-game",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:50:14.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459333802357235,
+      "title": "使用 Opus 5.6 制作的可爱风格 3DCG 网页游戏",
+      "who": "@iwapy11",
+      "llm": "使用 Opus 5.6 尝试制作了 3DCG 游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者用 Opus 5.6 试做了一款可爱画风的 3DCG 游戏，并在回复中给出了可玩网址。",
+      "hype_note": null,
+      "post_url": "https://x.com/iwapy11/status/2136459333802357235",
+      "play_url": "https://iwapy.com/maru-soda/",
+      "media_url": "https://pbs.twimg.com/media/HaY6cKPaEAAaj5u.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:49:33.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136459199332630818,
+      "title": "由 Opus 5.6 一次生成的极限竞速风格浏览器赛车游戏",
+      "who": "@atlastwts",
+      "llm": "作者称由 Opus 5.6 一次生成（one-shotted）",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在浏览器中运行的 Forza 风格赛车游戏，链接同时提供免费游玩与完整提示词。",
+      "hype_note": "帖子全大写宣称“Opus 5.6 一次生成”并引导评论领取变现指南，未展示实际生成过程证据。",
+      "post_url": "https://x.com/atlastwts/status/2136459199332630818",
+      "play_url": "https://atlasscales.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136458647014146048/vid/avc1/3840x2160/so7dEkgl56KPPaYv.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:49:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136451493343732171,
+      "title": "由 GPT-6.2 Sol 生成原型、GPT-6.3 Astra 调优手感的网页游戏",
+      "who": "@schwarzahl",
+      "llm": "一周来每天让 GPT-6.2 Sol 做一款游戏，挑出喜欢的用 GPT-6.3 Astra 优化手感",
+      "models": [
+        "GPT-6.2 Sol",
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者连续一周每天让 GPT-6.2 Sol 生成一款新游戏以寻找合口味的玩法，挑中后交由 GPT-6.3 Astra 打磨操作手感并发布在 GitHub Pages。",
+      "hype_note": null,
+      "post_url": "https://x.com/schwarzahl/status/2136451493343732171",
+      "play_url": "https://schwarzahl.github.io/mitsuniwa/",
+      "media_url": "https://schwarzahl.github.io/mitsuniwa/",
+      "repo_url": null,
+      "posted_at": "2026-12-25T13:18:24.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136449641919201743,
@@ -1381,6 +3880,28 @@
       "posted_at": "2026-12-25T12:45:00.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136442582616113564,
+      "title": "Morrowless Keep：连预告片也由 Claude Opus 5.6 制作的网页游戏",
+      "who": "@n1d_all",
+      "llm": "使用 Claude Opus 5.6 制作游戏及预告视频",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不仅游戏本体使用 Claude Opus 5.6 制作，连帖子附带的宣传预告片也由其完成，现已开放网页试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/n1d_all/status/2136442582616113564",
+      "play_url": "https://morrowless-keep.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136442489854734336/vid/avc1/1280x720/mOUry_-LJ3AGrGR0.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T12:42:59.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     },
     {
       "postid": 2136441831949005144,
@@ -1447,9 +3968,520 @@
       "posted_at": "2026-12-25T12:04:03.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136432727994101774,
+      "title": "World Night Ride：覆盖台北香港曼谷上海吉隆坡 211 公里实景路网的 WebGPU 摩托游戏",
+      "who": "@onlymake_ai",
+      "llm": "使用 Claude Opus 5.6 与自研 WebGPU（无引擎）基于 OpenStreetMap 道路数据构建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "WebGPU",
+        "OpenStreetMap"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "涵盖台北、香港、曼谷、上海与吉隆坡五城共 211 公里道路，可骑行经过台北 101 与默迪卡 118，自研 WebGPU 无游戏引擎。",
+      "hype_note": null,
+      "post_url": "https://x.com/onlymake_ai/status/2136432727994101774",
+      "play_url": "https://world-night-ride.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2136432601254838272/vid/avc1/1280x720/zsArFh3CQnYcLa41.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T12:03:50.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136429759617966279,
+      "title": "すくえあ：凭记忆复刻的落子围正方形算面积对战游戏",
+      "who": "@nishigahachidai",
+      "llm": "凭记忆通过バイブコーディング（vibe coding）复刻",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "双方轮流落子，以围成的正方形面积作为得分，玩法类似五子棋，免费在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/nishigahachidai/status/2136429759617966279",
+      "play_url": "https://square.lolipop-now.app/",
+      "media_url": "https://square.lolipop-now.app/",
+      "repo_url": null,
+      "posted_at": "2026-12-25T11:52:02.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136425932114288887,
+      "title": "デーモンサバイバー / DEMON SURVIVOR：强化武器率领眷属的竞技场生存游戏",
+      "who": "@Tsukagames",
+      "llm": "注明使用 AI 生成素材并带 #AIゲーム制作 标签",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "横扫恶魔大军、强化武器并率领眷属求生的竞技场生存游戏，在浏览器中免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Tsukagames/status/2136425932114288887",
+      "play_url": "https://tsuka-games.itch.io/demon-survivor",
+      "media_url": "https://video.twimg.com/amplify_video/2136425688802758656/vid/avc1/720x1280/-McP1237pg4gUUAR.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T11:36:49.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136425134395420718,
+      "title": "Bulbul vs Bharat：非程序员 HR 打造的 11 语种听语音辨情绪与真伪游戏",
+      "who": "@SaiPava44291119",
+      "llm": "零代码背景的 HR 借助 AI 协助制作上线",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "支持 10 种印度语言和英语，玩家听一句台词后先猜情绪再判断是真人还是 AI 语音，免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/SaiPava44291119/status/2136425134395420718",
+      "play_url": "https://bulbul-vs-bharat.vercel.app",
+      "media_url": "https://pbs.twimg.com/media/HaYbPRPaAAAcIj4.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T11:33:39.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136422777523728696,
+      "title": "Turbo Coast：同提示词对比实验中由 GPT-6.3 Astra Ultra 自主构建托管的浏览器游戏",
+      "who": "@F1nn_2010",
+      "llm": "用同一句免提问提示词让 GPT-6.3 Astra Ultra 自主制作并托管",
+      "models": [
+        "GPT-6.3 Astra Ultra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在 Opus 5.6 Ultracode 与 GPT-6.3 Astra Ultra 的同题盲测对比中，由 GPT-6.3 Astra 全自动构建并部署上线的浏览器游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/F1nn_2010/status/2136422777523728696",
+      "play_url": "https://turbo-coast.veltor.space/",
+      "media_url": "https://pbs.twimg.com/media/HaYZKNYXkAA8-gP.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T11:24:17.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136422777523728697,
+      "title": "Saltlight：同提示词对比实验中由 Opus 5.6 Ultracode 自主构建托管的浏览器游戏",
+      "who": "@F1nn_2010",
+      "llm": "用同一句免提问提示词让 Opus 5.6 Ultracode 自主制作并托管",
+      "models": [
+        "Opus 5.6 Ultracode"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "同一对比帖中由 Opus 5.6 Ultracode 在“不提问直接构建并托管最佳浏览器游戏”指令下完成的对照作品。",
+      "hype_note": null,
+      "post_url": "https://x.com/F1nn_2010/status/2136422777523728696",
+      "play_url": "https://saltlight.veltor.space/",
+      "media_url": "https://pbs.twimg.com/media/HaYZKNYXkAA8-gP.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T11:24:17.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136419472739381306,
+      "title": "企鹅与海豹在纸冰山上互相推挤失衡坠海的原创棋类游戏",
+      "who": "@aura_uniiiii",
+      "llm": "请 Claude 发明新象棋玩法（文中还让 Claude Opus 5.6 与 GPT-6.3 Astra 对弈）",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "一侧配重过大整座纸冰山就会倾覆、损失三只动物即出局；作为 Claude Artifact 可人机或双人游玩，作者还让 Opus 5.6 对战 GPT-6.3 Astra。",
+      "hype_note": null,
+      "post_url": "https://x.com/aura_uniiiii/status/2136419472739381306",
+      "play_url": "https://claude.ai/artifact/6eiNxk9ubm5gFAE6r8xp5o",
+      "media_url": "https://video.twimg.com/amplify_video/2136418844042518528/vid/avc1/1920x1080/OV7zn3AXOMzAODyS.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T11:11:09.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136411278776353268,
+      "title": "面向 MSX1 的日本战国时代模拟游戏（WebMSX 可玩 ROM）",
+      "who": "@mot_csb",
+      "llm": "用一句话提示 Claude Opus 5.6 制作 MSX1 日本战国时代模拟游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "提示 Claude Opus 5.6 挑战 MSX1 机能极限生成日本战国模拟游戏 ROM，并通过 WebMSX 模拟器直接在浏览器运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/mot_csb/status/2136411278776353268",
+      "play_url": "https://webmsx.org/?MACHINE=MSX1J&ROM=https://mot-csb.github.io/msx/tenka-ichibo-msx1/tenka-ichibo-msx1.rom&ROM_FORMAT=ASCII8",
+      "media_url": "https://pbs.twimg.com/media/HaYOu1nbAAA5V2k.png",
+      "repo_url": null,
+      "posted_at": "2026-12-25T10:38:36.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136410987217764659,
+      "title": "るるるのちいさな雑貨店：由 ChatGPT 与 Claude 整体制作的小杂货店游戏",
+      "who": "@satogutiyuu",
+      "llm": "整体制作使用 ChatGPT 与 Claude，插画为自绘及基于自绘用 ChatGPT・Claude 生成",
+      "models": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "以作者自绘及 AI 辅助生成的插画搭配 ChatGPT 与 Claude 完成整体制作，已公开可游玩网页版。",
+      "hype_note": null,
+      "post_url": "https://x.com/satogutiyuu/status/2136410987217764659",
+      "play_url": "https://satoguti.moo.jp/game/22rururushop/",
+      "media_url": "https://pbs.twimg.com/media/HaYOYTgbYAEE0OS.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T10:37:26.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136409119061918130,
+      "title": "手绘拙劣猫咪会原样变成 3D 掉落街头的浏览器互动游戏",
+      "who": "@mizugame_22",
+      "llm": "由 Claude Opus 5.6 制作，猫咪全由 three.js 代码生成，街景照片由图像 AI 生成",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "玩家随手画出的歪扭猫咪会保留原本画风实体化并坠落到城市街头，猫咪完全由 Three.js 代码生成。",
+      "hype_note": null,
+      "post_url": "https://x.com/mizugame_22/status/2136409119061918130",
+      "play_url": "https://neko.mizugameentertainment.com/",
+      "media_url": "https://video.twimg.com/amplify_video/2136272238248853504/vid/avc1/1080x1620/VdeqxEtCQnBcWUn5.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T10:30:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136406737095913962,
+      "title": "Demolition Crew 7：支持 8 人免注册在台风与雪地中拆楼的浏览器游戏",
+      "who": "@lee76joseph",
+      "llm": "使用 Claude Opus 5.6 构建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "灵感来自《Aftershock》，包含 4 个拆迁场地（含台风天与雪人旁雪地场景），支持最多 8 人在浏览器免注册同玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/lee76joseph/status/2136406737095913962",
+      "play_url": "https://demolitionteamno7.web.app/",
+      "media_url": "https://pbs.twimg.com/media/HaYKlqxbIAA-iFd.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-25T10:20:33.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136401568580681812,
+      "title": "深夜二時の留守番：全程配音、主打听觉体验的声音恐怖文字冒险游戏",
+      "who": "@WhisperBK",
+      "llm": "趁 Codex 音频能力提升而制作的全程语音恐怖游戏",
+      "models": [],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "针对 Codex 音效与语音表现提升而打造的全程配音“听觉恐怖”小说游戏，建议佩戴耳机体验。",
+      "hype_note": null,
+      "post_url": "https://x.com/WhisperBK/status/2136401568580681812",
+      "play_url": "https://yama-apphome.pages.dev/night-two/",
+      "media_url": "https://video.twimg.com/amplify_video/2136393590985338880/vid/avc1/1280x720/z5xpr_dOB31l3iPm.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T10:00:01.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136399212892020958,
+      "title": "ICECREAM：在破旧冰淇淋店打工七天、店内外逐渐诡异化的恐怖游戏",
+      "who": "@ugstudiogame",
+      "llm": "通过 UG Studio 的「用 AI 做游戏」功能诞生",
+      "models": [],
+      "tools": [
+        "UG Studio"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "原本只需按点单挖冰淇淋，但随着天数推进店面和顾客越来越反常，共 7 天打工流程的浏览器恐怖游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/ugstudiogame/status/2136399212892020958",
+      "play_url": "https://play.ugstudio.ooo/s/0my1kx3ge1bfq6sx?s=x-u-1",
+      "media_url": "https://video.twimg.com/amplify_video/2136399123381448704/vid/avc1/1080x1920/5lbKmTMv74xEnxXt.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:50:39.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136398562565222502,
+      "title": "由 Opus 5.6 一次生成的 Claude Artifact 赛车游戏",
+      "who": "@Maddyboycoder",
+      "llm": "作者称由 Opus 5.6 一次生成（one-shotted）",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作为 Claude Artifact 直接在浏览器中游玩的赛车游戏，作者称由 Opus 5.6 单次提示完成。",
+      "hype_note": null,
+      "post_url": "https://x.com/Maddyboycoder/status/2136398562565222502",
+      "play_url": "https://claude.ai/artifact/Qb1HnTjCMhewL6Aa1Gi8Bj",
+      "media_url": "https://claude.ai/artifact/Qb1HnTjCMhewL6Aa1Gi8Bj",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:48:04.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136395887106744764,
+      "title": "Akina Drift King：使用 Astra 制作的秋名山漂移赛车游戏",
+      "who": "@oakfilm",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "以秋名山漂移为题材的 Astra 网页赛车游戏，上架 YC Astra Games 平台可直接试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/oakfilm/status/2136395887106744764",
+      "play_url": "https://astra-games.ycombinator.com/g/akina-drift-king-1rd",
+      "media_url": "https://astra-games.ycombinator.com/g/akina-drift-king-1rd",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:37:26.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136395348218372261,
+      "title": "Prototype Arms：含 5 款科幻枪械与 114 个可拆解零件的浏览器武器模拟器",
+      "who": "@AiHubMix",
+      "llm": "由 Claude Opus 5.6 在 AIHubMix Cloud 中构建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "AIHubMix Cloud"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "内置 5 把虚构科幻枪械共 114 个独立部件，可在浏览器标签页内逐件拆解、试射并近距离检视渲染细节。",
+      "hype_note": null,
+      "post_url": "https://x.com/AiHubMix/status/2136395348218372261",
+      "play_url": "https://uestc-nad.github.io/prototype-arms/",
+      "media_url": "https://video.twimg.com/amplify_video/2136395038271950849/vid/avc1/1920x1080/iobNJB8rScFCpddT.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:35:17.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136394997557776848,
+      "title": "落ち穂拾い２：支持手机游玩的 Opus 5.6 浏览器游戏",
+      "who": "@nishiibe",
+      "llm": "使用 Opus 5.6 制作的浏览器游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者使用 Opus 5.6 打造的《落ち穂拾い２》，支持电脑与手机浏览器直接游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/nishiibe/status/2136394997557776848",
+      "play_url": "https://game.nishiibe.com/ochibo2/",
+      "media_url": "https://video.twimg.com/amplify_video/2136394974749184000/vid/avc1/1280x720/pYoZv7o3WIEGZfw0.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:33:54.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136392914519650649,
+      "title": "Aria Arcade：使用 Astra 制作并上架 Astra Games 的街机网页游戏",
+      "who": "@AriaAero",
+      "llm": "使用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "使用 Astra 制作的《Aria Arcade》，已发布至 YC Astra Games 平台供在线游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/AriaAero/status/2136392914519650649",
+      "play_url": "https://astra-games.ycombinator.com/g/aria-arcade-1re",
+      "media_url": "https://astra-games.ycombinator.com/g/aria-arcade-1re",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:25:37.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136388755032584334,
+      "title": "面向 MSXturboR SCREEN7 模式的日本战国模拟游戏（WebMSX 可玩 ROM）",
+      "who": "@mot_csb",
+      "llm": "用一句话提示 Claude Opus 5.6 制作 MSXturboR SCREEN7 模式日本战国模拟游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "面向 MSXturboR 硬件 SCREEN7 显示模式生成的日本战国模拟游戏 ROM，挂载于 WebMSX 可在浏览器直接游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/mot_csb/status/2136388755032584334",
+      "play_url": "https://webmsx.org/?MACHINE=MSXTRJ&ROM=https://mot-csb.github.io/msx/tenka-ichibo/tenka-ichibo.rom&ROM_FORMAT=ASCII16",
+      "media_url": "https://pbs.twimg.com/media/HaX6P3GaMAAbrZR.png",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:09:06.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136388240567681466,
+      "title": "TORDAM：约三小时完成的 3v3 多人在线第一人称射击浏览器游戏",
+      "who": "@sukyamii",
+      "llm": "Higgsfield 使用 Claude Opus 5.6 + Higgsfield MCP 耗时约 3 小时构建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Higgsfield MCP"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "支持 3v3 对战并可直接与好友开黑的浏览器 FPS，约 3 小时从构想做成可玩成品。",
+      "hype_note": null,
+      "post_url": "https://x.com/sukyamii/status/2136388240567681466",
+      "play_url": "https://tordam.pages.dev/bu7cxgtbff4g/#Q7G8S9J",
+      "media_url": "https://video.twimg.com/amplify_video/2136388183759953920/vid/avc1/1080x1920/rWMe1hlmGtzjgPuR.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T09:07:03.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136383808857411667,
+      "title": "Lill & Bell：含火车直升机潜艇与恐龙的亲子多人成长型游戏",
+      "who": "@niclasvestlund",
+      "llm": "使用 Astra 6.3 构建并由 Opus 5.6 打磨",
+      "models": [
+        "Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者耗时数周为亲子同乐打造的持续扩充多人游戏，内含火车、直升机、潜艇与恐龙等丰富元素。",
+      "hype_note": null,
+      "post_url": "https://x.com/niclasvestlund/status/2136383808857411667",
+      "play_url": "https://lillandbell.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136383635284471808/vid/avc1/1920x1080/L08lNcwjtBM5YwIn.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T08:49:26.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136380133892346015,
+      "title": "WALLET FORGED ARMS：按 Base 钱包链上活跃度强化枪械的 1v1 FPS 游戏",
+      "who": "@yamadatarou43",
+      "llm": "帖子带 #opus 标签",
+      "models": [
+        "Opus"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "输入 Base 钱包地址后链上活动越多枪械越强，无需连接钱包甚至不填地址点开始即可免费玩 1 对 1 射击。",
+      "hype_note": null,
+      "post_url": "https://x.com/yamadatarou43/status/2136380133892346015",
+      "play_url": "https://walletforgedarms.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136380094713380864/vid/avc1/1280x720/MUuMTjBo6ZZ0HJiX.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-25T08:34:50.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
+    },
+    {
+      "postid": 2136378527381672296,
+      "title": "Hairball Save Christmas：Codex 额度用尽后改用 ChatGPT Dot 做的 3D 圣诞游戏",
+      "who": "@kevinkaikaik",
+      "llm": "因 Codex 用量耗尽，改用 ChatGPT Dot 制作",
+      "models": [
+        "ChatGPT Dot"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者在用完 Codex 额度后转用 ChatGPT Dot 制作的圣诞主题 3D 小游戏，已部署于 chatgpt.site。",
+      "hype_note": null,
+      "post_url": "https://x.com/kevinkaikaik/status/2136378527381672296",
+      "play_url": "https://hairball-save-christmas.coralpaint4.chatgpt.site",
+      "media_url": "https://hairball-save-christmas.coralpaint4.chatgpt.site",
+      "repo_url": null,
+      "posted_at": "2026-12-25T08:28:27.000Z",
+      "_window": "2026-12-25 (PST)",
+      "_generated_at": "2026-12-26T14:46:03Z"
     }
   ],
-  "last_generated_at": "2026-12-26T13:06:00Z",
-  "last_updated": "2026-12-26T13:07:15.507487+00:00",
-  "total_count": 64
+  "last_generated_at": "2026-12-26T14:46:03Z",
+  "last_updated": "2026-12-26T14:46:46.843915+00:00",
+  "total_count": 199
 }
