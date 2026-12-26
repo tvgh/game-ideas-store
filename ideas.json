@@ -1,6 +1,231 @@
 {
-  "ideas": [],
-  "last_generated_at": null,
-  "last_updated": null,
-  "total_count": 0
+  "ideas": [
+    {
+      "postid": 2136624015301087307,
+      "title": "舒适风格的匹克球：Opus 5.6、Blender 和 Three.js 做成",
+      "who": "@jhello26",
+      "llm": "cozy pickleball game made opus 5.6 + blender + threejs",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender",
+        "Three.js"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "正文直接给了可玩地址，并附有演示视频。",
+      "hype_note": null,
+      "post_url": "https://x.com/jhello26/status/2136624015301087307",
+      "play_url": "https://claude.ai/artifact/BD6Mf2HMzBvrrVqg2MfBG4",
+      "media_url": "https://video.twimg.com/amplify_video/2136623521518309376/vid/avc1/1280x720/jv87hIuJ-afPzJeB.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T00:43:56Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136617849762508992,
+      "title": "Scramble Tag：99 关的跑酷追逐，beta 1.5",
+      "who": "@chongdashu",
+      "llm": "靠 Opus 5.6 的 max 额度做成，作者称在额度重置前尽量用完。",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "99 关，新增跑酷动作和障碍，操作更紧。可在 spawn 上直接玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/chongdashu/status/2136617849762508992",
+      "play_url": "https://www.spawn.co/@chongdashu/scramble-tag",
+      "media_url": "https://video.twimg.com/amplify_video/2136617182708793344/vid/avc1/1920x1080/rOAiMr4DP4k-_D1E.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T00:19:26Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136616607900434729,
+      "title": "空中对战：同一提示词下 Astra 6.3 对 Opus 5.6",
+      "who": "@RayFernando1337",
+      "llm": "同一句提示词分别交给 Astra 6.3 和 Opus 5.6。作者称 Opus 全面更好，目标是做到 1000 人同时空战。",
+      "models": [
+        "Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可玩地址在作者本人回复里，主帖有演示视频。",
+      "hype_note": null,
+      "post_url": "https://x.com/RayFernando1337/status/2136616607900434729",
+      "play_url": "https://moongoons.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136615788798947329/vid/avc1/1280x720/_m56qMfJCFtLH_3j.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T00:14:30Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136615317577294108,
+      "title": "马赛马拉游猎：用 2016 年旅行做成可玩游戏",
+      "who": "@IshitaJindal17",
+      "llm": "作者用 GPT-6.3 Astra 把自己 2016 年的马赛马拉旅行做成可玩游戏。",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可玩地址在作者本人回复里，主帖有演示视频。",
+      "hype_note": null,
+      "post_url": "https://x.com/IshitaJindal17/status/2136615317577294108",
+      "play_url": "https://astra-games.ycombinator.com/g/masai-mara-1ra",
+      "media_url": "https://video.twimg.com/amplify_video/2136615055282339840/vid/avc1/1920x1080/AGfT-XCNBjtsKL-L.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T00:09:22Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136607349523767486,
+      "title": "三维摩托艇：大浪、实时水面和跳跃",
+      "who": "@motionsitesai",
+      "llm": "用 GPT-6.3 Astra 做的 3D 摩托艇，完全在浏览器里跑，只用 3 个方向键。",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可玩地址和源码在作者本人回复里，主帖有演示视频。",
+      "hype_note": null,
+      "post_url": "https://x.com/motionsitesai/status/2136607349523767486",
+      "play_url": "https://motionsites.ai/preview/big-wave-rider",
+      "media_url": "https://video.twimg.com/amplify_video/2136607173572804608/vid/avc1/1440x810/u3DLR8geG1P9XEyA.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:37:43Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136597859822625140,
+      "title": "浏览器体育：Boxing Day 加了拳击",
+      "who": "@builditiwill",
+      "llm": "Opus 5.6 做成，在浏览器标签页里运行。",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "正文直接给了可玩地址，并附有演示视频。",
+      "hype_note": null,
+      "post_url": "https://x.com/builditiwill/status/2136597859822625140",
+      "play_url": "https://browsersport.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136022638938247168/vid/avc1/1080x1350/q-akUszPiZEAlyIp.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T23:00:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136586503178592306,
+      "title": "龙珠自动象棋：用旧项目上下文让 Opus 5.6 从零搭",
+      "who": "@GamefxAI",
+      "llm": "作者让 Claude Opus 5.6 用几个月前类似项目的上下文做龙珠自动象棋，称 12 小时后完成，零拒绝。",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "正文给了免费可玩地址，并附有演示视频。",
+      "hype_note": "标题用「绕过 Opus 5.6」起势，正文只说明用了旧项目上下文、零拒绝。",
+      "post_url": "https://x.com/GamefxAI/status/2136586503178592306",
+      "play_url": "https://Dragonballtft.online",
+      "media_url": "https://video.twimg.com/amplify_video/2136586045042905088/vid/avc1/960x540/ObcDjVMdKt8Un97Y.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T22:14:52Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136580269922480285,
+      "title": "浏览器 Boss 战：三形态，从 PS1 观感改到更精细",
+      "who": "@mo_alani_yes",
+      "llm": "作者周三对 Opus 5.6 说看起来像 PS1、想要 PS5，周五给出同一款游戏的浏览器版本。",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Boss 有 3 个形态。免费，不用安装，在浏览器标签页里玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/mo_alani_yes/status/2136580269922480285",
+      "play_url": "https://claude.ai/artifact/UhCmzrTtYVMREwCpSoAH79?v=8",
+      "media_url": "https://video.twimg.com/amplify_video/2136580213349748736/vid/avc1/1920x1080/i17JQF5MxzQyfVaD.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T21:50:06Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136465732909281480,
+      "title": "悬崖自行车：按住旋转，松手时机不对就坠毁",
+      "who": "@HosamAPK",
+      "llm": "作者把一段 AI 视频交给 Claude Opus 5.6，做成可玩的游戏。不用游戏引擎，不用下载，点按就能骑。",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从悬崖跳下，按住旋转，松手太晚就坠毁。帖子写一次跳跃落地转满 3 圈是可能的。",
+      "hype_note": null,
+      "post_url": "https://x.com/HosamAPK/status/2136465732909281480",
+      "play_url": "https://nonrox.com/browser-games/bike-game/",
+      "media_url": "https://video.twimg.com/amplify_video/2136465048662872064/vid/avc1/720x1280/Kp7hH-2OV061zZo7.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T14:14:58Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    },
+    {
+      "postid": 2136464852692402678,
+      "title": "不用游戏引擎的写实三维警车追逐",
+      "who": "@fuckscales",
+      "llm": "作者称自己没有编程背景，用 Claude Opus 5.6 从零做了这款写实 3D 警车追逐，没用游戏引擎，大约 20 分钟。",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "正文给了可玩地址，并附有演示视频。没有写操作规则或关卡数量。",
+      "hype_note": "标题称 Opus 5.6 干掉了 3D 游戏开发者，并把别人要做几个月的工作压成 20 分钟，正文没有说明人工改过什么。",
+      "post_url": "https://x.com/fuckscales/status/2136464852692402678",
+      "play_url": "https://timberline-lilac.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136464697629253633/vid/avc1/1920x1080/MBSsFgq3CO2vlyFk.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-25T14:11:29Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T01:12:00Z"
+    }
+  ],
+  "last_generated_at": "2026-12-26T01:12:00Z",
+  "last_updated": "2026-12-26T03:19:18.979234+00:00",
+  "total_count": 10
 }
