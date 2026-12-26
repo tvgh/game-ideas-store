@@ -1,4 +1,4 @@
-# 可玩集
+# 游戏点子
 
 [Cloudflare 入口](https://ke-wan-ji.yiche.workers.dev/) · [Render 入口](https://ke-wan-ji.onrender.com/) · [数据统计](https://ke-wan-ji.yiche.workers.dev/stats) · [列表 API](https://ke-wan-ji.yiche.workers.dev/ideas?limit=5)
 

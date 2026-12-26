@@ -1,4 +1,4 @@
-# 可玩集双平台运维说明
+# 游戏点子双平台运维说明
 
 项目采用 Cloudflare CLI 的 Workers Static Assets 模式，同一个域名提供静态文件和 API。生产 Worker 和 D1 均名为 `ke-wan-ji`。绑定见 [cloudflare.config.ts](cloudflare.config.ts)，其中只包含数据库标识，不包含写入密钥。
 

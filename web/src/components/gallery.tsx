@@ -100,9 +100,9 @@ export function Gallery() {
     <main className="min-h-screen pb-16">
       <header className="border-b-4 bg-coral pb-6 md:pb-7">
         <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-6" aria-label="游戏导航">
-          <a href="/" className="key gap-2 px-3 text-xl font-black">
+          <a href="/" className="key gap-2 px-3 text-xl font-black max-[23rem]:px-2">
             <img src="/favicon.svg" width="32" height="25" alt="" />
-            可玩集
+            游戏点子
           </a>
           <div className="flex items-center gap-2">
             <button
@@ -135,10 +135,10 @@ export function Gallery() {
         <div className="px-4 pt-6 text-center md:pt-8">
           <h1>
             <span className="masthead block" lang="en">
-              AI GAME GALLERY
+              AI GAME IDEA
             </span>
             <a href="#games" className="title-stamp">
-              可玩集
+              游戏点子
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 48"
