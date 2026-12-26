@@ -1,6 +1,114 @@
 {
   "ideas": [
     {
+      "postid": 2136790021562679454,
+      "title": "Inkfall：用 Opus 5.6 更新了受击特效、判定和动作的游戏",
+      "who": "@Mr_cryptodude",
+      "llm": "用 opus 5.6 给自己的游戏加了一些更新",
+      "models": [
+        "opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "更新包括受伤或爆炸时的画面特效、改进的判定和瞄准、不同的死亡动画，以及游泳和射箭动作；作者在自己的回复里给出了游戏地址。",
+      "hype_note": null,
+      "post_url": "https://x.com/Mr_cryptodude/status/2136790021562679454",
+      "play_url": "https://inkfall.xyz/",
+      "media_url": "https://video.twimg.com/amplify_video/2136789226989420544/vid/avc1/1280x720/hjLFGsYiorBDDxkU.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T11:43:35.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T11:47:10Z"
+    },
+    {
+      "postid": 2136789076229447940,
+      "title": "Sandwake：48小时做出的可玩沙丘多人游戏",
+      "who": "@minting_ruru",
+      "llm": "用并行云端代理、主要通过语音开发，并用AI生成3D角色",
+      "models": [],
+      "tools": [
+        "higgsfield MCP"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "采用30Hz服务器权威的WebSocket模拟和客户端预测，同时处理8条沙虫和8架扑翼机；4个AI生成的3D角色绑定到同一套66关节骨架。",
+      "hype_note": null,
+      "post_url": "https://x.com/minting_ruru/status/2136789076229447940",
+      "play_url": "https://sandwake.apps.grok.bot",
+      "media_url": "https://sandwake.apps.grok.bot",
+      "repo_url": null,
+      "posted_at": "2026-12-26T11:39:50.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T11:47:10Z"
+    },
+    {
+      "postid": 2136788803797111023,
+      "title": "灰葬の迷宮 ASHEN VOW：挑战全部10层迷宫的特鲁内克式 Roguelike",
+      "who": "@Tsukagames",
+      "llm": "包含AI生成内容",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "全10层迷宫的特鲁内克式 Roguelike，作者称可在浏览器免费游玩，并注明包含AI生成内容。",
+      "hype_note": null,
+      "post_url": "https://x.com/Tsukagames/status/2136788803797111023",
+      "play_url": "https://tsuka-games.itch.io/haiso-no-meikyu",
+      "media_url": "https://video.twimg.com/amplify_video/2136788722419179520/vid/avc1/720x1280/MkwtWcnrcMUJbjej.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T11:38:45.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T11:47:10Z"
+    },
+    {
+      "postid": 2136788726412169234,
+      "title": "用 Claude 试做、邀请大家来玩的游戏",
+      "who": "@KTMN7",
+      "llm": "用 Claude 试着做了游戏",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者说用 Claude 试做了一个游戏，并邀请大家来玩；帖中给出了可打开的游戏页面。",
+      "hype_note": null,
+      "post_url": "https://x.com/KTMN7/status/2136788726412169234",
+      "play_url": "https://onekami99-oss.github.io/-/",
+      "media_url": "https://onekami99-oss.github.io/-/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T11:38:26.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T11:47:10Z"
+    },
+    {
+      "postid": 2136787628011798557,
+      "title": "Grand Piano & Moonlight Sonata：用 Astra 制作的钢琴作品",
+      "who": "@mbmal",
+      "llm": "用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者发布 Grand Piano & Moonlight Sonata，并称用 Astra 制作，可在 Astra Games 上试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/mbmal/status/2136787628011798557",
+      "play_url": "https://astra-games.ycombinator.com/g/grand-piano-moonlight-sonata-1zc",
+      "media_url": "https://video.twimg.com/amplify_video/2136787585598980096/vid/avc1/1280x720/E9cthQmKvvNqO8TH.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T11:34:04.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T11:47:10Z"
+    },
+    {
       "postid": 2136786313085120672,
       "title": "バーガーまだですか?：客人等久了就会生气离开的汉堡店游戏",
       "who": "@yomosusabi",
@@ -1084,7 +1192,7 @@
       "_generated_at": "2026-12-26T04:02:52Z"
     }
   ],
-  "last_generated_at": "2026-12-26T11:30:15Z",
-  "last_updated": "2026-12-26T11:31:31.270641+00:00",
-  "total_count": 48
+  "last_generated_at": "2026-12-26T11:47:10Z",
+  "last_updated": "2026-12-26T11:47:24.571300+00:00",
+  "total_count": 53
 }
