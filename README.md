@@ -1,6 +1,6 @@
 # 可玩集
 
-[Cloudflare 入口](https://ke-wan-ji.yiche.workers.dev/) · [Render 入口](https://ke-wan-ji.onrender.com/) · [数据统计](https://ke-wan-ji.yiche.workers.dev/stats) · [列表 API](https://ke-wan-ji.yiche.workers.dev/ideas?limit=5)
+[主站](https://www.gameidea.net/) · [Cloudflare 入口](https://ke-wan-ji.yiche.workers.dev/) · [Render 入口](https://ke-wan-ji.onrender.com/) · [数据统计](https://ke-wan-ji.yiche.workers.dev/stats) · [列表 API](https://ke-wan-ji.yiche.workers.dev/ideas?limit=5)
 
 React、Vite、Tailwind、TanStack Router 和 TanStack Query 构建展示页。Cloudflare Workers Static Assets 提供静态页面，同域 Worker 处理读写请求，D1 存储游戏、筛选索引和全文索引。线上写入无需重新构建网站。
 
@@ -38,4 +38,6 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 
 ## 开发与上线
 
-详见 [双平台运维说明](CLOUDFLARE.md)。两站使用同一套前端代码。Render 静态站把读取请求转发到 Cloudflare Worker，共用同一个 D1。外部系统只向上面的 Cloudflare 地址写入。旧版 Render Python 服务保留给原有调用方，它写入的 `ideas.json` 不会自动同步到 D1。
+推送到 `main` 后，GitHub Actions 自动测试并向 Cloudflare 和 Render 发布同一个提交。操作命令、重新部署、验收和回滚见 [双平台部署手册](DEPLOY.md)。Agent 从 [AGENTS.md](AGENTS.md) 开始，本地启动和数据恢复见 [Cloudflare 运维说明](CLOUDFLARE.md)。
+
+两站使用同一套前端代码。Render 静态站把读取请求转发到 Cloudflare Worker，共用同一个 D1。外部系统只向上面的 Cloudflare 地址写入。旧版 Render Python 服务保留给原有调用方，它写入的 `ideas.json` 不会自动同步到 D1。
