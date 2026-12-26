@@ -80,28 +80,42 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
   const [repoOnly, setRepoOnly] = useState(false);
   const [newestFirst, setNewestFirst] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [newIds, setNewIds] = useState<Set<string>>(new Set());
   const [openId, setOpenId] = useState<string | null>(null);
+  const ideasRef = useRef(ideas);
+  ideasRef.current = ideas;
 
   async function load() {
-    setStatus("loading");
+    setRefreshing(true);
     setError("");
     try {
-      const catalog = await fetchCatalog();
-      setIdeas(catalog.ideas);
+      const catalog = await fetchCatalog({ data: { fresh: Date.now() } });
+      const known = new Set(ideasRef.current.map((idea) => idea.postid));
+      const added = catalog.ideas.filter((idea) => !known.has(idea.postid));
+      setIdeas((prev) => {
+        const seen = new Set(prev.map((idea) => idea.postid));
+        const extra = catalog.ideas.filter((idea) => !seen.has(idea.postid));
+        return [...extra, ...prev].sort((a, b) => b.posted_at.localeCompare(a.posted_at));
+      });
       setTotal(catalog.total);
+      setNewIds(new Set(added.map((idea) => idea.postid)));
+      setNotice(added.length ? `新增 ${added.length} 条` : "没有新内容");
       setStatus("ready");
     } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "加载失败");
+      const message = err instanceof Error ? err.message : "加载失败";
+      if (ideasRef.current.length) {
+        setNotice(message);
+        setStatus("ready");
+      } else {
+        setStatus("error");
+        setError(message);
+      }
+    } finally {
+      setRefreshing(false);
     }
   }
-
-  useEffect(() => {
-    setIdeas(initial.ideas);
-    setTotal(initial.total);
-    setError(initial.error);
-    setStatus(initial.error ? "error" : "ready");
-  }, [initial]);
 
   const modelFacets = useMemo(
     () => facets(ideas, (idea) => idea.models.map(canonModel)),
@@ -160,7 +174,7 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
             <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">可玩集</h1>
             <p className="mt-2 max-w-xl text-sm text-muted">
               {status === "ready"
-                ? `收录 ${total} 条，当前显示 ${filtered.length} 条。点开卡片看演示，用模型和工具缩小范围。`
+                ? `收录 ${total} 条，当前显示 ${filtered.length} 条。${notice ? notice + "。" : ""}点开卡片看演示，用模型和工具缩小范围。`
                 : "正在读取已部署的目录。免费实例刚醒来时可能要等一会儿。"}
             </p>
           </div>
@@ -170,7 +184,7 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
             className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm text-fg"
             aria-label="重新加载"
           >
-            <RefreshCw className={cn("size-4", status === "loading" && "animate-spin")} />
+            <RefreshCw className={cn("size-4", refreshing && "animate-spin")} />
             刷新
           </button>
         </div>
@@ -276,7 +290,7 @@ export function Gallery({ initial }: { initial: Catalog & { error: string } }) {
       {status === "ready" && filtered.length > 0 ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {filtered.map((idea) => (
-            <IdeaCard key={idea.postid} idea={idea} onOpen={() => setOpenId(idea.postid)} />
+            <IdeaCard key={idea.postid} idea={idea} fresh={newIds.has(idea.postid)} onOpen={() => setOpenId(idea.postid)} />
           ))}
         </div>
       ) : null}
@@ -347,13 +361,16 @@ function Chip({
   );
 }
 
-function IdeaCard({ idea, onOpen }: { idea: Idea; onOpen: () => void }) {
+function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => void; fresh?: boolean }) {
   return (
     <article className="overflow-hidden rounded-xl border border-border bg-surface">
       <button type="button" onClick={onOpen} className="block w-full text-left">
         <Media url={idea.media_url} title={idea.title} />
         <div className="space-y-3 p-4">
-          <h2 className="font-display text-xl leading-snug text-fg">{idea.title}</h2>
+          <h2 className="font-display text-xl leading-snug text-fg">
+            {fresh ? <span className="mr-2 rounded-full bg-primary px-2 py-1 text-xs font-sans text-primary-fg">新</span> : null}
+            {idea.title}
+          </h2>
           <p className="text-sm text-muted">
             {idea.who} · {when(idea.posted_at)}
           </p>
