@@ -1,6 +1,149 @@
 {
   "ideas": [
     {
+      "postid": 2136808225098076208,
+      "title": "One Note Ahead：青铜敲钟人自学演奏的浏览器游戏",
+      "who": "@rintocco_games",
+      "llm": "使用 Claude、Hyper3D Rodin 和 Meshy 制作",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Hyper3D Rodin",
+        "Meshy"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "幕后片段讲青铜敲钟人如何自学演奏，并写明所有配音都是合成的。",
+      "hype_note": null,
+      "post_url": "https://x.com/rintocco_games/status/2136808225098076208",
+      "play_url": "https://rintocco.github.io/jacquemart/",
+      "media_url": "https://video.twimg.com/amplify_video/2136807802941149184/vid/avc1/1280x720/2hEsTeBwskiGz8UJ.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T12:55:55.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136806287598084359,
+      "title": "在火车顶上奔跑、躲避检票员并撑伞飞过市中心的浏览器游戏",
+      "who": "@SudeepdGowda",
+      "llm": "使用 Claude Code 制作",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者因另一作品没有可玩链接，自己做了可在浏览器游玩、无需注册的版本：跑火车顶、躲检票员、撑伞飞过市中心。",
+      "hype_note": null,
+      "post_url": "https://x.com/SudeepdGowda/status/2136806287598084359",
+      "play_url": "https://subwaysurfer.sudeepgowda.tech",
+      "media_url": "https://video.twimg.com/amplify_video/2136805229031219200/vid/avc1/1280x720/XQc3ux-LDQ3pwOS4.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T12:48:13.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136805654270505278,
+      "title": "彩色铅笔美术风格、体积仅 1 MB 的三维飞行模拟游戏",
+      "who": "@vib3coded",
+      "llm": "Claude Opus 5.6 制作了彩色铅笔美术风格的三维游戏，用时 29 分钟，花费 12.86 美元",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "整作约 1 MB，有 3 架战斗机、7 种游戏模式和 3 张各 41×41 公里的地图，飞行物理为 120 Hz。",
+      "hype_note": null,
+      "post_url": "https://x.com/vib3coded/status/2136805654270505278",
+      "play_url": "https://claude.ai/artifact/S5L7bYpaC4q1FSVKXFrnp5",
+      "media_url": "https://video.twimg.com/amplify_video/2136804609259720704/vid/avc1/2560x1440/dm0c3RMPxlmybr7v.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T12:45:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136804143214059706,
+      "title": "在平成夏日海岸线上骑摩托驰骋的三维浏览器游戏",
+      "who": "@Malineth3250942",
+      "llm": "使用 GPT-6.3 Astra 制作了浏览器游戏",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "可切换天气和时间，在平成夏日海岸线上骑摩托；支持电脑和手机，建议开声音。",
+      "hype_note": null,
+      "post_url": "https://x.com/Malineth3250942/status/2136804143214059706",
+      "play_url": "https://heisei-coast.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2136803839571554304/vid/avc1/1024x576/MFV8VyeLeAeLqYAo.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T12:39:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136803249600791015,
+      "title": "用 Opus 5.6 花五十小时制作的超写实太空战斗游戏",
+      "who": "@audiinidesign",
+      "llm": "用 Opus 5.6 花 50 小时制作了超写实太空战斗游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "desktop",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称用 Opus 5.6 花了 50 小时做成超写实太空战斗游戏，并写明可在电脑上免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/audiinidesign/status/2136803249600791015",
+      "play_url": "https://claude.ai/artifact/HW1hLDnRLTHnSBjwW6rCgJ",
+      "media_url": "https://pbs.twimg.com/media/HadzOeza0AAD0XD.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T12:36:09.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136800969610416600,
+      "title": "从副业项目意外做成的完整三维浏览器游戏",
+      "who": "@Diogomotapinto",
+      "llm": "玩 Opus 5.6 玩得很开心（Threejs + Blender）",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Threejs",
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说一个副业项目意外变成完整的三维浏览器游戏，制作中使用了 Opus 5.6、Threejs 和 Blender。",
+      "hype_note": null,
+      "post_url": "https://x.com/Diogomotapinto/status/2136800969610416600",
+      "play_url": "https://diogo-se.vercel.app/slingshot",
+      "media_url": "https://video.twimg.com/amplify_video/2136789044155633664/vid/avc1/1280x720/VHGgtZ_MeW6ZKB3E.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T12:27:05.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
       "postid": 2136790021562679454,
       "title": "Inkfall：用 Opus 5.6 更新了受击特效、判定和动作的游戏",
       "who": "@Mr_cryptodude",
@@ -391,6 +534,28 @@
       "_generated_at": "2026-12-26T11:30:15Z"
     },
     {
+      "postid": 2136769589341991003,
+      "title": "穿越每一种音乐流派的赛车游戏",
+      "who": "@FloAILab",
+      "llm": "给了 Claude Opus 5.6 一个简单提示",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "提示原文是 “Create a car racing game that takes you through every genre of music.”，作者称几小时后得到这个游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/FloAILab/status/2136769589341991003",
+      "play_url": "https://onevibeaimusic.com/onevibehighway/",
+      "media_url": "https://video.twimg.com/amplify_video/2136766503579983872/vid/avc1/1280x720/6e1h-R4he180BeQd.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T10:22:24.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
       "postid": 2136767657810735426,
       "title": "フーデリ黙示録 みつお：以食物配送为题材的恶搞游戏",
       "who": "@kenjineergames",
@@ -411,6 +576,74 @@
       "posted_at": "2026-12-26T10:14:43.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136767586251764052,
+      "title": "浏览器中的 FPV 无人机对战游戏",
+      "who": "@nurasyrof",
+      "llm": "让 Opus 5.6 连续工作 80 多个小时来制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "浏览器多人 FPV 无人机对战，包含 3 张地图、5 架无人机，以及法术、大招、生命、魔法和真实无人机机制。",
+      "hype_note": null,
+      "post_url": "https://x.com/nurasyrof/status/2136767586251764052",
+      "play_url": "https://dronebrawl.nurasyrof.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136767337005228032/vid/avc1/1920x1080/QRiMAwOzJuAlTPnW.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T10:14:26.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136737659980787965,
+      "title": "和熟睡的小狗玩叠叠乐、不要吵醒它们的游戏",
+      "who": "@0xnickonchain",
+      "llm": "opus 5.6 给我做了一个游戏",
+      "models": [
+        "opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩法是和睡着的小狗玩叠叠乐，作者提醒不要吵醒它们。",
+      "hype_note": null,
+      "post_url": "https://x.com/0xnickonchain/status/2136737659980787965",
+      "play_url": "https://puppy-pile.ohscene.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136737512441962496/vid/avc1/1080x1350/0bgtTu_38HcJHk1X.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T08:15:31.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
+    },
+    {
+      "postid": 2136734581802058034,
+      "title": "KNOCKOUT：可以操控篮球的浏览器操场游戏",
+      "who": "@SamGCoder",
+      "llm": "使用 Claude Opus 5.6，以 Rust + WebGPU 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "WebGPU"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不只是投篮，还要操控球；要比身后的人先得分，否则出局。可从全镇最差的射手开始，或最多 8 人在线对战。",
+      "hype_note": null,
+      "post_url": "https://x.com/SamGCoder/status/2136734581802058034",
+      "play_url": "https://www.spawn.co/@samgcoder/knockout",
+      "media_url": "https://video.twimg.com/amplify_video/2136734470988505088/vid/avc1/1920x1080/-AOiRdd0pOwoQxPd.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T08:03:17.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
     },
     {
       "postid": 2136731718706999544,
@@ -501,6 +734,30 @@
       "posted_at": "2026-12-26T06:57:30.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136700991840100587,
+      "title": "每次比赛都会生成一座新城的东京街头赛车游戏",
+      "who": "@RuHRabin",
+      "llm": "使用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "每次比赛都会生成新的赛道、天际线、天气、对手和音乐，可在手机或桌面的浏览器运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/RuHRabin/status/2136700991840100587",
+      "play_url": "https://tokyo-night-racer.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2136700411788795904/vid/avc1/1280x720/4O11RGunvnuEv6NU.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T05:49:49.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T13:06:00Z"
     },
     {
       "postid": 2136683494806065374,
@@ -1192,7 +1449,7 @@
       "_generated_at": "2026-12-26T04:02:52Z"
     }
   ],
-  "last_generated_at": "2026-12-26T11:47:10Z",
-  "last_updated": "2026-12-26T11:47:24.571300+00:00",
-  "total_count": 53
+  "last_generated_at": "2026-12-26T13:06:00Z",
+  "last_updated": "2026-12-26T13:07:15.507487+00:00",
+  "total_count": 64
 }
