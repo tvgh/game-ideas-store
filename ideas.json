@@ -1,6 +1,143 @@
 {
   "ideas": [
     {
+      "postid": 2136767657810735426,
+      "title": "フーデリ黙示録 みつお：以食物配送为题材的恶搞游戏",
+      "who": "@kenjineergames",
+      "llm": "用 Claude Code 制作",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "以食物配送为题材的恶搞游戏，作者称免费，可直接在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/kenjineergames/status/2136767657810735426",
+      "play_url": "https://kenjineergames.com/mitsuo/",
+      "media_url": "https://video.twimg.com/amplify_video/2136767372652593152/vid/avc1/1280x720/U1v8PiKk_g6yT13C.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T10:14:43.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136731718706999544,
+      "title": "Dawn Balloon 3D：按住上升、松开下沉的气球游戏",
+      "who": "@daniel_du",
+      "llm": "用 GPT-6.3 Astra 把温馨气球游戏重做成 3D",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "按住上升、松开下沉，驾驶气球穿过日出山谷上空的金色圆环；逐关推进，按任意键进入下一片天空。作者称为 #12DaysOfAstra 制作，代码和提示词在仓库 README。",
+      "hype_note": null,
+      "post_url": "https://x.com/daniel_du/status/2136731718706999544",
+      "play_url": "https://collections.byteonchain.com/dawn-balloon-3d/",
+      "media_url": "https://collections.byteonchain.com/dawn-balloon-3d/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:51:54.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136724175775838533,
+      "title": "君の呼び声 ―雨の足音― 体验版：本想做成 RPG、结果成了冒险游戏",
+      "who": "@nodchip",
+      "llm": "请 GPT-6.3 Astra 制作了自己想玩的游戏的序章",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者请 GPT-6.3 Astra 做自己想玩的游戏序章；原本应该是 RPG，结果做成了冒险游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/nodchip/status/2136724175775838533",
+      "play_url": "https://nodchip.github.io/kimi-no-yobigoe/",
+      "media_url": "https://nodchip.github.io/kimi-no-yobigoe/",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:21:56.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136720371948671482,
+      "title": "Codex 制作的、以 Panchayat 为灵感的 3D 开放世界游戏",
+      "who": "@xghostient",
+      "llm": "Codex 制作了一款以 Panchayat 为灵感的 3D 开放世界游戏",
+      "models": [],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可以探索 Phulera、骑车穿过田地、遇见村民并完成任务；作者称自己负责提示，更多任务稍后加入。",
+      "hype_note": null,
+      "post_url": "https://x.com/xghostient/status/2136720371948671482",
+      "play_url": "https://greatclips.ai",
+      "media_url": "https://video.twimg.com/amplify_video/2136717809845493760/vid/avc1/1920x1080/VAgw7YDs5syO1KDn.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T07:06:49.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136718026867401032,
+      "title": "重新体验 2026 年 AI 这一年的游戏",
+      "who": "@tonsoku",
+      "llm": "请 Claude Opus 5.6 制作了可以重新体验这一年的游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "mobile",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "以 2026 年 AI 的种种事件为内容，让玩家重新体验这一年，并抛出“你会把事情交给 AI 到什么程度”；作者称免费，可用手机游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/tonsoku/status/2136718026867401032",
+      "play_url": "https://dokomade.tkt-lab.workers.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2136717918457249792/vid/avc1/1080x1350/ZtmAB6LGF9s9eVDV.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T06:57:30.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136683494806065374,
+      "title": "Kereta Malam：把雅加达 KRL 通勤列车做成的恐怖游戏",
+      "who": "@AlleyBo55",
+      "llm": "玩法由 GPT-6.3 Astra 完成，部分美术由 Claude Opus 5.6 完成",
+      "models": [
+        "GPT-6.3 Astra",
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "你一眨眼，列车就空了，随后乘客人数却在增加。作者标注玩法来自 GPT-6.3 Astra，部分美术来自 Claude Opus 5.6。",
+      "hype_note": null,
+      "post_url": "https://x.com/AlleyBo55/status/2136683494806065374",
+      "play_url": "https://astra-games.ycombinator.com/g/kereta-malam-1xx",
+      "media_url": "https://video.twimg.com/amplify_video/2136682062593826816/vid/avc1/1008x1792/DBVmRlbCjIqeHwf9.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T04:40:17.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
       "postid": 2136672703889482144,
       "title": "UCI Aldrich Park 滑板游戏：可在浏览器完整运行的新版本",
       "who": "@kumarpranav",
@@ -21,6 +158,48 @@
       "posted_at": "2026-12-26T03:57:24.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136670013360635992,
+      "title": "DuneRace：可在浏览器游玩的沙漠竞速游戏",
+      "who": "@DanSanchez",
+      "llm": "用 Opus 5.6 在两天里做了两款游戏，这是其中一款",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者从圣诞夜开始做这款游戏，现在可在浏览器游玩；其回复称沙漠面积 40 平方英里、有 12 个信标和 132 条路线，每个房间 24 名车手、每场比赛 8 人。",
+      "hype_note": null,
+      "post_url": "https://x.com/DanSanchez/status/2136670013360635992",
+      "play_url": "https://DuneRace.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136668864024924160/vid/avc1/1280x720/uSgZsQKOdUrUPxaZ.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:46:43.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136668589868650761,
+      "title": "抓娃娃机：每赢到一个玩具，其余玩具就变大 20%",
+      "who": "@sy_int999",
+      "llm": "让 AI 做了一个抓娃娃机，随后自己加了一条规则",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者让 AI 做抓娃娃机后加了一条规则：每赢到一个玩具，剩下的玩具就变大 20%；帖中视频是电脑在玩的测试版，并给出普通版的免费游玩地址。",
+      "hype_note": null,
+      "post_url": "https://x.com/sy_int999/status/2136668589868650761",
+      "play_url": "https://claw.duallink.link",
+      "media_url": "https://video.twimg.com/amplify_video/2136668331839221760/vid/avc1/720x1280/It2hUctbBnqhe-H2.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T03:41:03.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
       "postid": 2136658278826590635,
@@ -66,6 +245,48 @@
       "posted_at": "2026-12-26T02:17:20.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-26T04:02:52Z"
+    },
+    {
+      "postid": 2136647076746551448,
+      "title": "用 Opus 5.6 提升踢球手感的足球游戏",
+      "who": "@cuichunxue1984",
+      "llm": "用 Opus 5.6 把以前做的游戏提升了一个档次",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "以前主要是享受必杀射门，这次加强了踢球的爽快感、球的轨迹和临场感；作者称免费可玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/cuichunxue1984/status/2136647076746551448",
+      "play_url": "https://cuichunxue.github.io/Mini_game/#/play/long-curve-king",
+      "media_url": "https://video.twimg.com/amplify_video/2136647043741622272/vid/avc1/720x1280/zWUiOxkrZ3Q0OZDn.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T02:15:34.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
+    },
+    {
+      "postid": 2136629073606742461,
+      "title": "MACHICOLATION：围绕城堡堞眼雉堞的 vibe coding 游戏",
+      "who": "@MachicolationGa",
+      "llm": "用 vibe coding 做了一整款关于 machicolation 的游戏",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说自己学会了 machicolation 这个词，于是做了一整款相关游戏；帖子写道收到一座城堡，但兽人已经知道了地址。免费可玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/MachicolationGa/status/2136629073606742461",
+      "play_url": "https://machicolation.jbergman212.workers.dev/demo/?utm_source=x",
+      "media_url": "https://pbs.twimg.com/media/HabUyvxWcAAmj1X.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T01:04:02.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-26T10:32:26Z"
     },
     {
       "postid": 2136624015301087307,
@@ -581,7 +802,7 @@
       "_generated_at": "2026-12-26T04:02:52Z"
     }
   ],
-  "last_generated_at": "2026-12-26T04:02:52Z",
-  "last_updated": "2026-12-26T04:03:11.233262+00:00",
-  "total_count": 25
+  "last_generated_at": "2026-12-26T10:32:26Z",
+  "last_updated": "2026-12-26T10:32:37.230271+00:00",
+  "total_count": 35
 }
