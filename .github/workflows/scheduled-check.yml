@@ -1,0 +1,39 @@
+name: Scheduled Status Check
+
+on:
+  schedule:
+    # Every 6 hours, avoid minute 0 (peak load)
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Report ideas.json status
+        run: |
+          if [ -f ideas.json ]; then
+            echo "ideas.json exists"
+            python3 -c "
+          import json
+          with open('ideas.json') as f:
+              data = json.load(f)
+          print(f'Total ideas: {data.get(\"total_count\", len(data.get(\"ideas\", [])))}')
+          print(f'Last updated: {data.get(\"last_updated\")}')
+          "
+          else
+            echo "ideas.json not found"
+          fi
+
+      - name: Optional service ping (set SERVICE_URL secret)
+        env:
+          SERVICE_URL: ${{ secrets.SERVICE_URL }}
+        run: |
+          if [ -n "$SERVICE_URL" ]; then
+            echo "Pinging $SERVICE_URL/stats"
+            curl -fsS "$SERVICE_URL/stats" || echo "Service unreachable (may be sleeping)"
+          else
+            echo "SERVICE_URL secret not set, skipping live check"
+          fi
