@@ -8399,9 +8399,1008 @@
       "posted_at": "2026-12-24T08:11:23.000Z",
       "_window": "2026-12-24 (PST)",
       "_generated_at": "2026-12-26T15:20:03Z"
+    },
+    {
+      "postid": 2136006905336066161,
+      "title": "Pinball Sunset Getaway：怀旧风格的浏览器与手机弹珠台游戏",
+      "who": "@cosmok24",
+      "llm": "使用 Claude 制作",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "复古弹珠台玩法，可直接在电脑浏览器和手机上挑战高分。",
+      "hype_note": null,
+      "post_url": "https://x.com/cosmok24/status/2136006905336066161",
+      "play_url": "https://cosmok24.itch.io/pinball-sunset-getaway",
+      "media_url": "https://video.twimg.com/amplify_video/2136006477882028032/vid/avc1/954x720/p63B-Bgzdz-UPbxT.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:51:45.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2136006529610609144,
+      "title": "Satin Stubble：涂抹剃须泡并刮胡子的交互小游戏",
+      "who": "@SumusGame",
+      "llm": "结合 Sumus 与 GPT-6.3 Astra，耗时 43 分钟迭代 3 次制作",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Sumus"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家需要涂抹剃须泡沫并细致刮除胡茬，展示单人创作者在 43 分钟内调优交互节奏的成果。",
+      "hype_note": null,
+      "post_url": "https://x.com/SumusGame/status/2136006529610609144",
+      "play_url": "https://sumus.ai/?utm_source=x&utm_medium=social&utm_content=x_SumusGame",
+      "media_url": "https://video.twimg.com/amplify_video/2136006474782674944/vid/avc1/1920x1080/9a5E_ge0zDKXYuui.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:50:16.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2136004538847084577,
+      "title": "支持滑铲跳跃与抓钩的浏览器狙击射击游戏",
+      "who": "@thatxliner",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可在浏览器中运行，支持滑铲、跳跃、抓钩机动或在沙丘上远距离狙击。",
+      "hype_note": null,
+      "post_url": "https://x.com/thatxliner/status/2136004538847084577",
+      "play_url": "https://guns.bryanhu.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136004475051708416/vid/avc1/1280x720/EaA_bb4dt2zoD8Gf.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:42:21.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2136003784367382601,
+      "title": "Job Invaders：把求职经历做成复古街机射击游戏",
+      "who": "@Joshuamaxx",
+      "llm": "通过与 Claude 对话制作",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "投递申请化作外星人、面试变成 Boss 战，击落已读不回的岗位还能生成跟进清单。",
+      "hype_note": null,
+      "post_url": "https://x.com/Joshuamaxx/status/2136003784367382601",
+      "play_url": "https://joshua5689.github.io/job-invaders/",
+      "media_url": "https://pbs.twimg.com/media/HaSa8cza0AAu_zl.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:39:21.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2136003327812894906,
+      "title": "LULL：使用 Opus 5.6 制作的恐怖解谜游戏",
+      "who": "@insidethekumo",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者公开的完整恐怖解谜游戏，已有玩家通关并晒出反馈。",
+      "hype_note": null,
+      "post_url": "https://x.com/insidethekumo/status/2136003327812894906",
+      "play_url": "https://lull-xi.vercel.app/",
+      "media_url": "https://lull-xi.vercel.app/",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:37:33.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2136000904969277678,
+      "title": "Longbow：结合实验建模工具一次性生成的童年灵感游戏",
+      "who": "@BenLesh",
+      "llm": "Claude Opus 5.6 High 搭配作者的实验建模工具 Chisel DIY 一次性生成",
+      "models": [
+        "Claude Opus 5.6 High"
+      ],
+      "tools": [
+        "Chisel DIY"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "灵感源自作者童年喜爱的游戏，使用自研建模工具单次生成可玩版本。",
+      "hype_note": null,
+      "post_url": "https://x.com/BenLesh/status/2136000904969277678",
+      "play_url": "https://longbow.benlesh.com/",
+      "media_url": "https://longbow.benlesh.com/",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:27:55.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2136000670084063677,
+      "title": "Ninjadoodle 圣诞倒数解谜日历：包含 24 扇门共 144 道谜题",
+      "who": "@Ninjadoodle",
+      "llm": "作者注明由 Claude 协助打造",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "免费解谜倒数日历合集，全部 24 扇门已开放，共包含 144 道关卡谜题。",
+      "hype_note": null,
+      "post_url": "https://x.com/Ninjadoodle/status/2136000670084063677",
+      "play_url": "https://ninjadoodle.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136000629306966016/vid/avc1/720x1280/Lvu3W9iWcHPwrOUr.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:26:59.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135994339818164688,
+      "title": "Roam SF：在旧金山自由探索的开放世界游戏",
+      "who": "@KallolPratim",
+      "llm": "使用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "以旧金山为舞台的开放世界漫游游戏，可直接在线进入探索。",
+      "hype_note": null,
+      "post_url": "https://x.com/KallolPratim/status/2135994339818164688",
+      "play_url": "https://roamsf.onelabx.si/",
+      "media_url": "https://roamsf.onelabx.si/",
+      "repo_url": null,
+      "posted_at": "2026-12-24T07:01:50.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135991825546780879,
+      "title": "Midnight Plow：在雪景球里铲雪开路的 5 夜休闲游戏",
+      "who": "@t0m3r",
+      "llm": "使用 Claude 制作，并参加 MeshyAI 的 Z-Axis 评选",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "包含 5 个夜晚关卡，玩家在雪景球世界里清理积雪通路让家庭抵达圣诞树，免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/t0m3r/status/2135991825546780879",
+      "play_url": "https://midnight-plow.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2135991672945209344/vid/avc1/720x1280/quW_Y1WwvYhcUtdV.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-24T06:51:50.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135990936274358751,
+      "title": "戴圣诞帽的机械臂叠礼物挑战伊斯坦布尔高塔的新年游戏",
+      "who": "@haylaz_sherlock",
+      "llm": "作者休息 15–20 分钟期间让 Claude 自由发挥制作",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "操控戴圣诞帽的机械臂不断堆叠礼物，挑战超越伊斯坦布尔地标高塔，作者已堆至 838 米。",
+      "hype_note": null,
+      "post_url": "https://x.com/haylaz_sherlock/status/2135990936274358751",
+      "play_url": "https://claude.ai/artifact/KUgJ2SWwgdQ73FcJGKaxxE",
+      "media_url": "https://pbs.twimg.com/media/HaSPBTsXoAAxcVW.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-24T06:48:18.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135986380966629670,
+      "title": "Silent Shuttle：使用英语指令调查沉默航天飞机的文本冒险游戏",
+      "who": "@beastman_jp",
+      "llm": "使用 Claude Fable 5.2 制作",
+      "models": [
+        "Claude Fable 5.2"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "古典英语指令输入式文本冒险，玩家调查一艘失去联系的沉默航天飞机，可直接在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/beastman_jp/status/2135986380966629670",
+      "play_url": "https://game.beastman.jp/silent-shuttle/",
+      "media_url": "https://game.beastman.jp/silent-shuttle/",
+      "repo_url": null,
+      "posted_at": "2026-12-24T06:30:12.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135986136791093250,
+      "title": "Thimble Acres：Three.js 农场经济策略开源游戏",
+      "who": "@arielhartung",
+      "llm": "Opus 5.6 用 3 行初始提示和 2 条简短指令耗时 4–5 小时制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "免费可玩的 Three.js 农场经济策略游戏，采用 MIT 协议开源。",
+      "hype_note": null,
+      "post_url": "https://x.com/arielhartung/status/2135986136791093250",
+      "play_url": "https://tanya.1crt.top/",
+      "media_url": "https://pbs.twimg.com/media/HaSL3EAXIAA9ATY.jpg",
+      "repo_url": "https://github.com/hariel1985/thimble-acres",
+      "posted_at": "2026-12-24T06:29:14.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135981587477168495,
+      "title": "Queensland Sports Game：包含十项运动的昆士兰开放世界体育游戏",
+      "who": "@builditiwill",
+      "llm": "使用 Opus 5.6 耗时 50 小时制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在一个开放世界昆士兰地图中整合滑板、拉力赛、单板滑雪等十项运动，支持键盘和 PS5 手柄。",
+      "hype_note": null,
+      "post_url": "https://x.com/builditiwill/status/2135981587477168495",
+      "play_url": "https://browsersport.com",
+      "media_url": "https://video.twimg.com/amplify_video/2135981059359789056/vid/avc1/1920x1080/Ibd3whdAC6OtQAhc.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T06:11:09.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135980943366398290,
+      "title": "Skywake Festival Run：可驾驶飞天蝠鲼的多人空中竞速游戏",
+      "who": "@aniketjart",
+      "llm": "使用 Opus 5.6、Crayon 和 Three.js 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Crayon",
+        "Three.js"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "多人空中竞速游戏并新增天空赛道，可驾驶飞天蝠鲼四处翱翔。",
+      "hype_note": null,
+      "post_url": "https://x.com/aniketjart/status/2135980943366398290",
+      "play_url": "https://app.usecrayon.ai/play/skywake-festival-run",
+      "media_url": "https://video.twimg.com/amplify_video/2135979457366405121/vid/avc1/2048x1152/fabpQHQRXw-ntLZ6.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T06:08:36.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135980233342013675,
+      "title": "北森蒂纳尔岛：由 Claude Opus 5.6 想象重建的探索游戏",
+      "who": "@charanrajkand",
+      "llm": "由 Claude Opus 5.6 完整想象并重建",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "将神秘的北森蒂纳尔岛还原成可自由探索并当作游戏游玩的在线体验。",
+      "hype_note": null,
+      "post_url": "https://x.com/charanrajkand/status/2135980233342013675",
+      "play_url": "https://north-sentinel-island.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2135975834456350721/vid/avc1/1920x1080/IKSU5pIByv9t5IVC.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T06:05:46.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135962154226381132,
+      "title": "The Third Footprint：围绕月球第三组脚印的可探索微缩场景游戏",
+      "who": "@roughneckactual",
+      "llm": "使用 GPT-6.3 Astra 与 Blender 制作",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "两名宇航员却出现三组脚印，玩家可在可玩版中环绕陨石坑观察并缩放寻找异常动静。",
+      "hype_note": null,
+      "post_url": "https://x.com/roughneckactual/status/2135962154226381132",
+      "play_url": "https://tronixsolutions.ai/lab/play/the-third-footprint",
+      "media_url": "https://video.twimg.com/amplify_video/2135962032587333632/vid/avc1/1920x1080/3-niI4NPYsFXNtnP.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T04:53:56.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135956486698553414,
+      "title": "转生考不过医药品登录贩卖者就回不去：收集药物魔兽打魔王的学习 RPG",
+      "who": "@nattouninjya",
+      "llm": "由现役登录贩卖者与 AI 共同制作",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "非官方资格考试学习游戏，在异世界收集“药物魔兽”击败魔王，支持手机和电脑浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/nattouninjya/status/2135956486698553414",
+      "play_url": "https://miruarine-site.pages.dev/tenroku/",
+      "media_url": "https://pbs.twimg.com/media/HaRw7SEbAAAZNDx.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-24T04:31:25.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135954797345808780,
+      "title": "用 Opus 5.6 几分钟做成的第一人称 MOBA 浏览器游戏",
+      "who": "@Nicolas68610783",
+      "llm": "Opus 5.6 仅用几分钟制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "类似英雄联盟与 Smite 的第一人称竞技玩法，可直接在浏览器试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Nicolas68610783/status/2135954797345808780",
+      "play_url": "https://claude.ai/artifact/99YiwpFnMHxzEbaEuZnTmY",
+      "media_url": "https://video.twimg.com/amplify_video/2135954777703927808/vid/avc1/1278x590/gPLyksCM267dhlt6.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-24T04:24:42.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135940626957185298,
+      "title": "アール・グランフェッテ：融合弹珠、吸血鬼幸存者与弹幕要素的美少女弹射游戏",
+      "who": "@miyabi_fujieda",
+      "llm": "单人搭配 Claude 等 AI 智能体利用零碎时间耗时一个月制作",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "操控少女在画面中高速弹跳战斗，结合弹珠台、类吸血鬼幸存者与东方弹幕手感，面向 PC 浏览器。",
+      "hype_note": null,
+      "post_url": "https://x.com/miyabi_fujieda/status/2135940626957185298",
+      "play_url": "https://miyabi-fujieda-g.itch.io/art-grand-fouette",
+      "media_url": "https://pbs.twimg.com/media/HaRfw6saAAA_aL9.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-24T03:28:23.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135903288147280328,
+      "title": "星燈迷宮：3 个 Opus 5.6 并行跑通宵产出的三层 Web 体验版游戏",
+      "who": "@bag571ivy3470",
+      "llm": "并行运行 3 个 Claude Opus 5.6 一整晚完成 Web 体验版与测试",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "通过隔离工作目录和预先固定存档规范，一晚产出三层 Web 体验版并跑通 25,855 项测试。",
+      "hype_note": null,
+      "post_url": "https://x.com/bag571ivy3470/status/2135903288147280328",
+      "play_url": "https://www.supergalen.com/go",
+      "media_url": "https://video.twimg.com/amplify_video/2135890596128759809/vid/avc1/720x1280/T8WBufAFntS6n66m.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-24T01:00:01.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135881799498711143,
+      "title": "Ride：还原祖父母俄亥俄农场的四轮摩托浏览器漫游游戏",
+      "who": "@andyweirdesign",
+      "llm": "使用 Astra 6.3 与 Opus 5.6 制作",
+      "models": [
+        "Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "重现作者祖父母在俄亥俄东北部的农场与两辆四轮摩托，可在浏览器里自由骑行怀旧。",
+      "hype_note": null,
+      "post_url": "https://x.com/andyweirdesign/status/2135881799498711143",
+      "play_url": "https://www.andyryanweir.com/ride",
+      "media_url": "https://video.twimg.com/amplify_video/2135876706460147712/vid/avc1/1152x720/An3UK5yfUPcbAfoI.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-23T23:34:38.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135863850851262647,
+      "title": "Tekkers Club：免费可玩的终极球队足球经营对战游戏",
+      "who": "@BobSvamp1",
+      "llm": "使用 Astra 6 与 Opus 5.6 制作",
+      "models": [
+        "Astra 6",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Ultimate Team 风格的足球游戏，作者提供免费在线试玩版本。",
+      "hype_note": null,
+      "post_url": "https://x.com/BobSvamp1/status/2135863850851262647",
+      "play_url": "https://tekkersclub.com/",
+      "media_url": "https://pbs.twimg.com/media/HaQc1pXW8AA0_8k.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T22:23:19.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135859995665412606,
+      "title": "使用 muse AI 制作的与角色艾莉卡对枪的免费浏览器射击游戏",
+      "who": "@kuma2nokonoko",
+      "llm": "使用 muse AI 制作",
+      "models": [],
+      "tools": [
+        "muse AI"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "可免费在浏览器游玩的射击小游戏，作者称收到建议就会快速更新。",
+      "hype_note": null,
+      "post_url": "https://x.com/kuma2nokonoko/status/2135859995665412606",
+      "play_url": "https://muse.ai/s/di-er-ci-shi-jie-da-zhan-fpsgemu-sxv73xixwxs8xyxdxi/RQpYRUEQJjVkUIczDexjMbtM6wIdisQtLtA6bwnW-GE",
+      "media_url": "https://muse.ai/s/di-er-ci-shi-jie-da-zhan-fpsgemu-sxv73xixwxs8xyxdxi/RQpYRUEQJjVkUIczDexjMbtM6wIdisQtLtA6bwnW-GE",
+      "repo_url": null,
+      "posted_at": "2026-12-23T22:07:59.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135809913108701414,
+      "title": "Last Light：凭两张概念图生成的恢复阳光主题恐怖游戏",
+      "who": "@aniketjart",
+      "llm": "作者提供两张概念图，由 Opus 5.6 数小时内构建，素材用 Blender、运行于 Three.js 与 Crayon",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender",
+        "Three.js",
+        "Crayon"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家需在黑暗恐怖氛围中设法恢复阳光，全部 3D 资源由 Blender 制作并运行在 Three.js 上。",
+      "hype_note": null,
+      "post_url": "https://x.com/aniketjart/status/2135809913108701414",
+      "play_url": "https://app.usecrayon.ai/play/last-light",
+      "media_url": "https://video.twimg.com/amplify_video/2135799100641853440/vid/avc1/2048x1536/CBOzd_ZrmYnRz_ZK.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T18:48:59.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135794896464396590,
+      "title": "斋浦尔城市速降：从古堡骑车冲向风之宫的浏览器体验",
+      "who": "@BuilderShivam",
+      "llm": "由 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "设想斋浦尔举办城市山地速降赛，从古堡一路骑行速降至风之宫，无需安装即可在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/BuilderShivam/status/2135794896464396590",
+      "play_url": "https://claude.ai/artifact/XcukasSk49kEVyVWsc99Xi",
+      "media_url": "https://video.twimg.com/amplify_video/2135793754410016768/vid/avc1/1920x1080/G_ZbQniE98webPad.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T17:49:19.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135782888763433321,
+      "title": "Embers for Nira：焚尽冰封世界唤醒爱人的 7 Boss 开放世界游戏",
+      "who": "@ensarmust",
+      "llm": "作者投入数小时，其余由 Opus 5.6 与 Blender 完成",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "含 7 个 Boss 的开放世界动作游戏，玩家点燃冰封世界以唤醒 Nira，可在电脑和手机浏览器标签页运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/ensarmust/status/2135782888763433321",
+      "play_url": "https://embersfornira.com",
+      "media_url": "https://video.twimg.com/amplify_video/2135780467701903360/vid/avc1/3840x2160/UJbdKF6KycttaGRG.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T17:01:36.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135773919764504956,
+      "title": "结合 ElevenCreative MCP 一天内纯代码生成的 3D 浏览器游戏",
+      "who": "@ElevenCreative",
+      "llm": "将 ElevenCreative MCP 与 Claude Opus 5.6 搭配，一天内纯代码完成",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "ElevenCreative MCP"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从创意到可玩 3D 浏览器游戏仅耗时一天，音乐与音效在同一次对话中直接生成。",
+      "hype_note": null,
+      "post_url": "https://x.com/ElevenCreative/status/2135773919764504956",
+      "play_url": "https://claude.ai/artifact/NYxC4BsGTzjayqXUEuikii",
+      "media_url": "https://video.twimg.com/amplify_video/2135773741657505792/vid/avc1/1920x1080/2CaknytOzOz3CKLg.mp4?tag=16",
+      "repo_url": null,
+      "posted_at": "2026-12-23T16:25:57.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135766998474764414,
+      "title": "雨林拉力赛模拟器：复刻 Blender 演示的浏览器拉力驾驶游戏",
+      "who": "@aimorebou",
+      "llm": "开发者使用 Claude Opus 5.6 复刻为浏览器游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "把雨中森林拉力赛演示做成可玩浏览器版本，作者实测 112 km/h 拉手刹漂移物理表现正常。",
+      "hype_note": null,
+      "post_url": "https://x.com/aimorebou/status/2135766998474764414",
+      "play_url": "https://www.riskyrecipe.com/en/posts/rally-simulator/",
+      "media_url": "https://video.twimg.com/amplify_video/2135766877930430464/vid/avc1/1080x1200/8AbiDanljPkncjM-.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T15:58:27.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135760989777695160,
+      "title": "Room 13：单 HTML 文件可玩恐怖房间对比作品（ChatGPT Astra 版）",
+      "who": "@getaisignal",
+      "llm": "使用 ChatGPT Astra 按同一提示词在单个 HTML 文件中制作，预估费用约 3.47 美元",
+      "models": [
+        "ChatGPT Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "与 Claude 版使用完全相同的单 HTML 恐怖房间提示词，作者评价其视觉效果更出色。",
+      "hype_note": null,
+      "post_url": "https://x.com/getaisignal/status/2135760989777695159",
+      "play_url": "https://room-13.flinger.app",
+      "media_url": "https://pbs.twimg.com/media/HaO_TJWWoAAoppp.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T15:34:35.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135760989777695159,
+      "title": "Ticking Room：单 HTML 文件可玩恐怖房间对比作品（Claude 版）",
+      "who": "@getaisignal",
+      "llm": "使用 Claude Opus 5.6 按同一提示词在单个 HTML 文件中制作，费用 2.74 美元",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "同一提示词生成单 HTML 文件恐怖房间，作者评价 Claude 做出更好的游戏玩法且成本低约 21%。",
+      "hype_note": null,
+      "post_url": "https://x.com/getaisignal/status/2135760989777695159",
+      "play_url": "https://ticking-room.flinger.app",
+      "media_url": "https://pbs.twimg.com/media/HaO_TJWWoAAoppp.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T15:34:35.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135751118919786711,
+      "title": "Hero VS：使用 Opus 5.6 与 Three.js 制作的在线动作游戏",
+      "who": "@neyarowan",
+      "llm": "使用 Opus 5.6 与 Three.js 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "基于 Three.js 打造的实时 3D 对战游戏，打开链接即可游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/neyarowan/status/2135751118919786711",
+      "play_url": "https://hero-vs.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2135750769030959104/vid/avc1/1280x720/qPuFFdeqOwgSiiZC.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-23T14:55:21.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135747906439159996,
+      "title": "Loading Bay Skate：使用 Opus 5.6 制作的滑板游戏",
+      "who": "@crtvTeknologist",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在装卸平台场景中游玩的滑板动作游戏，可直接在线试玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/crtvTeknologist/status/2135747906439159996",
+      "play_url": "https://loading-bay-skate.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2135747609058811904/vid/avc1/1920x1080/NvVE9ypuDvAlEJfJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T14:42:35.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135746926553514217,
+      "title": "Find Them in Time：不靠游戏引擎、纯代码与数学实现的时间旅行游戏",
+      "who": "@sankitdev",
+      "llm": "请 Opus 5.6 耗时 4 小时制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不使用任何游戏引擎，纯靠代码与数学构建的时间旅行主题可玩游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/sankitdev/status/2135746926553514217",
+      "play_url": "https://find-them-in-time.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2135746599259377664/vid/avc1/2340x1080/pQ3LZZhZeApwIINd.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T14:38:42.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135742623532855376,
+      "title": "斯帕赛道驾驶游戏：8 条短提示词还原真实赛道的免费浏览器作品",
+      "who": "@Humpidumpi2",
+      "llm": "请 Claude Opus 5.6 经 8 条短提示词、约 91 分钟计算和约 32 美元做成",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "将真实的比利时斯帕-弗朗科尔尚赛道做成免费可玩的浏览器赛车游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/Humpidumpi2/status/2135742623532855376",
+      "play_url": "https://www.siteadvice.be/articles/ai-built-spa-driving-game/",
+      "media_url": "https://video.twimg.com/ext_tw_video/2135742604692054016/pu/vid/avc1/720x1280/c3YXAAJqgugIBLO8.mp4?tag=12",
+      "repo_url": null,
+      "posted_at": "2026-12-23T14:21:36.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135731250551758863,
+      "title": "Fist Gear：致敬《暴力摩托》的几小时速成竞速游戏",
+      "who": "@szabolcstweets",
+      "llm": "由 Opus 5.6、Astra 6.3 与 aicms 在数小时内制作，并用 Gemini neon 优化提速 2 倍",
+      "models": [
+        "Opus 5.6",
+        "Astra 6.3",
+        "Gemini neon"
+      ],
+      "tools": [
+        "aicms"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "重现经典《Road Rash》玩法，并由 Gemini neon 进行了两倍性能优化。",
+      "hype_note": "帖子开头宣称“游戏已经被彻底解决了”，带有较强夸张表述，正文仅说明数小时做出了致敬原型。",
+      "post_url": "https://x.com/szabolcstweets/status/2135731250551758863",
+      "play_url": "https://fist-gear.getaicms.com/",
+      "media_url": "https://fist-gear.getaicms.com/",
+      "repo_url": null,
+      "posted_at": "2026-12-23T13:36:24.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135716849249820695,
+      "title": "剑游九霄：零编程基础作者用 Codex 打造的 3D 御剑飞行浏览器游戏",
+      "who": "@HgiSELYIMsBS0Mj",
+      "llm": "零编程和 3D 建模基础的创作者用 Codex 耗时 1 周、消耗近 20 亿 token 制作",
+      "models": [],
+      "tools": [
+        "Codex",
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "基于 Three.js 实现御剑穿云登仙门、贴河疾驰等 3D 飞行体验，可直接在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/HgiSELYIMsBS0Mj/status/2135716849249820695",
+      "play_url": "https://jianyou-jiuxiao.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2135716815804534784/vid/avc1/1280x720/YiHPpE1q9PaJBuC4.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T12:39:11.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135706989594312840,
+      "title": "Claude Code 耗时百日打造的 300 关《堡垒之夜》跑酷岛屿",
+      "who": "@JINCRAFT_JP",
+      "llm": "让 Claude Code 在 UEFN 中负责配置、保存和构建，耗时 100 天约 271 小时、花费约 10 万日元",
+      "models": [],
+      "tools": [
+        "Claude Code",
+        "UEFN"
+      ],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "包含 300 个关卡的《堡垒之夜》跑酷地图，全程交由 Claude Code 操控 UEFN 完成，可直接进岛游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/JINCRAFT_JP/status/2135706989594312840",
+      "play_url": "https://www.fortnite.com/play/island/1761-1057-5699?pl=cr00001",
+      "media_url": "https://pbs.twimg.com/media/HaJZBLubkAAITjS.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T12:00:00.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135705405078872276,
+      "title": "超音速土下座：以时速 1200 公里撞飞一切并停在社长鞋前的恶搞游戏",
+      "who": "@shojikitanuki",
+      "llm": "使用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "玩家以 1200 km/h 高速滑行，一路撞毁桌椅和汽车，在社长皮鞋前精准急停完成土下座。",
+      "hype_note": null,
+      "post_url": "https://x.com/shojikitanuki/status/2135705405078872276",
+      "play_url": "https://shoujiki-panman.github.io/baka-games/dogeza/",
+      "media_url": "https://pbs.twimg.com/media/HaOMnGDaIAAhQrw.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T11:53:42.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135696747280335338,
+      "title": "物理麻将：切牌真能斩断、鸣牌真会叫唤的无厘头在线麻将",
+      "who": "@VastBz",
+      "llm": "让 Opus 5.6 一晚做出“脑洞大开的麻将游戏”",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "融合离谱物理演出——切牌真的斩断、鸣牌真的发声、输了直接飞向宇宙，支持免费在线对战。",
+      "hype_note": null,
+      "post_url": "https://x.com/VastBz/status/2135696747280335338",
+      "play_url": "https://vast.bz/games/butsuri/",
+      "media_url": "https://video.twimg.com/amplify_video/2135696546746482689/vid/avc1/1080x1080/307eKsOQOvkf0PRj.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T11:19:18.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135695664323661975,
+      "title": "无游戏引擎、纯 WebGPU 编写的浏览器标签页实时游戏",
+      "who": "@RoundtableSpace",
+      "llm": "由 Claude Opus 5.6 使用原生 WebGPU 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "WebGPU"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不依赖任何游戏引擎，纯 WebGPU 实现并可直接在浏览器标签页运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/RoundtableSpace/status/2135695664323661975",
+      "play_url": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA",
+      "media_url": "https://video.twimg.com/amplify_video/2135636055705411584/vid/avc1/832x464/5HeSBDGi78g6PUTZ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-23T11:15:00.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135685577559159035,
+      "title": "将精彩格斗桥段改编而成的 Opus 5.6 可玩试玩版",
+      "who": "@KennyEu30960",
+      "llm": "使用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者把一段格斗场景直接做成可亲自操控的互动格斗试玩版。",
+      "hype_note": null,
+      "post_url": "https://x.com/KennyEu30960/status/2135685577559159035",
+      "play_url": "https://claude.ai/artifact/GXmP6dgUZXwkYRUDwBtr2A",
+      "media_url": "https://video.twimg.com/amplify_video/2135685175841378304/vid/avc1/1280x720/CY9_T_t37YzbRB93.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-23T10:34:55.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135676035006128561,
+      "title": "可游玩的机甲互动电影：两小时生成的剧情与实机作品",
+      "who": "@OtherGameAI",
+      "llm": "使用 GPT-6.3 Astra 与 OtherGame 耗时约 2 小时制作，配音、美术和剪辑均用 AI",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "OtherGame"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "将机甲短片与可玩实机结合，前段为完整影片，后段直接进入游戏操作。",
+      "hype_note": null,
+      "post_url": "https://x.com/OtherGameAI/status/2135676035006128561",
+      "play_url": "https://www.othergame.cn/games/game_db27f787c142ffe53ee71a3bfc4379fa",
+      "media_url": "https://video.twimg.com/amplify_video/2135674907510108160/vid/avc1/1280x720/Orrga_uHqJXS6eGy.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-23T09:57:00.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135670134161522990,
+      "title": "在克什米尔山谷驰骋的 3D 驾驶浏览器游戏",
+      "who": "@AbhinavPar57912",
+      "llm": "仅靠一条提示词使用 Claude Sonnet 5.6 制作",
+      "models": [
+        "Claude Sonnet 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "单提示词生成的 3D 驾驶游戏，可在克什米尔山谷中巡航驾驶。",
+      "hype_note": null,
+      "post_url": "https://x.com/AbhinavPar57912/status/2135670134161522990",
+      "play_url": "https://incredible-alfajores-eae9e2.netlify.app",
+      "media_url": "https://pbs.twimg.com/media/HaNqp-gaEAAzhoh.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T09:33:33.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
+    },
+    {
+      "postid": 2135667981476577598,
+      "title": "あらたくんのリバーカヤック大作戦：电台节目用生成式 AI 打造的皮划艇网页游戏",
+      "who": "@MAGICHOUR797",
+      "llm": "由 FM 长野节目使用生成式 AI 制作并大幅改版",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "电台栏目企划衍生的河道皮划艇网页小游戏，已推出大幅翻新后的最新版本。",
+      "hype_note": null,
+      "post_url": "https://x.com/MAGICHOUR797/status/2135667981476577598",
+      "play_url": "https://www.fmnagano.co.jp/river-kayak/",
+      "media_url": "https://pbs.twimg.com/media/HaMWPZCbAAAfJgc.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-23T09:25:00.000Z",
+      "_window": "2026-12-23 (PST)",
+      "_generated_at": "2026-12-26T15:39:30Z"
     }
   ],
-  "last_generated_at": "2026-12-26T15:20:03Z",
-  "last_updated": "2026-12-26T15:20:45.133768+00:00",
-  "total_count": 374
+  "last_generated_at": "2026-12-26T15:39:30Z",
+  "last_updated": "2026-12-26T15:39:48.317283+00:00",
+  "total_count": 418
 }
