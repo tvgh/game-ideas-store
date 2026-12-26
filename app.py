@@ -3,14 +3,21 @@ Service interface for incrementally saving game ideas JSON to local file.
 Run with: uvicorn app:app --reload --host 0.0.0.0 --port 8000
 """
 
-from fastapi import FastAPI, HTTPException, Body
+from fastapi import FastAPI, HTTPException, Body, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
+from pathlib import Path
+from urllib.parse import urlparse
+import urllib.error
+import urllib.request
 import uvicorn
 
 from ideas_store import save_incremental, load_store, DEFAULT_STORE_PATH
+
+GALLERY_PATH = Path(__file__).resolve().parent / "static" / "gallery.html"
+MEDIA_HOSTS = {"video.twimg.com", "pbs.twimg.com"}
 
 app = FastAPI(
     title="Game Ideas Incremental Store",
@@ -42,7 +49,6 @@ class Idea(BaseModel):
     media_url: Optional[str] = None
     repo_url: Optional[str] = None
     posted_at: str
-    # extra fields allowed
     class Config:
         extra = "allow"
 
@@ -51,12 +57,58 @@ class Payload(BaseModel):
     window: Optional[str] = None
     ideas: List[Dict[str, Any]] = Field(..., description="List of idea objects")
 
+def gallery_html() -> HTMLResponse:
+    return HTMLResponse(GALLERY_PATH.read_text(encoding="utf-8"))
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/web", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/web/", response_class=HTMLResponse, include_in_schema=False)
+async def gallery_page():
+    return gallery_html()
+
+@app.get("/api/media", include_in_schema=False)
+async def proxy_media(u: str, request: Request):
+    parsed = urlparse(u)
+    if parsed.scheme != "https" or parsed.hostname not in MEDIA_HOSTS:
+        raise HTTPException(status_code=400, detail="host not allowed")
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "*/*",
+        "Referer": "https://x.com/",
+    }
+    range_header = request.headers.get("range")
+    if range_header:
+        headers["Range"] = range_header
+    req = urllib.request.Request(u, headers=headers)
+    try:
+        upstream = urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as exc:
+        upstream = exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"media fetch failed: {exc}") from exc
+
+    out = {}
+    for name in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"):
+        value = upstream.headers.get(name)
+        if value:
+            out[name] = value
+    out["Cache-Control"] = "public, max-age=86400"
+
+    def chunks():
+        try:
+            while True:
+                block = upstream.read(64 * 1024)
+                if not block:
+                    break
+                yield block
+        finally:
+            upstream.close()
+
+    status = getattr(upstream, "status", None) or getattr(upstream, "code", 200)
+    return StreamingResponse(chunks(), status_code=status, headers=out)
+
 @app.post("/save", summary="Incrementally save ideas JSON")
 async def save_ideas(payload: Dict[str, Any] = Body(...)):
-    """
-    Accepts the full JSON from the scheduled task and merges unique ideas
-    (by postid) into the local ideas.json file.
-    """
     try:
         result = save_incremental(payload)
         return JSONResponse(content=result)
@@ -84,18 +136,6 @@ async def get_ideas(limit: int = 50, offset: int = 0):
         "offset": offset,
         "limit": limit,
         "ideas": ideas
-    }
-
-@app.get("/")
-async def root():
-    return {
-        "service": "Game Ideas Incremental Store",
-        "endpoints": {
-            "POST /save": "Submit new batch JSON to merge",
-            "GET /stats": "View store statistics",
-            "GET /ideas": "List stored ideas (paginated)"
-        },
-        "store_file": str(DEFAULT_STORE_PATH)
     }
 
 if __name__ == "__main__":

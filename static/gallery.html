@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>可玩集</title>
+  <meta name="description" content="浏览增量收录的 AI 可玩游戏：直接看演示，按模型、工具和平台筛选。" />
+  <meta name="theme-color" content="#12110e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --bg: #12110e;
+      --surface: #1c1a16;
+      --surface-2: #26221c;
+      --fg: #f4efe6;
+      --muted: #a3988c;
+      --primary: #ff5a1f;
+      --primary-fg: #1a0d06;
+      --border: #2e2923;
+      --chip: #2a251f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--fg); }
+    body {
+      font-family: Outfit, "PingFang SC", "Noto Sans SC", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    button, [role="button"] { cursor: pointer; font: inherit; color: inherit; }
+    h1, h2, .display { font-family: Fraunces, "Songti SC", "Noto Serif SC", serif; }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+    .kicker { margin: 0; color: var(--primary); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; }
+    h1 { margin: 0.25rem 0 0; font-size: clamp(2.25rem, 6vw, 3rem); font-weight: 600; letter-spacing: -0.03em; }
+    .lede { margin: 0.5rem 0 0; max-width: 36rem; color: var(--muted); font-size: 0.875rem; }
+    .top { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+    .row { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .search { position: relative; flex: 1; min-width: 12rem; }
+    .search svg { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    input[type="search"] {
+      width: 100%; height: 2.75rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--fg); padding: 0 1rem 0 2.4rem; outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--primary); }
+    .btn, .chip {
+      height: 2.75rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); padding: 0 1rem; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .chip { background: var(--chip); flex: 0 0 auto; }
+    .chip[aria-pressed="true"], .go { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 500; }
+    .filters { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+    .facet { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .facet-label { width: 2.5rem; flex: 0 0 auto; margin-top: 0.7rem; color: var(--muted); font-size: 0.75rem; }
+    .scroller { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+    .grid { margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } .only-mobile { display: none; } }
+    @media (max-width: 719px) { .filters.is-closed { display: none; } }
+    article {
+      overflow: hidden; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--surface); text-align: left;
+    }
+    article > button { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; }
+    .media { aspect-ratio: 16/9; background: var(--surface-2); width: 100%; object-fit: cover; display: block; }
+    .empty-media { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.875rem; background: var(--surface-2); }
+    .body { padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .body h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+    .meta, .muted { color: var(--muted); font-size: 0.875rem; margin: 0; }
+    .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; font-size: 0.875rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { background: var(--chip); color: var(--muted); border-radius: 999px; padding: 0.2rem 0.5rem; font-size: 0.75rem; }
+    .panel { margin-top: 2.5rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--surface); padding: 1.5rem; }
+    .panel h2 { margin: 0; font-size: 1.6rem; }
+    dialog {
+      width: min(48rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); overflow: auto;
+      border: 1px solid var(--border); border-radius: 1.1rem; background: var(--surface); color: var(--fg); padding: 1.25rem;
+    }
+    dialog::backdrop { background: rgba(18, 17, 14, 0.82); }
+    .close {
+      position: absolute; top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg);
+    }
+    .detail { position: relative; display: flex; flex-direction: column; gap: 0.9rem; padding-right: 2.5rem; }
+    .detail h2 { margin: 0; font-size: 1.8rem; line-height: 1.2; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .fact { background: var(--bg); border-radius: 0.7rem; padding: 0.75rem; }
+    .fact dt { color: var(--muted); font-size: 0.75rem; }
+    .fact dd { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .note { border: 1px solid var(--border); background: var(--bg); border-radius: 0.7rem; padding: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+    .spin { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="top">
+        <div>
+          <p class="kicker">AI 做成的可玩游戏</p>
+          <h1>可玩集</h1>
+          <p class="lede" id="lede">正在读取目录。</p>
+        </div>
+        <button class="btn" id="reload" type="button">刷新</button>
+      </div>
+      <div class="row">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+          <input id="q" type="search" placeholder="搜标题、作者、玩法" />
+        </label>
+        <button class="btn" id="sort" type="button">最新在前</button>
+        <button class="btn only-mobile" id="toggle-filters" type="button">筛选</button>
+      </div>
+    </header>
+    <section class="filters is-closed" id="filters"></section>
+    <div id="stage"></div>
+  </main>
+  <dialog id="dialog">
+    <div class="detail" id="detail"></div>
+  </dialog>
+  <script>
+    const PLATFORM = { browser: "浏览器", unspecified: "未注明" };
+    const LANG = { en: "英文", ja: "日文", zh: "中文" };
+    const EVIDENCE = { playable: "可玩" };
+    const state = {
+      ideas: [], total: 0, status: "loading", error: "",
+      query: "", models: new Set(), tools: new Set(), platforms: new Set(), langs: new Set(),
+      playableOnly: false, repoOnly: false, newestFirst: true, filtersOpen: false,
+    };
+
+    function named(map, key) { return !key ? "未注明" : (map[key] || key); }
+    function canonModel(raw) {
+      const s = String(raw || "").toLowerCase().replace(/[\s._-]+/g, "");
+      if (s.includes("opus")) return "Claude Opus 5.6";
+      if (s.includes("sonnet")) return "Claude Sonnet 5.6";
+      if (s.includes("astra") || s.includes("gpt6")) return "GPT-6.3 Astra";
+      if (s === "gpt") return "GPT";
+      if (s.includes("gemini")) return "Gemini";
+      return String(raw || "").trim();
+    }
+    function isVideo(url) {
+      const path = url.split("?")[0].toLowerCase();
+      return path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".mov");
+    }
+    function mediaSrc(url) {
+      try {
+        const host = new URL(url).hostname;
+        if (host === "video.twimg.com" || host === "pbs.twimg.com") {
+          return "/api/media?u=" + encodeURIComponent(url);
+        }
+      } catch (_) {}
+      return url;
+    }
+    function when(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[ch]));
+    }
+    function facets(pick) {
+      const map = new Map();
+      for (const idea of state.ideas) {
+        for (const raw of pick(idea)) {
+          const label = String(raw || "").trim();
+          if (!label) continue;
+          const key = label.toLowerCase();
+          const current = map.get(key);
+          if (current) current.count += 1;
+          else map.set(key, { key, label, count: 1 });
+        }
+      }
+      return [...map.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "zh"));
+    }
+    function filtered() {
+      const q = state.query.trim().toLowerCase();
+      const list = state.ideas.filter((idea) => {
+        if (q) {
+          const hay = [idea.title, idea.highlight, idea.llm, idea.who, idea.hype_note || ""].join("\n").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (state.models.size && !(idea.models || []).some((model) => state.models.has(canonModel(model).toLowerCase()))) return false;
+        if (state.tools.size && !(idea.tools || []).some((tool) => state.tools.has(String(tool).trim().toLowerCase()))) return false;
+        if (state.platforms.size && !state.platforms.has(String(idea.platform || "").toLowerCase())) return false;
+        if (state.langs.size && !state.langs.has(String(idea.source_lang || "").toLowerCase())) return false;
+        if (state.playableOnly && !idea.play_url) return false;
+        if (state.repoOnly && !idea.repo_url) return false;
+        return true;
+      });
+      list.sort((a, b) => state.newestFirst ? b.posted_at.localeCompare(a.posted_at) : a.posted_at.localeCompare(b.posted_at));
+      return list;
+    }
+    function mediaHtml(url, title, controls) {
+      if (!url) return '<div class="empty-media">这条没有媒体</div>';
+      const src = esc(mediaSrc(url));
+      const alt = esc(title);
+      if (isVideo(url)) {
+        return '<video class="media" src="' + src + '" muted loop playsinline ' + (controls ? "controls" : "") + ' preload="metadata"></video>';
+      }
+      return '<img class="media" src="' + src + '" alt="' + alt + '" />';
+    }
+    function chip(label, pressed, attrs) {
+      return '<button type="button" class="chip" aria-pressed="' + pressed + '" ' + attrs + '>' + esc(label) + '</button>';
+    }
+    function renderFilters() {
+      const modelItems = facets((idea) => (idea.models || []).map(canonModel));
+      const toolItems = facets((idea) => idea.tools || []);
+      const platformItems = facets((idea) => [idea.platform]);
+      const langItems = facets((idea) => [idea.source_lang]);
+      const row = (label, items, kind) => {
+        if (!items.length) return "";
+        return '<div class="facet"><span class="facet-label">' + label + '</span><div class="scroller">' +
+          items.map((item) => chip(item.label + " " + item.count, state[kind].has(item.key), 'data-kind="' + kind + '" data-key="' + esc(item.key) + '"')).join("") +
+          "</div></div>";
+      };
+      const active = state.models.size + state.tools.size + state.platforms.size + state.langs.size + (state.playableOnly ? 1 : 0) + (state.repoOnly ? 1 : 0);
+      document.getElementById("toggle-filters").textContent = "筛选" + (active ? " " + active : "");
+      document.getElementById("filters").classList.toggle("is-closed", !state.filtersOpen && matchMedia("(max-width: 719px)").matches);
+      document.getElementById("filters").innerHTML =
+        row("模型", modelItems, "models") +
+        row("工具", toolItems, "tools") +
+        '<div class="scroller">' +
+        platformItems.map((item) => chip(named(PLATFORM, item.label) + " " + item.count, state.platforms.has(item.key), 'data-kind="platforms" data-key="' + esc(item.key) + '"')).join("") +
+        langItems.map((item) => chip(named(LANG, item.label) + " " + item.count, state.langs.has(item.key), 'data-kind="langs" data-key="' + esc(item.key) + '"')).join("") +
+        chip("有试玩地址", state.playableOnly, 'data-flag="playableOnly"') +
+        chip("有源码", state.repoOnly, 'data-flag="repoOnly"') +
+        ((active || state.query) ? '<button type="button" class="btn" data-clear="1">清除</button>' : "") +
+        "</div>";
+    }
+    function render() {
+      const list = filtered();
+      document.getElementById("lede").textContent = state.status === "ready"
+        ? "收录 " + state.total + " 条，当前显示 " + list.length + " 条。点开卡片看演示，用模型和工具缩小范围。"
+        : state.status === "error"
+          ? "目录暂时读不到。"
+          : "正在读取目录。";
+      document.getElementById("sort").textContent = state.newestFirst ? "最新在前" : "最早在前";
+      renderFilters();
+      const stage = document.getElementById("stage");
+      if (state.status === "error") {
+        stage.innerHTML = '<div class="panel"><h2 class="display">目录暂时读不到</h2><p class="muted">' + esc(state.error) + '</p><button class="go" id="retry" type="button">再试一次</button></div>';
+        return;
+      }
+      if (state.status === "loading") {
+        stage.innerHTML = '<div class="grid">' + Array.from({ length: 4 }, () => '<article><div class="empty-media"></div><div class="body"><div class="tag" style="width:60%;height:1rem"></div></div></article>').join("") + "</div>";
+        return;
+      }
+      if (!list.length) {
+        stage.innerHTML = '<div class="panel"><h2 class="display">没有符合的条目</h2><button class="go" data-clear="1" type="button">清除筛选</button></div>';
+        return;
+      }
+      stage.innerHTML = '<div class="grid">' + list.map((idea) => (
+        '<article><button type="button" data-open="' + esc(idea.postid) + '">' +
+        mediaHtml(idea.media_url, idea.title, false) +
+        '<div class="body"><h2>' + esc(idea.title) + '</h2><p class="meta">' + esc(idea.who) + " · " + esc(when(idea.posted_at)) + '</p>' +
+        '<p class="clamp">' + esc(idea.highlight) + '</p><div class="tags">' +
+        (idea.models || []).map((model) => '<span class="tag">' + esc(canonModel(model)) + "</span>").join("") +
+        '<span class="tag">' + esc(named(PLATFORM, idea.platform)) + "</span></div></div></button></article>"
+      )).join("") + "</div>";
+      stage.querySelectorAll("video").forEach((video) => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }, { threshold: 0.6 });
+        observer.observe(video);
+      });
+    }
+    function openIdea(id) {
+      const idea = state.ideas.find((item) => item.postid === id);
+      if (!idea) return;
+      const link = (href, label) => href ? '<a class="go" href="' + esc(href) + '" target="_blank" rel="noreferrer">' + label + "</a>" : "";
+      document.getElementById("detail").innerHTML =
+        '<button class="close" type="button" data-close="1" aria-label="关闭">×</button>' +
+        "<h2>" + esc(idea.title) + "</h2>" +
+        '<p class="meta">' + esc(idea.who) + " · " + esc(when(idea.posted_at)) + " · " + esc(named(LANG, idea.source_lang)) + " · " + esc(named(EVIDENCE, idea.evidence)) + "</p>" +
+        mediaHtml(idea.media_url, idea.title, true) +
+        "<p>" + esc(idea.highlight) + "</p>" +
+        '<p class="muted">' + esc(idea.llm) + "</p>" +
+        (idea.hype_note ? '<p class="note">夸大说明：' + esc(idea.hype_note) + "</p>" : "") +
+        '<dl class="facts">' +
+        fact("模型", (idea.models || []).map(canonModel).join("、") || "未注明") +
+        fact("工具", (idea.tools || []).join("、") || "未注明") +
+        fact("平台", named(PLATFORM, idea.platform)) +
+        fact("收录窗口", idea._window || "未注明") +
+        fact("生成时间", when(idea._generated_at) || "未注明") +
+        fact("帖子编号", idea.postid) +
+        "</dl><div class=\"links\">" +
+        link(idea.play_url, "去试玩") + link(idea.post_url, "原帖") + link(idea.repo_url, "源码") + link(idea.media_url, "打开媒体") +
+        "</div>";
+      document.getElementById("dialog").showModal();
+    }
+    function fact(label, value) {
+      return "<div class=\"fact\"><dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd></div>";
+    }
+    async function load() {
+      state.status = "loading";
+      state.error = "";
+      render();
+      try {
+        const res = await fetch("/ideas?limit=500", { headers: { accept: "application/json" } });
+        if (!res.ok) throw new Error("目录接口返回 " + res.status);
+        const text = await res.text();
+        const data = JSON.parse(text.replace(/"postid"\s*:\s*(-?\d+)/g, '"postid":"$1"'));
+        state.ideas = (data.ideas || []).map((idea) => ({
+          ...idea,
+          postid: String(idea.postid),
+          models: idea.models || [],
+          tools: idea.tools || [],
+          media_url: idea.media_url || null,
+          play_url: idea.play_url || null,
+          repo_url: idea.repo_url || null,
+          hype_note: idea.hype_note || null,
+        }));
+        state.total = data.total ?? state.ideas.length;
+        state.status = "ready";
+      } catch (err) {
+        state.status = "error";
+        state.error = err instanceof Error ? err.message : "加载失败";
+      }
+      render();
+    }
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("button, a");
+      if (!target) return;
+      if (target.id === "reload" || target.id === "retry") { load(); return; }
+      if (target.id === "sort") { state.newestFirst = !state.newestFirst; render(); return; }
+      if (target.id === "toggle-filters") { state.filtersOpen = !state.filtersOpen; render(); return; }
+      if (target.dataset.clear) {
+        state.models.clear(); state.tools.clear(); state.platforms.clear(); state.langs.clear();
+        state.playableOnly = false; state.repoOnly = false; state.query = "";
+        document.getElementById("q").value = "";
+        render();
+        return;
+      }
+      if (target.dataset.kind) {
+        const set = state[target.dataset.kind];
+        if (set.has(target.dataset.key)) set.delete(target.dataset.key); else set.add(target.dataset.key);
+        render();
+        return;
+      }
+      if (target.dataset.flag) { state[target.dataset.flag] = !state[target.dataset.flag]; render(); return; }
+      if (target.dataset.open) openIdea(target.dataset.open);
+      if (target.dataset.close) document.getElementById("dialog").close();
+    });
+    document.getElementById("q").addEventListener("input", (event) => {
+      state.query = event.target.value;
+      render();
+    });
+    document.getElementById("dialog").addEventListener("click", (event) => {
+      if (event.target.id === "dialog") event.target.close();
+    });
+    load();
+  </script>
+</body>
+</html>
