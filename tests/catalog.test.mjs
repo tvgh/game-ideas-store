@@ -94,6 +94,17 @@ test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
   }
 });
 
+test("save batch accepts 1000 ideas and rejects 1001", () => {
+  const idea = (postid) => ({
+    postid: String(postid),
+    title: "Game",
+    posted_at: "2026-01-01T00:00:00Z",
+  });
+  const batch = (count) => JSON.stringify({ ideas: Array.from({ length: count }, (_, i) => idea(i + 1)) });
+  assert.equal(parseBatch(batch(1000)).rows.length, 1000);
+  assert.throws(() => parseBatch(batch(1001)), Invalid);
+});
+
 test("invalid requests cannot write data or inject query syntax", () => {
   const { db, save, list } = fixture();
   for (const input of [

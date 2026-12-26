@@ -1,4 +1,4 @@
-# 游戏点子双平台运维说明
+# 游戏点子 Cloudflare 运维说明
 
 项目采用 Cloudflare CLI 的 Workers Static Assets 模式，同一个域名提供静态文件和 API。生产 Worker 和 D1 均名为 `ke-wan-ji`。绑定见 [cloudflare.config.ts](cloudflare.config.ts)，其中只包含数据库标识，不包含写入密钥。
 
@@ -37,24 +37,36 @@ npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
 
 `timestamp` 是本批写入时间，使用 UTC，精确到毫秒，与接口返回的 `last_updated` 一致。上例中，本批收到 25 条，成功新增 18 条，因 `postid` 重复忽略 7 条。重复包括库中已有和同批内重复。整批都重复时也会记录，`added` 为 0。
 
-## 双平台发布
+## 发布入口
 
-[Cloudflare](https://ke-wan-ji.yiche.workers.dev/) 和 [Render](https://ke-wan-ji.onrender.com/) 使用同一套 React 页面。Render 静态站根据 [render.yaml](render.yaml) 将 `/ideas`、`/ideas/*`、`/stats` 转发到 Worker。两站依赖同一个 Worker 和 D1，无法在 Cloudflare 中断时独立提供数据。
+日常发布请按 [双平台部署手册](DEPLOY.md) 操作。GitHub Actions 统一更新 Cloudflare 和 Render。以下命令只在需要维护 Cloudflare 时使用，彼此独立，日常发布无需依次执行。
 
-推送到 `main` 或从该分支手动运行 [CI](https://github.com/tvgh/game-ideas-store/actions/workflows/ci.yml) 时，工作流执行测试、构建两个目标、比对产物，然后发布 Worker 并通过[部署钩子](https://render.com/docs/deploy-hooks)让 Render 构建同一个提交。最后检查两站首页的 `revision` 和统计接口。合并请求只运行构建检查。若一站发布失败，已发布的版本不会自动回滚，修复后重新运行最新提交的工作流。修改路由或构建设置时还需同步 Render Blueprint。
+## 生产迁移
 
-GitHub Actions 使用仓库变量 `CLOUDFLARE_ACCOUNT_ID`、限定到该 Worker 的密钥 `KE_WAN_JI_CF_API_TOKEN` 和仅供新静态站使用的密钥 `KE_WAN_JI_RENDER_DEPLOY_HOOK`。生产写入密钥保留在 Worker。数据库结构变更需在发布依赖它的代码前执行兼容旧版本的迁移，日常自动发布不执行迁移。
-
-## 手动发布 Cloudflare
+只有新增迁移时才执行。先检查 [migrations](migrations) 中的待执行 SQL，在本地运行 `npm run db:local` 验证，确认备份可用、迁移兼容当前线上代码。用已有的 `cf` CLI 核对账号和 [生产数据库绑定](cloudflare.config.ts)，在依赖新结构的提交进入 `main` 前应用迁移。
 
 ```sh
 cf auth whoami
 npm run db:remote
-npm run build
-cf deploy --prebuilt --no-provision --secrets-file "$HOME/.config/ke-wan-ji/save.env"
 ```
 
-本机生产密钥保存在上面的私有文件中，格式为单行 `SAVE_API_KEY=...`。只在服务端或 CLI 使用。在另一台机器发布时，从安全的密钥管理位置取得该文件。需要轮换密钥时，同步更新外部调用方。仅修改页面和接口时，可用 `npm run deploy` 复用已部署的密钥。
+## 单独发布 Cloudflare
+
+仅在需要单独修复 Worker 时使用。从目标提交的干净工作副本运行，保留首页的版本标记并复用已有 Worker Secret。此操作不会更新 Render，完成后按部署手册恢复双平台版本一致。
+
+```sh
+cf auth whoami
+GITHUB_SHA="$(git rev-parse HEAD)" npm run deploy
+```
+
+## 初始化或轮换写入密钥
+
+本机私有文件 `$HOME/.config/ke-wan-ji/save.env` 保存单行 `SAVE_API_KEY=...`。仅在初始化或轮换时使用下列命令，执行前核对账号、目标提交与密钥来源，同步更新外部调用方。普通发布复用已部署的密钥。
+
+```sh
+GITHUB_SHA="$(git rev-parse HEAD)" npm run build &&
+  cf deploy --prebuilt --no-provision --secrets-file "$HOME/.config/ke-wan-ji/save.env"
+```
 
 生产数据库已建好，迁移按记录增量执行。新建独立环境时，使用 `cf d1 create --name <新库名>`，同时更新配置中的 Worker 名称、数据库名称、ID 及 package.json 中两条迁移命令。生产已部署内容不受本地构建影响。
 
@@ -69,7 +81,7 @@ node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788 catalog.json
 
 第二条命令用于向本地 D1 恢复。脚本按 25 条一批调用接口，已存在的 ID 会被跳过。生产恢复前先在本地校验。大批量回填需分日安排，观察 D1 的写入行数。修改原始迁移不会更新已有数据库，请新增编号迁移。
 
-[定时导出工作流](.github/workflows/scheduled-check.yml) 随代码进入 GitHub 默认分支且 Actions 启用后，每天 UTC 06:17 生成保留 7 天的 JSON artifact。它读取公开 API，无需生产写入密钥。R2 未启用。
+[定时导出工作流](.github/workflows/scheduled-check.yml) 每天 UTC 06:17 计划运行，从公开 API 读取数据，无需生产写入密钥。在 [导出记录](https://github.com/tvgh/game-ideas-store/actions/workflows/scheduled-check.yml) 选择成功的运行，下载保留 7 天的 `game-ideas-d1` 构件，解压后得到 `catalog.json`。R2 未启用。
 
 ## 容量和媒体
 
