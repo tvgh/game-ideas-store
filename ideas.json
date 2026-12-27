@@ -1,6 +1,191 @@
 {
   "ideas": [
     {
+      "postid": 2137171649216795077,
+      "title": "可探索冲浪点的冲浪游戏：Opus 5.6加Three.js浏览器版",
+      "who": "@cryptodan19",
+      "llm": "用Claude Opus 5.6 + three.js制作，零经验3天内完成，免费浏览器游玩",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "修复了冲浪本身不有趣和冲浪点不可探索的常见问题",
+      "hype_note": "自称可能是史上最佳冲浪游戏，但为新手3天制作",
+      "post_url": "https://x.com/cryptodan19/status/2137171649216795077",
+      "play_url": "https://realsurf.live",
+      "media_url": "https://video.twimg.com/amplify_video/2136595051778281472/vid/avc1/1920x1080/7tzVDWhobkP0cHnp.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T13:00:02Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137171630363471921,
+      "title": "Opus 5.6制作的完整Backrooms体验：浏览器可玩",
+      "who": "@Suffix_AI",
+      "llm": "Opus 5.6在不到5小时内制作了完整的Backrooms体验",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不到5小时制作出完整可玩的Backrooms体验",
+      "hype_note": null,
+      "post_url": "https://x.com/Suffix_AI/status/2137171630363471921",
+      "play_url": "https://fifty-below.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137170774003781632/vid/avc1/1920x1080/K_sfQGLlrUEbvHSm.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:59:58Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137170190584705112,
+      "title": "1px之差能发现吗：Claude Opus 5.6制作的像素眼力游戏",
+      "who": "@tyokodesign",
+      "llm": "Claude Opus 5.6で作ったゲーム，测试1px差异的眼力",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "10问中测试能发现多少像素差异的小游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/tyokodesign/status/2137170190584705112",
+      "play_url": "https://px-eye.matodesign.workers.dev/",
+      "media_url": "https://px-eye.matodesign.workers.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:54:14Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137169254067965989,
+      "title": "浏览器3D多人游戏：手绘Blender设计加Opus与Astra",
+      "who": "@DhruvvSaroha",
+      "llm": "31小时工作，Blender手绘设计，用Typescript + Three.js + Opus 5.6和Astra 6.3构建，无AI SLOP",
+      "models": [
+        "Opus 5.6",
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Typescript",
+        "Three.js",
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "120Hz物理，实时房间供朋友游玩的3D多人游戏",
+      "hype_note": "正文强调手绘设计和无AI SLOP，虽用了模型",
+      "post_url": "https://x.com/DhruvvSaroha/status/2137169254067965989",
+      "play_url": "https://rain.dhruvsaroha.space",
+      "media_url": "https://video.twimg.com/amplify_video/2137157576865562625/vid/avc1/1920x1080/_RoLrNuQ4VOI9YEV.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:50:31Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137168091691823320,
+      "title": "CASTLE SIEGE城堡围攻：白天建塔夜晚守城浏览器游戏",
+      "who": "@askKlaus",
+      "llm": "让opus 5.6用three.js建造AAA城堡围攻游戏，4小时内7个opus代理完成，单HTML文件浏览器运行",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "白天围绕城堡建塔，夜晚吹号守墙，塔自动开火，可施放闪电霜冻陨石",
+      "hype_note": "自称AAA但实为4小时内单HTML文件制作",
+      "post_url": "https://x.com/askKlaus/status/2137168091691823320",
+      "play_url": "https://castle-siege-ochre.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137167900788060160/vid/avc1/1920x1080/V07dfKl31QObhQek.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:45:54Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137167236217671863,
+      "title": "Transformers重生为赛车游戏：Opus 5.6浏览器可玩",
+      "who": "@ektelligence",
+      "llm": "transformers reborn as a racing game with opus 5.6，完全可在浏览器游玩",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "将Transformers主题重制为可玩赛车游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/ektelligence/status/2137167236217671863",
+      "play_url": "https://aftershift-rush.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137096569329762304/vid/avc1/1920x1080/CI7YBhc1oWR8Dgln.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:42:30Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137166155211010544,
+      "title": "圣诞日为侄女制作的游戏：Claude Opus 5.6浏览器版",
+      "who": "@CryptoRevicp53",
+      "llm": "圣诞日用Claude Opus 5.6为7岁侄女制作的游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "为儿童制作的节日主题可玩游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/CryptoRevicp53/status/2137166155211010544",
+      "play_url": "https://eenhoornvallei.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137159307510624256/vid/avc1/1518x646/wMsBNNGhzc0o1E_1.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:38:12Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137162946010874338,
+      "title": "扮演Clawd的节日小游戏：Claude Opus 5.6制作",
+      "who": "@jaspreetdesign_",
+      "llm": "用claude opus 5.6制作的小节日游戏，扮演clawd与朋友玩",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "节日主题小游戏，可与朋友一起游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/jaspreetdesign_/status/2137162946010874338",
+      "play_url": "https://clawdwins.pages.dev/?utm_source=x1",
+      "media_url": "https://video.twimg.com/amplify_video/2137162838665986048/vid/avc1/1920x1080/J0XnmcTnJR4tlRSl.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:25:27Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
       "postid": 2136990964694782423,
       "title": "用 Astra 6.3 在不到24小时内做出的可玩游戏",
       "who": "@OfficialSSFresh",
@@ -85637,7 +85822,7 @@
       "_generated_at": "2026-12-27T02:03:55Z"
     }
   ],
-  "last_generated_at": "2026-12-27T02:03:55Z",
-  "last_updated": "2026-12-27T02:04:20.237011+00:00",
-  "total_count": 3927
+  "last_generated_at": "2026-12-27T13:05:00Z",
+  "last_updated": "2026-12-27T13:02:23.679482+00:00",
+  "total_count": 3935
 }
