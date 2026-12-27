@@ -91,7 +91,7 @@ node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788 catalog.json
 
 ### 媒体费用和保护
 
-总容量、提醒阈值、每日 A 类次数和单文件限制集中在 [media-limits.ts](web/src/lib/media-limits.ts)，使用十进制 GB、MB。调整后先发布媒体 Worker，再更新 Mac mini，并发布主站。同步脚本逐页核对云端配置，参数不一致时暂停，保留已有额度记录。Mac mini 在跨过每档阈值时记录日志并尝试发送系统通知。达到 40 GB 时保留读取和列目录能力，拒绝任何新增字节。
+总容量、提醒阈值、每日 A 类次数和单文件限制集中在 [media-limits.ts](web/src/lib/media-limits.ts)，使用十进制 GB、MB。修改 `mediaLimits` 时先更新独立媒体 Worker，再更新所有处理机、Mac mini 和主站。只修改 `mediaPool` 时更新各处理机与 Mac mini 即可。同步脚本逐页核对云端配置，参数不一致时暂停，保留已有额度记录。Mac mini 在跨过每档阈值时记录日志并尝试发送系统通知。达到 40 GB 时保留读取和列目录能力，拒绝任何新增字节。
 
 在本机仓库运行 `npm run media:budget`，使用现有 cf 登录状态只读查询媒体预算、存储桶公开状态和订阅。查看[账单](https://dash.cloudflare.com/?to=/:account/billing/billable-usage)确认实际用量。Cloudflare [预算告警](https://developers.cloudflare.com/billing/manage/budget-alerts/)在账户按量费用到达 1 美元时发送邮件，原有告警保留。告警不会停服，R2 暂无[按金额停用](https://developers.cloudflare.com/billing/manage/spend-management/)的开关。
 
@@ -124,26 +124,13 @@ cf deploy --prebuilt --no-provision
 
 [同步脚本](scripts/media-sync.mjs)读取主站公开目录，只处理[允许的路径](web/src/lib/media.ts)，包括 `video.twimg.com` 的 MP4 和 `pbs.twimg.com/media` 的图片。仅同步有权再分发的内容。两个前端共享同一份路径规则，详情保留原始链接。
 
-Mac mini 使用 Node.js 24、Homebrew 的 `ffmpeg` 和 `webp`。将 `scripts/media-sync.mjs`、`scripts/media-convert.mjs`、`scripts/install-media.sh`、`web/src/lib/media.ts`、`web/src/lib/media-limits.ts` 按原目录结构复制到 `~/.local/share/ke-wan-ji-media/`，目录权限 700。使用安装时的 Node 绝对路径，升级 Node 后重新安装任务。更新时先暂停任务，再同步脚本和路径规则。
+完整的命令、配置表、扩容和回退见 [媒体容量与费用操作手册](MEDIA.md)。Mac mini 的运行目录是 `~/.local/share/ke-wan-ji-media/`，N1 的运行目录是 `/opt/gameidea-media/`。两台机器使用 Node.js 24、FFmpeg、ffprobe、curl 和 cwebp。[部署脚本](scripts/deploy-media-host.sh) 按机器角色分发脚本，只有 Mac mini 能读取上传密钥。不要把 `state.json`、密钥或本地锁复制到处理节点。
 
-```sh
-cd ~/.local/share/ke-wan-ji-media
-# pilot.txt 每行一个原始链接，最多 10 条
-node scripts/media-sync.mjs --pilot pilot.txt --prepare-only
-node scripts/media-sync.mjs --pilot pilot.txt
-# 核对 HTTP 206、Content-Range、Content-Type、Cache-Control 和实际播放
-curl -fsS -D - -o /dev/null --range 0-1023 https://media.gameidea.net/v1/v-2136682062593826816-DBVmRlbCjIqeHwf9.mp4
-bash scripts/install-media.sh --check
-bash scripts/install-media.sh --enable
-launchctl print "gui/$(id -u)/net.gameidea.media"
-tail -n 30 sync.log errors.log
-```
+Mac mini 每 10 分钟检查目录和 NAS 的成品，数量变化时重新分页扫描，覆盖补录，数量不变时每天全量核对。按媒体键去重后，先用 HEAD 读取视频原片大小，未知时延后重试。图片和小于 100,000,000 字节的视频由 Mac mini 处理，达到该值的视频由 N1 等 Linux 节点处理。Mac mini 默认并发 2，N1 默认并发 1。旧版只因原片过大而跳过的条目会重新分流。
 
-用户登录后 LaunchAgent 每 10 分钟检查一次 `/stats`。总量变化时重新分页读取目录，覆盖补录的旧帖子。总量不变时每天核对一次。按文件名去重，最多同时转码两条。超过 50 个待同步条目时使用六个并发任务，其余时间只用两个。视频源上限 100 MB，图片源上限 24 MB。使用 VideoToolbox 压缩至最高 720p，兼容的低码率视频直接复制视频流。上传成功后清理缓存，失败一小时后重试，持续失败则间隔一天。达到阈值时写入日志并尝试发送 macOS 通知。
+两台机器分别通过 `/Users/Shared/nas/bak/gameideavideo/` 和 `/mnt/nas/bak/gameideavideo/` 访问同一 NAS 目录。[共享队列](scripts/media-queue.mjs) 在 `queue/` 下为每个媒体键建立独立目录，使用原子重命名领取任务。每个处理进程定期更新心跳，超时后由 Mac mini 回收。成品及封面通过核对后统一由 Mac mini 上传，随后移动到 `archive/v1/` 保留。日志、凭据和数据库锁保留在本机。
 
-新增视频先用 HEAD 读取原片大小。超过 100,000,000 字节的文件只在 Mac mini 的 `state.json` 中记录 `originalOnly`，不下载、转码、制作封面或上传。无法确定大小时暂缓，稍后重试。没有本站封面时，详情页点击「播放原始视频」后才直接访问原站，受访客网络可达性限制。已上传的视频保持不变。
-
-原片不超过 100 MB 的视频按转码后 MP4 的实际大小判断，封面单独计入总容量。文件恰好 20,000,000 字节时允许上传，超过时只上传 WebP 封面并在 R2 对象的自定义元数据中标记 `previewOnly=1`。媒体 Worker 也会在预留额度前拒收超过上限的 MP4。已上传的大视频照常播放。详情页通过封面的 HEAD 响应读取标记，仅封面时保留原始链接，不加载视频。跳过上传可节省存储和播放流量，仍需下载原片和首次转码。
+小视频使用 VideoToolbox，兼容的低码率视频可直接复制视频流。转码后超过 20,000,000 字节的新增小视频只上传封面。大视频按时长动态分配 H.264 与 AAC 码率，以 19,000,000 字节为目标，超标降码率重试。最低码率仍无法满足要求时只提交封面。仅封面对象标记 `previewOnly=1`，详情保留原始链接。已有视频不重新转码。云端继续在记账前拒绝超出上传上限的 MP4。
 
 手动复查可运行 `node scripts/media-sync.mjs --sync --force`，仍执行容量保护，跳过已标记的封面和 `state.json` 中 `ignored` 数组列出的文件。临时排除或恢复条目时，先暂停任务，再编辑这个数组，值为主文件的对象键，如 `v1/v-123-example.mp4`。恢复后再运行手动复查。
 

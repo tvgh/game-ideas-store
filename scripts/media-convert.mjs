@@ -1,12 +1,11 @@
 // The caller supplies a private work directory and validated mediaKeys.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { rename, rm, stat } from "node:fs/promises";
+import { rename, rm, stat, statfs } from "node:fs/promises";
 import { join } from "node:path";
-import { MB, mediaLimits } from "../web/src/lib/media-limits.ts";
+import { GB, MB, mediaLimits, mediaPool as pool, largeFromBytes, largeTargetBytes } from "../web/src/lib/media-limits.ts";
 
 const execute = promisify(execFile);
-const maxSourceBytes = mediaLimits.maxSourceVideoMB * MB;
 
 // No request body or range probe. If a source cannot confirm its size, retry
 // the metadata check later rather than starting an unbounded download.
@@ -21,18 +20,6 @@ export async function videoSourceSize(url, request = fetch) {
   }
   return size;
 }
-// Keep the hardware encoder bounded even when several source downloads finish together.
-const waiting = [];
-let active = 0;
-async function acquireEncoder() {
-  if (active < 2) active++;
-  else await new Promise(resolve => waiting.push(resolve));
-}
-function releaseEncoder() {
-  const next = waiting.shift();
-  if (next) next();
-  else active--;
-}
 export async function run(tool, args, timeout = 300_000) {
   try {
     const { stdout } = await execute(tool, args, { timeout, maxBuffer: 16 * 1024 * 1024 });
@@ -44,10 +31,10 @@ export async function run(tool, args, timeout = 300_000) {
   }
 }
 
-const ffmpeg = (source, args, inputOptions = []) => run("ffmpeg", [
+const ffmpeg = (source, args, inputOptions = [], timeout) => run("ffmpeg", [
   "-nostdin", "-y", "-loglevel", "error", "-protocol_whitelist", "file",
   ...inputOptions, "-i", source, "-map_metadata", "-1", "-map_chapters", "-1", ...args,
-]);
+], timeout);
 async function probe(file) {
   const info = JSON.parse(await run("ffprobe", [
     "-v", "error", "-protocol_whitelist", "file", "-of", "json",
@@ -65,7 +52,40 @@ function scale(width, height) {
     ")':force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1";
 }
 
-async function transcode(input, output) {
+export function largeRates(duration, audio, target = largeTargetBytes) {
+  if (!Number.isFinite(duration) || duration <= 0) throw new Error("Invalid duration");
+  // Budget MP4 overhead and AAC before allocating the H.264 bitrate.
+  const available = Math.floor(target * 8 * 0.94 / (duration * 1000));
+  const audioKbps = audio ? Math.min(pool.largeAudioKbps, available < 260 ? 32 : 64) : 0;
+  const videoKbps = Math.min(pool.largeMaxKbps, available - audioKbps);
+  return { videoKbps, audioKbps };
+}
+
+async function encodeLarge(input, output, src) {
+  const { audioKbps, videoKbps } = largeRates(src.duration, !!src.audio);
+  let kbps = videoKbps;
+  for (let attempt = 1; attempt <= pool.largeAttempts && kbps >= pool.largeMinKbps; attempt++) {
+    const [w, h] = kbps < 240 ? [640, 360] : kbps < 480 ? [854, 480] : [1280, 720];
+    const dims = src.height > src.width ? [h, w] : [w, h];
+    const fps = Math.min(pool.largeFPS, kbps < 240 ? 15 : 24);
+    const filter = scale(...dims).replace(",setsar", ":flags=fast_bilinear,setsar");
+    console.log("large encode", { attempt, seconds: src.duration, kbps, audioKbps });
+    await ffmpeg(input, ["-map", "0:v:0", "-map", "0:a:0?",
+      "-filter_threads", "1", "-vf", `fps=${fps},${filter}`, "-pix_fmt", "yuv420p",
+      "-c:v", "libx264", "-preset", pool.largePreset, "-threads", String(pool.largeThreads),
+      "-b:v", kbps + "k", "-maxrate", Math.ceil(kbps * 1.35) + "k", "-bufsize", kbps * 2 + "k",
+      ...(audioKbps ? ["-c:a", "aac", "-b:a", audioKbps + "k", "-ac", audioKbps < 48 ? "1" : "2"] : ["-an"]),
+      "-t", String(src.duration), "-movflags", "+faststart", output],
+    ["-threads", "2"], pool.largeEncodeSeconds * 1000);
+    const size = (await stat(output)).size;
+    if (size > 0 && size <= largeTargetBytes) return true;
+    if (!size) throw new Error("Empty MP4");
+    kbps = Math.floor((kbps + audioKbps) * largeTargetBytes / size * 0.94 - audioKbps);
+  }
+  return false;
+}
+
+async function transcode(input, output, large) {
   const src = await probe(input);
   const portrait = src.height > src.width;
   const width = portrait ? 720 : 1280;
@@ -95,7 +115,17 @@ async function transcode(input, output) {
     await ffmpeg(input, ["-map", "0:v:0", "-map", "0:a:0?", ...video, ...audio,
       "-t", String(src.duration), "-movflags", "+faststart", output], options);
   }
-  if (src.codec_name === "h264" && src.pix_fmt === "yuv420p") {
+  if (large) {
+    if (!await encodeLarge(input, output, src)) return null;
+  } else if (process.platform !== "darwin") {
+    // Optional Linux nodes can also subscribe to the small lane.
+    const video = lowBitrate ? ["-c:v", "copy"] : ["-vf", scale(width, height),
+      "-c:v", "libx264", "-preset", pool.largePreset, "-pix_fmt", "yuv420p",
+      "-threads", String(pool.largeThreads), "-b:v", kbps + "k", "-fpsmax", "30"];
+    await ffmpeg(input, ["-map", "0:v:0", "-map", "0:a:0?", ...video,
+      "-c:a", "aac", "-b:a", "80k", "-t", String(src.duration), "-movflags", "+faststart", output],
+    ["-threads", "2"], pool.largeEncodeSeconds * 1000);
+  } else if (src.codec_name === "h264" && src.pix_fmt === "yuv420p") {
     await encode(true).catch(() => encode(false));
   } else await encode(false);
   const result = await probe(output);
@@ -118,37 +148,45 @@ async function webp(source, target, size, quality, time = 0) {
   }
 }
 
-export async function prepare(dir, item, request = fetch) {
+export async function prepare(dir, item, request = fetch, lane = item.video ? "small" : "images") {
   const { file, preview, video, url } = item;
   const target = join(dir, file);
   const thumbnail = join(dir, preview);
-  if (await exists(target) && await exists(thumbnail)) return;
+  const large = lane === "large";
   const input = target + ".source";
   const staged = await exists(input);
+  let size = mediaLimits.maxSourceImageMB * MB;
   if (video) {
-    const size = staged ? (await stat(input)).size : await videoSourceSize(url, request);
-    if (size > maxSourceBytes) {
+    size = staged ? (await stat(input)).size : await videoSourceSize(url, request);
+    if ((size >= largeFromBytes) !== large) {
       console.log("original only", file, size);
       return { originalBytes: size };
     }
   }
   if (!staged) {
-    await run("curl", ["-gfsS", "--proto", "=https", "--max-time", "280", "--connect-timeout", "12",
-      "--max-filesize", String(video ? maxSourceBytes : mediaLimits.maxSourceImageMB * MB), "--remove-on-error",
-      "-o", input + ".part", url]);
-    await rename(input + ".part", input);
-    const actual = (await stat(input)).size;
-    if (video && actual > maxSourceBytes) {
-      await rm(input);
-      return { originalBytes: actual };
+    const fs = await statfs(dir);
+    if (fs.bavail * fs.bsize < size + pool.minFreeGB * GB) throw new Error("NAS low on space");
+    const seconds = large ? pool.largeDownloadSeconds : 280;
+    try {
+      await run("curl", ["-gfsS", "--proto", "=https", "--max-time", String(seconds), "--connect-timeout", "12",
+        "--max-filesize", String(size), "--remove-on-error", "-o", input + ".part", url], (seconds + 10) * 1000);
+      if (video && (await stat(input + ".part")).size !== size) throw new Error("Source size changed");
+      await rename(input + ".part", input);
+    } finally {
+      await rm(input + ".part", { force: true });
     }
   }
   const output = target + (video ? ".tmp.mp4" : ".tmp.webp");
   const poster = thumbnail + ".tmp.webp";
-  await acquireEncoder();
   try {
     if (video) {
-      const duration = await transcode(input, output);
+      const duration = await transcode(input, output, large);
+      if (duration === null) {
+        await webp(input, poster, 640, 72);
+        if (!(await stat(poster)).size) throw new Error("Empty poster");
+        await rename(poster, thumbnail);
+        return { previewOnly: true };
+      }
       await webp(output, poster, 640, 72, Math.min(3, duration * 0.2));
     } else {
       await webp(input, output, 1440, 82);
@@ -161,7 +199,6 @@ export async function prepare(dir, item, request = fetch) {
     await rename(poster, thumbnail);
     console.log("prepared", file, (await stat(input)).size, "->", bytes, "+", thumb);
   } finally {
-    releaseEncoder();
     await Promise.all([input, output, poster].map(path => rm(path, { force: true })));
   }
 }

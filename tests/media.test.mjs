@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { mediaKeys, mediaLinks } from "../web/src/lib/media.ts";
 import { hasOnlyPlayLink, isVideoUrl } from "../web/src/lib/ideas.ts";
-import { missing, quota, readCatalog, uniqueMedia, uploadPlan } from "../scripts/media-sync.mjs";
+import { archivePrepared, missing, quota, readCatalog, uniqueMedia, uploadPlan } from "../scripts/media-sync.mjs";
 
 const video = "https://video.twimg.com/amplify_video/2136682062593826816/vid/avc1/1008x1792/DBVmRlbCjIqeHwf9.mp4";
 const image = "https://pbs.twimg.com/media/photo_1.jpg";
@@ -70,6 +73,23 @@ test("20 decimal MB applies only to newly encoded videos and never to existing v
   assert.deepEqual(missing([v], objects), []);
   objects.delete(v.preview);
   assert.deepEqual(uploadPlan(v, 80_000_000, objects), { previewOnly: false, uploads: [v.preview] });
+});
+
+test("prepared files move into the archive subdirectory and stay there", async () => {
+  const root = await mkdtemp(join(tmpdir(), "gameidea-media-"));
+  const staging = join(root, "staging");
+  const archive = join(staging, "archive");
+  try {
+    await mkdir(join(staging, "v1"), { recursive: true });
+    await writeFile(join(staging, "v1/v-1-demo.mp4"), "video");
+    await writeFile(join(staging, "v1/v-1-demo.webp"), "cover");
+    await archivePrepared(["v1/v-1-demo.mp4", "v1/v-1-demo.webp"], staging, archive);
+    assert.equal(await readFile(join(archive, "v1/v-1-demo.mp4"), "utf8"), "video");
+    assert.equal(await readFile(join(archive, "v1/v-1-demo.webp"), "utf8"), "cover");
+    await assert.rejects(readFile(join(staging, "v1/v-1-demo.mp4")), /ENOENT/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
 
 test("catalog handles backfills, duplicate links and aborts on inconsistent pagination", async () => {

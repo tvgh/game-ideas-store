@@ -26,7 +26,9 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 
 ## 媒体和费用
 
-列表只显示视频封面，打开详情后点击「播放演示」才加载 MP4。原始媒体地址保留在详情和 API 中。Mac mini 定时同步 Twitter 视频和图片，两个前端共用 `media.gameidea.net`。在仓库运行 `npm run media:budget` 可以查看已预留容量、当日上传和列目录次数、免费额度估算。详见[费用保护和同步说明](CLOUDFLARE.md#媒体费用和保护)。
+调整存储上限、视频大小或费用提醒，请看[媒体容量与费用操作手册](MEDIA.md)。手册包含调整上限、查看队列、部署 Mac mini 和 N1、增加并发处理机及回退步骤。
+
+列表只显示视频封面，打开详情后点击「播放演示」才加载 MP4。原始媒体地址保留在详情和 API 中。Mac mini 处理图片和小于 100 MB 的视频。N1 处理大于等于 100 MB 的视频，目标文件不超过 19 MB。Mac mini 统一上传，两个前端共用 `media.gameidea.net`。在仓库运行 `npm run media:budget` 可以查看已预留容量、当日上传和列目录次数、免费额度估算。详见[费用保护和同步说明](CLOUDFLARE.md#媒体费用和保护)。
 
 ## 查询
 

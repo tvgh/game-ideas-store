@@ -12,8 +12,12 @@ node="$(command -v node)"
 for binary in ffmpeg ffprobe cwebp; do command -v "$binary" >/dev/null; done
 test -f scripts/media-sync.mjs
 test -f scripts/media-convert.mjs
+test -f scripts/media-queue.mjs
+test -f scripts/media-node.mjs
 test -f web/src/lib/media.ts
 test -f web/src/lib/media-limits.ts
+interval="$("$node" --input-type=module -e 'import {mediaPool} from "./web/src/lib/media-limits.ts"; console.log(mediaPool.macIntervalSeconds)')"
+[[ "$interval" =~ ^[1-9][0-9]*$ ]]
 mkdir -p "$HOME/Library/LaunchAgents"
 tmp="$(mktemp "$root/job.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT
@@ -31,7 +35,7 @@ cat > "$tmp" <<PLIST
     <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
   </dict>
   <key>RunAtLoad</key><true/>
-  <key>StartInterval</key><integer>600</integer>
+  <key>StartInterval</key><integer>$interval</integer>
   <key>ProcessType</key><string>Background</string>
   <key>Nice</key><integer>10</integer>
   <key>StandardOutPath</key><string>$root/sync.log</string>

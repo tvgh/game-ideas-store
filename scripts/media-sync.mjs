@@ -1,6 +1,6 @@
 // Run with Node 24, ffmpeg, ffprobe and cwebp on the Mac mini.
 // The command is opt-in. No upload happens during builds, tests, or API writes.
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -8,11 +8,14 @@ import { pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { openAsBlob } from "node:fs";
 import { mediaKeys } from "../web/src/lib/media.ts";
-import { GB, mediaLimits, maxStorageBytes, maxVideoBytes } from "../web/src/lib/media-limits.ts";
+import { GB, mediaLimits, maxStorageBytes, maxVideoBytes, mediaPool as pool, largeTargetBytes } from "../web/src/lib/media-limits.ts";
 import { prepare, run } from "./media-convert.mjs";
+import { defaultRoot, openQueue, enqueue, expire, scan, drain, retire, readJob, readResult,
+  setPaused, regularSize, policy } from "./media-queue.mjs";
 
 const root = join(homedir(), ".local/share/ke-wan-ji-media");
-const staging = join(root, "staging");
+const staging = defaultRoot;
+const archive = join(staging, "archive");
 const stateFile = join(root, "state.json");
 const config = join(homedir(), ".config/ke-wan-ji/media-upload.env");
 const remote = "https://media.gameidea.net/";
@@ -41,6 +44,19 @@ export function uploadPlan(item, fileSize, objects) {
   const previewOnly = item.video && !objects.get(item.file) && fileSize > maxVideoBytes;
   const keys = previewOnly ? [item.preview] : [item.file, item.preview];
   return { previewOnly, uploads: keys.filter(key => !objects.get(key)) };
+}
+
+export async function archivePrepared(paths, from = staging, to = archive) {
+  for (const path of paths) {
+    await mkdir(join(to, "v1"), { recursive: true });
+    try {
+      await rename(join(from, path), join(to, path));
+    } catch (error) {
+      // Resume a partially archived pair after a crash.
+      if (error.code !== "ENOENT") throw error;
+      await regularSize(to, path);
+    }
+  }
 }
 
 export function quota(used, additional) {
@@ -119,6 +135,36 @@ async function notify(message) {
     .catch(() => {});
 }
 
+// The coordinator is the only process with a catalog and R2 credentials.
+// Match every result against canonical catalog keys, never a path from the queue.
+export async function publishResult(item, dir, objects, reserve, storage, archiveDir = archive) {
+  const work = join(dir, "completed");
+  const result = await readResult(dir);
+  if (result.previewOnly && (!item.video || result.lane !== "large")) throw new Error("Invalid poster-only result");
+  const plan = uploadPlan(item, result.previewOnly ? Infinity : result.bytes, objects);
+  const paths = result.previewOnly ? [item.preview] : [item.file, item.preview];
+  if (result.previewOnly && plan.uploads.includes(item.file)) throw new Error("Missing MP4");
+  let total = 0;
+  for (const path of paths) {
+    let size;
+    try {
+      size = await regularSize(work, path);
+    } catch (error) {
+      if (error.code !== "ENOENT" || plan.uploads.length) throw error;
+      size = await regularSize(archiveDir, path);
+    }
+    if (path === item.file && (size !== result.bytes || (result.lane === "large" && size > largeTargetBytes))) {
+      throw new Error("Invalid result size");
+    }
+    if (plan.uploads.includes(path)) total += size;
+  }
+  if (total && !await reserve(total)) return null;
+  for (const path of plan.uploads) await storage(path, join(work, path), plan.previewOnly);
+  await archivePrepared(paths, work, archiveDir);
+  await retire(dir);
+  return plan;
+}
+
 async function sync({ pilot, prepareOnly, force }) {
   const prev = JSON.parse(await readFile(stateFile, "utf8").catch(error => {
     if (error.code !== "ENOENT") throw error;
@@ -127,14 +173,37 @@ async function sync({ pilot, prepareOnly, force }) {
   const now = Date.now();
   let total;
   let items;
+  let fullScanAfter = now + day;
+  const jobs = await scan(staging);
   if (pilot) {
     items = uniqueMedia((await readFile(pilot, "utf8")).trim().split(/\s+/));
     if (!items.length || items.length > 10) throw new Error("pilot needs 1–10 supported URLs");
   } else {
     ({ total } = await get("/stats"));
     if (!Number.isSafeInteger(total) || total < 1) throw new Error("invalid catalog total");
-    if (!force && (prev.stopped || prev.total === total) && now < prev.checkAfter) return;
-    items = await readCatalog(total);
+    let ready = false;
+    for (const [key, job] of jobs) {
+      if (await expire(job)) {
+        console.warn("expired", key);
+        job.state = "failed";
+      }
+      if (job.state.startsWith("processing-") || job.state === "pending-large") continue;
+      if (!(prev.retries?.[key] > now)) ready = true;
+    }
+    if (!force && prev.policy === policy && now < prev.checkAfter &&
+        (prev.stopped || (prev.total === total && !ready))) return;
+    // Completed remote jobs must wake the uploader even without a new post.
+    // Reuse only previously approved pending URLs until the next full scan.
+    if (!force && prev.policy === policy && prev.total === total && now < prev.fullScanAfter &&
+        Array.isArray(prev.pendingUrls)) {
+      const cached = uniqueMedia(prev.pendingUrls);
+      const known = new Set(cached.map(item => item.file));
+      if ([...jobs.keys()].every(key => known.has(key))) {
+        items = cached;
+        fullScanAfter = prev.fullScanAfter;
+      }
+    }
+    items ??= await readCatalog(total);
   }
   if (prepareOnly) {
     for (const item of items) await prepare(staging, item);
@@ -142,16 +211,33 @@ async function sync({ pilot, prepareOnly, force }) {
   }
   const storage = await storageClient();
   const { objects, bytes, budget, previewOnly } = await inventory(storage);
-  // Explicit local exclusions survive --force, daily scans and new imports.
   const ignored = new Set(prev.ignored ?? []);
-  const originalOnly = { ...prev.originalOnly };
-  const retries = {};
-  const pending = missing(items, objects, previewOnly, ignored).filter(item => {
-    if (originalOnly[item.file]) return false;
-    const when = !pilot && prev.retries?.[item.file];
-    if (when) retries[item.file] = when;
-    return force || !(when > now);
-  });
+  // Reconsider legacy originalOnly entries under the new routing policy.
+  const retries = { ...prev.retries };
+  const pending = missing(items, objects, previewOnly, ignored);
+  const eligible = new Map(items.filter(i => !ignored.has(i.file)).map(i => [i.file, i]));
+  const needed = new Set(pending.map(i => i.file));
+  const attempts = new Map();
+  for (const [file, job] of jobs) {
+    if (job.state.startsWith("processing-") || (pilot && !eligible.has(file))) continue;
+    if (!eligible.has(file) || (!needed.has(file) && job.state !== "completed")) {
+      await retire(job.dir, job.state);
+      delete retries[file];
+      continue;
+    }
+    const meta = await readJob(job.dir);
+    if (job.state === "failed") {
+      if (!retries[file]) retries[file] = now + 1000 * (meta.attempt ? pool.repeatRetrySeconds : pool.retrySeconds);
+      if (!force && retries[file] > now) continue;
+      attempts.set(file, meta.attempt + 1);
+      await retire(job.dir, job.state);
+    } else if (job.state.startsWith("pending-") && meta.policy !== policy) {
+      await retire(job.dir, job.state);
+    }
+  }
+  if (!pilot) for (const key of Object.keys(retries)) {
+    if (!needed.has(key) && !jobs.has(key)) delete retries[key];
+  }
   let used = budget.bytes;
   let warningGB = prev.warningGB ?? 0;
   let stopped = false;
@@ -172,69 +258,82 @@ async function sync({ pilot, prepareOnly, force }) {
   await checkWarning(quota(used, 0).warningGB);
   if (used >= maxStorageBytes && pending.length) stopped = true;
 
-  async function worker() {
-    while (!stopped && failures < 10 && pending.length) {
-      const item = pending.shift();
+  function retry(file, error) {
+    console.error("failed", file, error.message);
+    if (error.message === "Media storage HTTP 429") {
+      cloudLimit = true;
+      stopped = true;
+      return;
+    }
+    retries[file] = Date.now() + (retries[file] ? pool.repeatRetrySeconds : pool.retrySeconds) * 1000;
+    failures++;
+  }
+  async function reserve(size) {
+    const next = quota(used, size);
+    if (stopped || next.stop) {
+      stopped = true;
+      return false;
+    }
+    used += size;
+    await checkWarning(next.warningGB);
+    return true;
+  }
+  const tried = new Set();
+  async function publish(jobs) {
+    for (const [file, job] of jobs) {
+      if (job.state !== "completed" || !eligible.has(file) || tried.has(file) || (!force && retries[file] > now)) continue;
+      if (stopped || failures >= 10) break;
+      tried.add(file);
       try {
-        const prepared = await prepare(staging, item);
-        if (prepared?.originalBytes) {
-          originalOnly[item.file] = prepared.originalBytes;
-          delete retries[item.file];
-          continue;
-        }
-        const paths = [item.file, item.preview];
-        const fileSize = (await stat(join(staging, item.file))).size;
-        const plan = uploadPlan(item, fileSize, objects);
-        const { uploads } = plan;
-        const sizes = await Promise.all(uploads.map(async path => (await stat(join(staging, path))).size));
-        const bytes = sizes.reduce((sum, size) => sum + size, 0);
-        // Reserve both files before either upload. Keep the reservation on uncertain failures.
-        const next = quota(used, bytes);
-        if (stopped || next.stop) {
-          stopped = true;
-          break;
-        }
-        used += bytes;
-        await checkWarning(next.warningGB);
-        for (const path of uploads) {
-          await storage(path, join(staging, path), plan.previewOnly);
-        }
-        if (plan.previewOnly) {
-          coversOnly++;
-          console.log("preview only", item.file, fileSize);
-        }
-        for (const path of paths) await rm(join(staging, path), { force: true });
-        delete retries[item.file];
-        uploaded++;
+        const plan = await publishResult(eligible.get(file), job.dir, objects, reserve, storage);
+        if (!plan) break;
+        if (plan.previewOnly) coversOnly++;
+        delete retries[file];
+        if (plan.uploads.length) uploaded++;
+        needed.delete(file);
       } catch (error) {
-        console.error("failed", item.file, error.message);
-        if (error.message === "Media storage HTTP 429") {
-          cloudLimit = true;
-          stopped = true;
-          return;
-        }
-        // Dead source URLs must not block new files or trigger a download on every poll.
-        retries[item.file] = Date.now() + (retries[item.file] ? day : 3_600_000);
-        failures++;
+        retry(file, error);
       }
     }
   }
-  await Promise.all(Array.from({ length: pending.length > 50 ? 6 : 2 }, worker));
+  // Deliver remote completions before starting another batch of local work.
+  await publish(jobs);
+  if (!stopped) {
+    await setPaused(staging, false);
+    const tasks = pending.filter(i => needed.has(i.file) && (force || !(retries[i.file] > now)));
+    async function dispatch() {
+      while (tasks.length && failures < 10) {
+        const item = tasks.shift();
+        try {
+          if (await enqueue(staging, item, attempts.get(item.file))) delete retries[item.file];
+        } catch (error) {
+          retry(item.file, error);
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: pool.macConcurrency }, dispatch));
+    const result = await drain(staging, "macmini", ["images", "small"], pool.macConcurrency,
+      prepare, pilot ? new Set(eligible.keys()) : undefined);
+    failures += result.failed;
+    await publish(await scan(staging));
+  }
+  if (stopped) await setPaused(staging, true);
   if (stopped && (!prev.stopped || now >= prev.checkAfter)) {
     await notify(cloudLimit
       ? "媒体云端额度触发保护，本轮暂停。请检查当日操作次数和已预留的存储空间。"
       : `R2 媒体上传已暂停，新增文件将超过 ${maxStorageGB} GB。请检查存储用量。`);
   }
-  console.log(new Date().toISOString(), { uploaded, coversOnly, originalOnly: Object.keys(originalOnly).length,
-    failures, stopped, queued: pending.length, reservedBytes: used });
+  console.log(new Date().toISOString(), { uploaded, coversOnly,
+    failures, stopped, queued: (await scan(staging)).size, reservedBytes: used });
   if (!pilot) {
-    let checkAfter = Date.now() + day;
+    let checkAfter = stopped ? Date.now() + day : fullScanAfter;
     if (!stopped) {
-      if (pending.length) checkAfter = Date.now() + 600_000;
+      if (failures >= 10) checkAfter = Date.now() + pool.macIntervalSeconds * 1000;
       for (const when of Object.values(retries)) checkAfter = Math.min(checkAfter, when);
     }
     await writeFile(stateFile + ".tmp", JSON.stringify({
-      total, checkAfter, warningGB, stopped, retries, ignored: [...ignored], originalOnly,
+      total, checkAfter, warningGB, stopped, retries, ignored: [...ignored], policy,
+      fullScanAfter, pendingUrls: items.filter(item => needed.has(item.file)).map(item => item.url),
     }));
     await rename(stateFile + ".tmp", stateFile);
   }
@@ -250,7 +349,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if ((!values.sync && !values.pilot) || (values["prepare-only"] && !values.pilot)) {
     throw new Error("Use --sync or --pilot URL_FILE [--prepare-only]");
   }
-  await mkdir(join(staging, "v1"), { recursive: true });
+  await openQueue(staging);
+  if (values["prepare-only"]) await mkdir(join(staging, "v1"), { recursive: true });
   // An OS-backed lock is released even after a crash or reboot.
   const lock = new DatabaseSync(join(root, "lock.sqlite"));
   try {
