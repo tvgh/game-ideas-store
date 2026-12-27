@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent, type KeyboardEvent } from "react"
 import * as Dialog from "@radix-ui/react-dialog";
 import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
-import { ArrowRight, ArrowUpRight, Check, CodeXml, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, CodeXml, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
 import { fetchIdea, gameLink } from "../lib/game-link";
 import {
   canonModel,
@@ -127,7 +127,14 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
   );
 }
 
-function CopyLink({ postid }: { postid: string }) {
+type ExtraAction = {
+  href: string;
+  label: string;
+  Icon: typeof ArrowUpRight;
+};
+
+function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] }) {
+  const menuId = "idea-actions-" + postid;
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
   const url = new URL(gameLink(postid), window.location.origin).href;
   useEffect(() => {
@@ -135,6 +142,30 @@ function CopyLink({ postid }: { postid: string }) {
     const timer = window.setTimeout(() => setStatus("idle"), 2000);
     return () => window.clearTimeout(timer);
   }, [status]);
+  useEffect(() => {
+    function onKey(event: globalThis.KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const menu = document.getElementById(menuId);
+      if (!menu?.matches(":popover-open")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      menu.hidePopover();
+    }
+    function onPointer(event: PointerEvent) {
+      const menu = document.getElementById(menuId);
+      if (!menu?.matches(":popover-open")) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (menu.contains(target) || (target instanceof Element && target.closest(".key-more"))) return;
+      menu.hidePopover();
+    }
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("pointerdown", onPointer, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("pointerdown", onPointer, true);
+    };
+  }, [menuId]);
 
   async function copy() {
     try {
@@ -145,15 +176,52 @@ function CopyLink({ postid }: { postid: string }) {
     }
   }
 
-  return status === "manual" ? (
-    <label className="w-full text-sm font-bold">
-      请手动复制游戏链接
-      <input className="mt-1 w-full border-2 p-2" readOnly value={url} onFocus={(e) => e.target.select()} />
-    </label>
-  ) : (
-    <button className="key" onClick={copy} aria-live="polite">
-      {status === "copied" ? <><Check size={17} /> 已复制</> : <><Link2 size={17} /> 复制链接</>}
-    </button>
+  function closeMenu() {
+    document.getElementById(menuId)?.hidePopover();
+  }
+
+  return (
+    <>
+      <div className="split-key key">
+        <button type="button" className="key-main" onClick={copy} aria-live="polite">
+          {status === "copied" ? <><Check size={17} /> 已复制</> : <><Link2 size={17} /> 分享</>}
+        </button>
+        {extras.length > 0 && (
+          <>
+            <button
+              type="button"
+              className="key-more"
+              popoverTarget={menuId}
+              aria-label="更多操作"
+              aria-haspopup="menu"
+            >
+              <ChevronDown size={17} aria-hidden="true" />
+            </button>
+            <div id={menuId} popover="auto" role="menu" aria-label="更多操作" className="action-menu">
+              {extras.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  role="menuitem"
+                  className="action-menu-item"
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={closeMenu}
+                >
+                  <Icon size={17} /> {label}
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      {status === "manual" && (
+        <label className="w-full text-sm font-bold">
+          请手动复制游戏链接
+          <input className="mt-1 w-full border-2 p-2" readOnly value={url} onFocus={(e) => e.target.select()} />
+        </label>
+      )}
+    </>
   );
 }
 
@@ -180,6 +248,13 @@ export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIde
   }
   const playOnly = hasOnlyPlayLink(idea);
   const mirror = mediaLinks(idea.media_url);
+  const extras: ExtraAction[] = [
+    idea.post_url ? { href: idea.post_url, label: "原帖", Icon: ArrowUpRight } : null,
+    idea.repo_url ? { href: idea.repo_url, label: "源码", Icon: CodeXml } : null,
+    idea.media_url && !playOnly
+      ? { href: idea.media_url, label: mirror ? "原始媒体" : "打开媒体", Icon: Film }
+      : null,
+  ].filter((item): item is ExtraAction => item !== null);
   const info = [
     ["模型", idea.models.map(canonModel).join("、")],
     ["工具", idea.tools.join("、")],
@@ -210,22 +285,7 @@ export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIde
         {!playOnly && <Media key={idea.media_url} url={idea.media_url} title={idea.title} controls />}
         <div className="flex flex-wrap gap-2.5">
           {idea.play_url && <PlayLink href={idea.play_url} />}
-          <CopyLink postid={idea.postid} />
-          {idea.post_url && (
-            <a className="key" href={idea.post_url} target="_blank" rel="noreferrer">
-              <ArrowUpRight size={17} /> 原帖
-            </a>
-          )}
-          {idea.repo_url && (
-            <a className="key" href={idea.repo_url} target="_blank" rel="noreferrer">
-              <CodeXml size={17} /> 源码
-            </a>
-          )}
-          {idea.media_url && !playOnly && (
-            <a className="key" href={idea.media_url} target="_blank" rel="noreferrer">
-              <Film size={17} /> {mirror ? "原始媒体" : "打开媒体"}
-            </a>
-          )}
+          <CopyLink postid={idea.postid} extras={extras} />
         </div>
         {idea.highlight && <p className="leading-relaxed">{idea.highlight}</p>}
         {idea.llm && <p className="text-sm text-muted">{idea.llm}</p>}
