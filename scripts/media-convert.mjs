@@ -5,6 +5,21 @@ import { rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 
 const execute = promisify(execFile);
+const maxSourceBytes = 100_000_000;
+
+// No request body or range probe. If a source cannot confirm its size, retry
+// the metadata check later rather than starting an unbounded download.
+export async function videoSourceSize(url, request = fetch) {
+  const response = await request(url, {
+    method: "HEAD", redirect: "error", signal: AbortSignal.timeout(15000),
+  });
+  const header = response.headers.get("Content-Length") ?? "";
+  const size = Number(header);
+  if (response.status !== 200 || !/^\d+$/.test(header) || !Number.isSafeInteger(size) || size < 1) {
+    throw new Error("Unconfirmed video source size (HTTP " + response.status + ")");
+  }
+  return size;
+}
 // Keep the hardware encoder bounded even when several source downloads finish together.
 const waiting = [];
 let active = 0;
@@ -102,17 +117,30 @@ async function webp(source, target, size, quality, time = 0) {
   }
 }
 
-export async function prepare(dir, item) {
+export async function prepare(dir, item, request = fetch) {
   const { file, preview, video, url } = item;
   const target = join(dir, file);
   const thumbnail = join(dir, preview);
   if (await exists(target) && await exists(thumbnail)) return;
   const input = target + ".source";
-  if (!await exists(input)) {
+  const staged = await exists(input);
+  if (video) {
+    const size = staged ? (await stat(input)).size : await videoSourceSize(url, request);
+    if (size > maxSourceBytes) {
+      console.log("original only", file, size);
+      return { originalBytes: size };
+    }
+  }
+  if (!staged) {
     await run("curl", ["-gfsS", "--proto", "=https", "--max-time", "280", "--connect-timeout", "12",
-      "--max-filesize", video ? "512000000" : "24000000", "--remove-on-error",
+      "--max-filesize", video ? String(maxSourceBytes) : "24000000", "--remove-on-error",
       "-o", input + ".part", url]);
     await rename(input + ".part", input);
+    const actual = (await stat(input)).size;
+    if (video && actual > maxSourceBytes) {
+      await rm(input);
+      return { originalBytes: actual };
+    }
   }
   const output = target + (video ? ".tmp.mp4" : ".tmp.webp");
   const poster = thumbnail + ".tmp.webp";

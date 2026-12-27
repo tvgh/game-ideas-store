@@ -177,7 +177,7 @@ export function IdeaDetail({ idea }: { idea: Idea }) {
 }
 
 function Media({ url, title, controls = false }: { url: string | null; title: string; controls?: boolean }) {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const mirror = mediaLinks(url);
@@ -187,7 +187,7 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
   const frame = "relative block aspect-video w-full overflow-hidden border-2 shadow-key";
   // Inspect the cover only in the dialog. Listing cards never issue extra requests.
   const inspect = controls && video ? mirror?.preview : undefined;
-  const [availability, setAvailability] = useState<"checking" | "cover" | "play">(
+  const [availability, setAvailability] = useState<"checking" | "cover" | "play" | "original">(
     inspect ? "checking" : "play",
   );
   useEffect(() => {
@@ -197,7 +197,9 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
     let active = true;
     fetch(inspect, { method: "HEAD", signal: controller.signal, referrerPolicy: "no-referrer" })
       .then(res => {
-        if (active) setAvailability(res.headers.get("X-Preview-Only") === "1" ? "cover" : "play");
+        if (!active) return;
+        if (res.status === 404) setAvailability("original");
+        else setAvailability(res.headers.get("X-Preview-Only") === "1" ? "cover" : "play");
       })
       .catch(() => {
         // Older cached posters might have no CORS headers. Keep their videos accessible.
@@ -226,8 +228,8 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
   if (playing) {
     return (
       <video
-        src={mirror?.file ?? url}
-        poster={imageFailed ? undefined : mirror?.preview}
+        src={playing}
+        poster={imageFailed || playing === url ? undefined : mirror?.preview}
         aria-label={title}
         controls
         autoPlay
@@ -238,9 +240,12 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
     );
   }
 
+  const original = availability === "original" || (availability === "play" && imageFailed && !!mirror && !!video);
+  const canPlay = video && (availability === "play" || original);
+  const label = original ? "播放原始视频" : "播放演示";
   const cover = (
     <>
-      {preview && !(video && imageFailed) && (
+      {preview && !original && !(video && imageFailed) && (
         <img
           referrerPolicy="no-referrer"
           loading={controls ? "eager" : "lazy"}
@@ -258,17 +263,19 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
           视频超过 {maxVideoBytes / 1e6} MB，本站仅展示封面。可通过下方原始媒体查看。
         </span>
       )}
-      {video && availability === "play" && (
-        <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      {canPlay && (
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2" aria-hidden="true">
           <span className="key bg-accent group-hover:bg-white">
-            <Play size={18} fill="currentColor" /> {controls ? "播放演示" : "视频演示"}
+            <Play size={18} fill="currentColor" /> {controls ? label : original ? "原始视频" : "视频演示"}
           </span>
+          {controls && original && <span className="text-sm text-muted">将直连原站，部分网络可能无法播放</span>}
         </span>
       )}
     </>
   );
-  return video && controls && availability === "play" ? (
-    <button type="button" className={"group bg-paper " + frame} aria-label="播放演示" onClick={() => setPlaying(true)}>
+  return controls && canPlay ? (
+    <button type="button" className={"group bg-paper " + frame} aria-label={label}
+      onClick={() => setPlaying(original ? url : mirror?.file ?? url)}>
       {cover}
     </button>
   ) : (

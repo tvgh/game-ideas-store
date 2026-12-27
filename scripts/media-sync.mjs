@@ -139,8 +139,10 @@ async function sync({ pilot, prepareOnly, force }) {
   const { objects, bytes, budget, previewOnly } = await inventory(storage);
   // Explicit local exclusions survive --force, daily scans and new imports.
   const ignored = new Set(prev.ignored ?? []);
+  const originalOnly = { ...prev.originalOnly };
   const retries = {};
   const pending = missing(items, objects, previewOnly, ignored).filter(item => {
+    if (originalOnly[item.file]) return false;
     const when = !pilot && prev.retries?.[item.file];
     if (when) retries[item.file] = when;
     return force || !(when > now);
@@ -160,7 +162,12 @@ async function sync({ pilot, prepareOnly, force }) {
     while (!stopped && failures < 10 && pending.length) {
       const item = pending.shift();
       try {
-        await prepare(staging, item);
+        const prepared = await prepare(staging, item);
+        if (prepared?.originalBytes) {
+          originalOnly[item.file] = prepared.originalBytes;
+          delete retries[item.file];
+          continue;
+        }
         const paths = [item.file, item.preview];
         const fileSize = (await stat(join(staging, item.file))).size;
         const plan = uploadPlan(item, fileSize, objects);
@@ -206,14 +213,17 @@ async function sync({ pilot, prepareOnly, force }) {
       ? "媒体云端额度触发保护，本轮暂停。请检查当日操作次数和已预留的存储空间。"
       : "R2 媒体上传已暂停，新增文件将超过 9 GB。请检查存储用量。");
   }
-  console.log(new Date().toISOString(), { uploaded, coversOnly, failures, stopped, queued: pending.length, reservedBytes: used });
+  console.log(new Date().toISOString(), { uploaded, coversOnly, originalOnly: Object.keys(originalOnly).length,
+    failures, stopped, queued: pending.length, reservedBytes: used });
   if (!pilot) {
     let checkAfter = Date.now() + day;
     if (!stopped) {
       if (pending.length) checkAfter = Date.now() + 600_000;
       for (const when of Object.values(retries)) checkAfter = Math.min(checkAfter, when);
     }
-    await writeFile(stateFile + ".tmp", JSON.stringify({ total, checkAfter, warned, stopped, retries, ignored: [...ignored] }));
+    await writeFile(stateFile + ".tmp", JSON.stringify({
+      total, checkAfter, warned, stopped, retries, ignored: [...ignored], originalOnly,
+    }));
     await rename(stateFile + ".tmp", stateFile);
   }
   if (failures || stopped) process.exitCode = 1;

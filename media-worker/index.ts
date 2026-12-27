@@ -63,7 +63,14 @@ export default {
       const object = request.method === "HEAD"
         ? await env.MEDIA.head(key)
         : await env.MEDIA.get(key, range ? { range: request.headers } : {});
-      if (!object) return empty(404);
+      if (!object) {
+        const missing = empty(404);
+        // A missing public video poster tells the dialog to use the original URL.
+        if (key.startsWith("v1/v-") && key.endsWith(".webp")) {
+          missing.headers.set("Access-Control-Allow-Origin", "*");
+        }
+        return missing;
+      }
       const headers = new Headers({
         "Content-Type": key.endsWith(".mp4") ? "video/mp4" : "image/webp",
         "Content-Length": String(object.size),
