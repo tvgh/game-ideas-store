@@ -1,6 +1,340 @@
 {
   "ideas": [
     {
+      "postid": 2136990964694782423,
+      "title": "用 Astra 6.3 在不到24小时内做出的可玩游戏",
+      "who": "@OfficialSSFresh",
+      "llm": "父亲挑战他在不到24小时内用 Astra 6.3 做一款游戏",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说父亲挑战他在不到24小时内用 Astra 6.3 做游戏，并表示拖住他的是5小时额度限制。",
+      "hype_note": null,
+      "post_url": "https://x.com/OfficialSSFresh/status/2136990964694782423",
+      "play_url": "https://deadstockgame.dev",
+      "media_url": "https://pbs.twimg.com/media/Hagd3AhawAAkSne.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-27T01:02:04.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136988537237151915,
+      "title": "TIMBERLINE：奖杯狩猎游戏",
+      "who": "@BigAL1486",
+      "llm": "随着 Claude Opus 5.6 发布，作者想看看它能否为自己做一款狩猎游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js",
+        "WebGL2",
+        "Blender",
+        "Web Audio"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "帖子写明有6个关卡、46次狩猎、23种动物、10把枪和一把复合弓，并用 Three.js + WebGL2 与自定义 GLSL 着色器绘制世界、毛发和光照。",
+      "hype_note": null,
+      "post_url": "https://x.com/BigAL1486/status/2136988537237151915",
+      "play_url": "https://bigal1486.github.io/timberline/",
+      "media_url": "https://video.twimg.com/amplify_video/2136987009302560768/vid/avc1/1080x1920/Ip4Od8TSyvYjfjPA.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T00:52:25.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136984892231856530,
+      "title": "1像素的偏差，你能看出来吗？",
+      "who": "@satoBMdesing",
+      "llm": "用 Claude Opus 5.6 做的游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者自称在10题中答对8题，并能看出3px的偏差，玩法是判断画面里的像素错位。",
+      "hype_note": null,
+      "post_url": "https://x.com/satoBMdesing/status/2136984892231856530",
+      "play_url": "https://px-eye.matodesign.workers.dev/",
+      "media_url": "https://px-eye.matodesign.workers.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-27T00:37:56.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136968544818458657,
+      "title": "VbRally 5.6：可在浏览器中运行的拉力赛游戏",
+      "who": "@zegaston",
+      "llm": "用 Claude Opus 5.6 和 three.js 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可选雨天、晴天或夜晚，车型包括 R5 Turbo、Delta 和 Impreza，赛道是狭窄的意大利街道。",
+      "hype_note": null,
+      "post_url": "https://x.com/zegaston/status/2136968544818458657",
+      "play_url": "https://rally.vbarcade.fr/?lang=en",
+      "media_url": "https://video.twimg.com/amplify_video/2136968382985461760/vid/avc1/1280x720/_YbRFr7HOL1ii-pK.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T23:32:58.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136962939441815623,
+      "title": "Marea：沿海城市开放世界驾驶游戏",
+      "who": "@felixtang4v",
+      "llm": "代码由 Claude Opus 5.6 根据简短提示写出",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js",
+        "WebGL 2"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "这是一款设在沿海城市的开放世界驾驶游戏，使用 three.js 和 WebGL 2，代码由 Claude Opus 5.6 根据短提示写成。",
+      "hype_note": null,
+      "post_url": "https://x.com/felixtang4v/status/2136962939441815623",
+      "play_url": "https://stubhall.com/g/marea/",
+      "media_url": "https://pbs.twimg.com/media/HagEdq5bIAAF4P5.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T23:10:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136952921887834175,
+      "title": "Hill Raisers：按1:1还原旧金山的开放世界越野摩托游戏",
+      "who": "@MilesPember",
+      "llm": "用 Astra 6.3 制作，并用 Mercator 制作语音和音效",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Mercator"
+      ],
+      "platform": "desktop",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在 Hooligan Mode 中可以在金门大桥上翘头、在 Market Street 转圈，并甩掉警察；作者感谢 @asadbek 开源了 Ride Around SF。",
+      "hype_note": null,
+      "post_url": "https://x.com/MilesPember/status/2136952921887834175",
+      "play_url": "https://hillraisers.milespember.com",
+      "media_url": "https://video.twimg.com/amplify_video/2136952612494954496/vid/avc1/1920x1080/8WJJRCdhKHQG-MJs.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T22:30:53.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136952053578477651,
+      "title": "用 Devin、Opus 5.6 和 Astra 做的浏览器游戏",
+      "who": "@Fanfulladev",
+      "llm": "用 Devin 搭配 Opus 5.6 和 Astra 制作的趣味项目",
+      "models": [
+        "Opus 5.6",
+        "Astra"
+      ],
+      "tools": [
+        "Devin"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说这款浏览器游戏上线后的前12小时有563人游玩，并称它能在配置很低的电脑上完全于浏览器中运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/Fanfulladev/status/2136952053578477651",
+      "play_url": "https://Helike.io",
+      "media_url": "https://pbs.twimg.com/media/Haf6gkoWMAA4Ft_.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-26T22:27:26.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136947739225391347,
+      "title": "用瑞士真实地形数据做的浏览器翼装飞行游戏",
+      "who": "@thriveweb",
+      "llm": "Claude Opus 5.6 + three.js + 真实瑞士地形数据",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从2207米的山峰跳下，飞过峡谷、做桶滚，并要及时打开降落伞；帖子说没有游戏引擎、无需安装，手机也能玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/thriveweb/status/2136947739225391347",
+      "play_url": "https://wingsuit.thrivedigital.studio",
+      "media_url": "https://wingsuit.thrivedigital.studio",
+      "repo_url": null,
+      "posted_at": "2026-12-26T22:10:18.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136939527520350404,
+      "title": "Attack of the Toads：免费的3D浏览器游戏",
+      "who": "@leds74",
+      "llm": "用 Claude Code 制作",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "武装蟾蜍入侵葡萄牙村庄抢酒和香肠，Manuel 用软木塞、酒桶和 Nuclear Fart 反击；帖子注明仅限电脑。",
+      "hype_note": null,
+      "post_url": "https://x.com/leds74/status/2136939527520350404",
+      "play_url": "https://ataque-dos-sapos.vercel.app/?lang=en",
+      "media_url": "https://video.twimg.com/amplify_video/2136939169381326848/vid/avc1/1920x1080/mjIViVclOj1cNRhu.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T21:37:40.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136934086082257165,
+      "title": "Claude Opus 5.6 做出的第一人称武士游戏",
+      "who": "@Haruk9an",
+      "llm": "给 Claude Opus 5.6 一把武士刀之后，它做出了完整的第一人称武士游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "包含实时切割物理、子弹时间、射箭和刀剑对决，全部在浏览器中进行。",
+      "hype_note": null,
+      "post_url": "https://x.com/Haruk9an/status/2136934086082257165",
+      "play_url": "https://blade-lab.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2136932230333157376/vid/avc1/2560x1440/_WcvETzj3CofVZQi.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T21:16:03.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136918323225120867,
+      "title": "保时捷911 GT3与126公里长路的驾驶游戏",
+      "who": "@bentdoai",
+      "llm": "作者让 GPT Astra 6.3 做一款以保时捷911 GT3和126公里长路为特色的驾驶游戏",
+      "models": [
+        "GPT Astra 6.3"
+      ],
+      "tools": [
+        "threejs"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "包含夜间驾驶、雨天和自选音乐，作者估计以100公里时速开完约需1小时15分钟，并用 threejs 构建。",
+      "hype_note": null,
+      "post_url": "https://x.com/bentdoai/status/2136918323225120867",
+      "play_url": "https://bentdoai.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2136903759380856832/vid/avc1/1920x1080/sAvwK6-_csIjp7nW.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T20:13:24.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136903221977198864,
+      "title": "用 GPT-6.3 Astra Ultra 从零制作的 MOBA",
+      "who": "@givros",
+      "llm": "作者给了 Dot 24小时，用 Codex 中的 GPT-6.3 Astra Ultra 从零做一款 MOBA，之后又花了8小时打磨",
+      "models": [
+        "GPT-6.3 Astra Ultra"
+      ],
+      "tools": [
+        "Codex",
+        "Blender",
+        "Three.js",
+        "WebGPU"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "受 Deadlock 和英雄联盟启发，有3条兵线、18座塔、3名可玩英雄、10个野区营地、一个争夺首领，以及对抗AI的3v3对局。",
+      "hype_note": null,
+      "post_url": "https://x.com/givros/status/2136903221977198864",
+      "play_url": "https://givros-studio.fr/aetherfall-the-twin-citadels/",
+      "media_url": "https://video.twimg.com/amplify_video/2136902871148818432/vid/avc1/1920x1080/iKzqAa7LkcplpeTa.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T19:13:24.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136886544296464766,
+      "title": "一条山路、8台JDM传奇车的漂移游戏",
+      "who": "@Buraclaude",
+      "llm": "用 Claude Opus 5.6 和 three.js 做了这款漂移游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "设定是一条山路、8台JDM传奇车、零抓地力，免费并直接在浏览器中运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/Buraclaude/status/2136886544296464766",
+      "play_url": "https://kiraz-gecidi.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136886418601627649/vid/avc1/1280x720/DLuPNkngUopaOUSw.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-26T18:07:08.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
+      "postid": 2136823076650426507,
+      "title": "Lantern Wake：60秒收集灯笼、最后放出纸鹤的游戏",
+      "who": "@sunnariwakaru1",
+      "llm": "Lantern Wake · Made with GPT-6.3 Astra",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "长按纸船会变成折纸鹤；60秒内收集的灯笼数量决定最后飞起的鹤，目标是放出全部72只鹤。",
+      "hype_note": null,
+      "post_url": "https://x.com/sunnariwakaru1/status/2136823076650426507",
+      "play_url": "https://syunkuro123.github.io/lantern-wake/",
+      "media_url": "https://video.twimg.com/amplify_video/2136822919800201216/vid/avc1/1920x1080/X5mai0uKXALmPcNS.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-26T13:54:56.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T01:09:52.362Z"
+    },
+    {
       "postid": 2136808225098076208,
       "title": "One Note Ahead：青铜敲钟人自学演奏的浏览器游戏",
       "who": "@rintocco_games",
@@ -51742,7 +52076,7 @@
       "_generated_at": "2026-12-27T01:07:05Z"
     }
   ],
-  "last_generated_at": "2026-12-27T01:07:05Z",
-  "last_updated": "2026-12-27T01:07:21.395732+00:00",
-  "total_count": 2342
+  "last_generated_at": "2026-12-27T01:09:52.362Z",
+  "last_updated": "2026-12-27T01:09:58.954816+00:00",
+  "total_count": 2356
 }
