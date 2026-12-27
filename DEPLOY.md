@@ -119,7 +119,7 @@ gh run view "$run" -R "$repo" --json headSha,conclusion,url
 
 
 ### 存储方式
-原有 Web Service 的本地文件可能在重启或重新部署后丢失。旧服务通过 GitHub 将数据提交到仓库的 `ideas.json`。写入 `main` 也可能触发双平台 CI，但不会将 JSON 导入 D1。
+原有 Web Service 的本地文件可能在重启或重新部署后丢失。旧服务通过 GitHub 保存数据：第一个分片是 `ideas.json`，写满前切换到 `ideas-0002.json`、`ideas-0003.json`。超过 1 MB 的分片通过 Git blob 接口读取。仅更新这些数据文件的提交不会触发双平台 CI，也不会发布 Cloudflare Worker 或 Render 静态站 `ke-wan-ji`，并且不会将 JSON 导入 D1。代码、文档和工作流变更仍会发布这两个入口。
 
 ### 旧服务配置
 
@@ -134,6 +134,6 @@ gh run view "$run" -R "$repo" --json headSha,conclusion,url
    | GITHUB_PATH      | ideas.json                     |
    | GITHUB_BRANCH    | main                           |
 
-旧服务凭据仅需该仓库的 Contents 读写权限。原有读取和缓存逻辑见 [ideas_store.py](ideas_store.py)。
+旧服务凭据仅需该仓库的 Contents 读写权限。读取、分片和缓存逻辑见 [ideas_store.py](ideas_store.py)。
 
 </details>

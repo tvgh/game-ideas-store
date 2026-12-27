@@ -7,6 +7,7 @@
 - 以 [.github/workflows/ci.yml](.github/workflows/ci.yml) 为准。检查目标 SHA 的运行结果，并验证主域名、Worker 域名和 Render 首页版本及读取接口。报告提交、运行链接和验收结果。
 - `npm run deploy` 只更新 Cloudflare。日常双平台发布无需手动部署、执行远程迁移、上传写入密钥或重建服务。涉及迁移或 `render.yaml` 变更时，遵循部署文档中的额外步骤。
 - 保留旧 Render 服务 `game-ideas-store` 给旧调用方。不要把它的 `ideas.json` 当作生产 D1，也不要向 Render 静态站发送写入密钥。
+- 旧服务只更新 `ideas.json` 或 `ideas-*.json` 的提交不触发双平台 CI，也不会发布 Cloudflare Worker 或 Render 静态站 `ke-wan-ji`。代码、文档和工作流变更仍按上面的流程同时发布这两个入口。
 
 ## 查导入日志
 

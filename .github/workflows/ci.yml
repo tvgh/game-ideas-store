@@ -1,5 +1,14 @@
 name: CI
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - ideas.json
+      - ideas-*.json
+  pull_request:
+    paths-ignore:
+      - ideas.json
+      - ideas-*.json
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
