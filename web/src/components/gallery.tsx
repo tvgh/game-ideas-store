@@ -28,6 +28,7 @@ export function Gallery() {
   const ideaTrigger = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
+  const loadMore = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     setQuery(filters.q ?? "");
   }, [filters.q]);
@@ -74,6 +75,20 @@ export function Gallery() {
   const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
   const refreshing = catalog.isFetching;
   const error = catalog.error?.message;
+  const { hasNextPage, isFetching, isFetchingNextPage, isPlaceholderData, fetchNextPage } = catalog;
+  // Keep the sentinel in view after each page so short screens continue loading.
+  useEffect(() => {
+    const node = loadMore.current;
+    if (!node || !hasNextPage || isFetching || isPlaceholderData || error) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage();
+      },
+      { rootMargin: "480px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
   const filterProps = { filters, facets: first?.facets, update };
   const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
   const showAll = !filters.q && !hasFilters(filters);
@@ -100,9 +115,9 @@ export function Gallery() {
     <main className="min-h-screen pb-16">
       <header className="border-b-4 bg-coral pb-6 md:pb-7">
         <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-6" aria-label="游戏导航">
-          <a href="/" className="key gap-2 px-3 text-xl font-black max-[23rem]:px-2">
+          <a href="/" className="key gap-2 px-2 text-xl font-black max-[22.5rem]:text-sm sm:px-3">
             <img src="/favicon.svg" width="32" height="25" alt="" />
-            游戏点子
+            <span lang="en">gameidea.net</span>
           </a>
           <div className="flex items-center gap-2">
             <button
@@ -279,16 +294,16 @@ export function Gallery() {
           </div>
         )}
 
-        {catalog.hasNextPage && (
-          <div className="mt-10 text-center">
-            <button
-              className="key min-h-12 px-8 text-base"
-              disabled={refreshing}
-              onClick={() => void catalog.fetchNextPage()}
-            >
-              {catalog.isFetchingNextPage ? "加载中…" : "加载更多"}
-              <ArrowDown size={18} />
-            </button>
+        {hasNextPage && (
+          <div ref={loadMore} className="mt-10 min-h-12 text-center" role="status">
+            {isFetchingNextPage ? (
+              <p className="text-sm font-semibold text-muted">正在加载更多游戏…</p>
+            ) : error ? (
+              <button className="key min-h-12 px-8 text-base" onClick={() => void fetchNextPage()}>
+                再试一次
+                <ArrowDown size={18} />
+              </button>
+            ) : null}
           </div>
         )}
         {error && filtered.length > 0 && (

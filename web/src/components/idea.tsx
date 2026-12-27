@@ -265,7 +265,14 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
         </span>
       )}
       {canPlay && (
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2" aria-hidden="true">
+        <span
+          className={
+            controls
+              ? "absolute inset-0 flex flex-col items-center justify-center gap-2"
+              : "absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+          }
+          aria-hidden="true"
+        >
           <span className="key bg-accent group-hover:bg-white">
             <Play size={18} fill="currentColor" /> {controls ? label : original ? "原始视频" : "视频演示"}
           </span>
