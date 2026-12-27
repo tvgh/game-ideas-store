@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { mediaKeys, mediaLinks } from "../web/src/lib/media.ts";
 import { hasOnlyPlayLink, isVideoUrl } from "../web/src/lib/ideas.ts";
-import { missing, quota, readCatalog, uniqueMedia } from "../scripts/media-sync.mjs";
+import { missing, quota, readCatalog, uniqueMedia, uploadPlan } from "../scripts/media-sync.mjs";
 
 const video = "https://video.twimg.com/amplify_video/2136682062593826816/vid/avc1/1008x1792/DBVmRlbCjIqeHwf9.mp4";
 const image = "https://pbs.twimg.com/media/photo_1.jpg";
@@ -52,6 +52,22 @@ test("the storage check reserves the complete batch before uploading", () => {
   assert.equal(quota(7_999_999_999, 1), "warn");
   assert.equal(quota(8_999_999_999, 1), "warn");
   assert.equal(quota(8_999_999_999, 2), "stop");
+});
+
+test("20 decimal MB applies only to newly encoded videos and never to existing videos", () => {
+  const [v, pic] = uniqueMedia([video, image]);
+  const objects = new Map();
+  assert.deepEqual(uploadPlan(v, 20_000_000, objects), { previewOnly: false, uploads: [v.file, v.preview] });
+  assert.deepEqual(uploadPlan(v, 20_000_001, objects), { previewOnly: true, uploads: [v.preview] });
+  assert.deepEqual(uploadPlan(pic, 20_000_001, objects).uploads, [pic.file, pic.preview]);
+  objects.set(v.preview, 1024);
+  assert.deepEqual(missing([v], objects), [v]); // Incomplete normal uploads must be repaired.
+  assert.deepEqual(missing([v], objects, new Set([v.preview])), []);
+  assert.deepEqual(missing([v], objects, new Set(), new Set([v.file])), []);
+  objects.set(v.file, 80_000_000);
+  assert.deepEqual(missing([v], objects), []);
+  objects.delete(v.preview);
+  assert.deepEqual(uploadPlan(v, 80_000_000, objects), { previewOnly: false, uploads: [v.preview] });
 });
 
 test("catalog handles backfills, duplicate links and aborts on inconsistent pagination", async () => {

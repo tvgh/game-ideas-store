@@ -95,13 +95,58 @@ test("a full R2 object with an implicit range is cached as 200, explicit ranges 
 test("inventory paginates, accounts for partial uploads, and rejects unbudgeted bytes", async () => {
   const pages = [
     { objects: [["first", 20]], cursor: "a+b", budget: { bytes: 100 } },
-    { objects: [["second", 50]], cursor: null, budget: { bytes: 100 } },
+    { objects: [["second", 50]], previewOnly: ["second"], cursor: null, budget: { bytes: 100 } },
   ];
   const data = await inventory(async path => pages[Number(path === "sync?cursor=a%2Bb")]);
   assert.equal(data.objects.size, 2);
+  assert.deepEqual([...data.previewOnly], ["second"]);
   assert.equal(data.bytes, 70);
   assert.equal(data.budget.bytes, 100);
   await assert.rejects(inventory(async () => ({ objects: [["a", 1]], budget: { bytes: 0 } })), /budget/);
+});
+
+test("the edge rejects oversized writes before charging and persists a cover-only marker", async t => {
+  if (!crypto.subtle.timingSafeEqual) {
+    crypto.subtle.timingSafeEqual = timingSafeEqual;
+    t.after(() => delete crypto.subtle.timingSafeEqual);
+  }
+  let charged = 0;
+  let saved;
+  const env = {
+    MEDIA_SYNC_TOKEN: "test",
+    MEDIA: {
+      put(key, body, options) {
+        saved = { key, size: 3, customMetadata: options.customMetadata, httpEtag: '"cover"' };
+        return saved;
+      },
+      list(options) {
+        assert.deepEqual(options.include, ["customMetadata"]);
+        return { objects: [saved], truncated: false };
+      },
+      head: () => saved,
+    },
+    BUDGET: { prepare: () => ({ bind: size => ({ first() { charged += size; return { bytes: charged }; } }) }) },
+  };
+  const headers = { Authorization: "Bearer test" };
+  const write = (target, size, extra = {}) => worker.fetch(new Request(target, { method: "PUT", body: "abc",
+    headers: { ...headers, "Content-Length": String(size), ...extra } }), env);
+  assert.equal((await write(url, 20_000_001)).status, 413);
+  assert.equal(charged, 0);
+  assert.equal(saved, undefined);
+  const cover = url.replace(".mp4", ".webp");
+  assert.equal((await write(cover, 3, { "X-Preview-Only": "1" })).status, 200);
+  const head = await worker.fetch(new Request(cover, { method: "HEAD" }), env);
+  assert.equal(head.headers.get("X-Preview-Only"), "1");
+  assert.equal(head.headers.get("Access-Control-Expose-Headers"), "X-Preview-Only");
+  assert.equal(head.headers.get("Access-Control-Allow-Origin"), "*");
+  const listed = await worker.fetch(new Request("https://media.gameidea.net/sync", { headers }), env);
+  assert.deepEqual((await listed.json()).previewOnly, ["v1/v-123-AB_CD.webp"]);
+  assert.equal(charged, 3);
+  const legacy = await worker.fetch(new Request(url, { method: "HEAD" }), {
+    MEDIA: { head: () => ({ size: 81_000_000, httpEtag: '"legacy"' }) },
+  });
+  assert.equal(legacy.status, 200);
+  assert.equal(legacy.headers.get("Content-Length"), "81000000");
 });
 
 test("pricing rounds each excess billing unit up independently", async () => {

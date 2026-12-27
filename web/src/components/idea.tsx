@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { format, parseISO } from "date-fns";
 import { ArrowRight, ArrowUpRight, CodeXml, Film, Gamepad2, ImageOff, Play, X } from "lucide-react";
@@ -12,7 +12,7 @@ import {
   PLATFORM_LABEL,
   type Idea,
 } from "../lib/ideas";
-import { mediaLinks } from "../lib/media";
+import { maxVideoBytes, mediaLinks } from "../lib/media";
 
 function when(iso: string | null | undefined, dateOnly = false): string {
   if (!iso) return "";
@@ -185,6 +185,31 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
   const image = controls ? mirror?.file : mirror?.preview;
   const preview = video ? mirror?.preview : imageFailed ? url : image ?? url;
   const frame = "relative block aspect-video w-full overflow-hidden border-2 shadow-key";
+  // Inspect the cover only in the dialog. Listing cards never issue extra requests.
+  const inspect = controls && video ? mirror?.preview : undefined;
+  const [availability, setAvailability] = useState<"checking" | "cover" | "play">(
+    inspect ? "checking" : "play",
+  );
+  useEffect(() => {
+    if (!inspect) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 3000);
+    let active = true;
+    fetch(inspect, { method: "HEAD", signal: controller.signal, referrerPolicy: "no-referrer" })
+      .then(res => {
+        if (active) setAvailability(res.headers.get("X-Preview-Only") === "1" ? "cover" : "play");
+      })
+      .catch(() => {
+        // Older cached posters might have no CORS headers. Keep their videos accessible.
+        if (active) setAvailability("play");
+      })
+      .finally(() => window.clearTimeout(timer));
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [inspect]);
 
   if (!url || failed) {
     return (
@@ -228,7 +253,12 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
           }}
         />
       )}
-      {video && (
+      {video && availability === "cover" && (
+        <span className="absolute inset-x-0 bottom-0 bg-black/80 p-2 text-center text-sm text-white">
+          视频超过 {maxVideoBytes / 1e6} MB，本站仅展示封面。可通过下方原始媒体查看。
+        </span>
+      )}
+      {video && availability === "play" && (
         <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <span className="key bg-accent group-hover:bg-white">
             <Play size={18} fill="currentColor" /> {controls ? "播放演示" : "视频演示"}
@@ -237,7 +267,7 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
       )}
     </>
   );
-  return video && controls ? (
+  return video && controls && availability === "play" ? (
     <button type="button" className={"group bg-paper " + frame} aria-label="播放演示" onClick={() => setPlaying(true)}>
       {cover}
     </button>

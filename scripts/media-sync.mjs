@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { openAsBlob } from "node:fs";
-import { mediaKeys } from "../web/src/lib/media.ts";
+import { mediaKeys, maxVideoBytes } from "../web/src/lib/media.ts";
 import { prepare, run } from "./media-convert.mjs";
 
 const root = join(homedir(), ".local/share/ke-wan-ji-media");
@@ -31,8 +31,15 @@ export function uniqueMedia(urls) {
   return [...items.values()];
 }
 
-export function missing(items, objects) {
-  return items.filter(item => !objects.get(item.file) || !objects.get(item.preview));
+export function missing(items, objects, previewOnly = new Set(), ignored = new Set()) {
+  return items.filter(item => !ignored.has(item.file) &&
+    (!objects.get(item.preview) || (!objects.get(item.file) && !(item.video && previewOnly.has(item.preview)))));
+}
+
+export function uploadPlan(item, fileSize, objects) {
+  const previewOnly = item.video && !objects.get(item.file) && fileSize > maxVideoBytes;
+  const keys = previewOnly ? [item.preview] : [item.file, item.preview];
+  return { previewOnly, uploads: keys.filter(key => !objects.get(key)) };
 }
 
 export function quota(used, additional) {
@@ -70,11 +77,11 @@ async function storageClient() {
   if ((await stat(config)).mode & 0o077) throw new Error("Upload credentials must be private");
   const token = /^MEDIA_SYNC_TOKEN=([a-f0-9]{64})$/.exec((await readFile(config, "utf8")).trim())?.[1];
   if (!token) throw new Error("Invalid media upload configuration");
-  return async function storage(path, file) {
+  return async function storage(path, file, previewOnly = false) {
     const body = file ? await openAsBlob(file) : undefined;
     const response = await fetch(remote + path, {
       method: body ? "PUT" : "GET", body, redirect: "error",
-      headers: { Authorization: "Bearer " + token },
+      headers: { Authorization: "Bearer " + token, ...(previewOnly ? { "X-Preview-Only": "1" } : {}) },
       signal: AbortSignal.timeout(180_000),
     });
     if (!response.ok) throw new Error("Media storage HTTP " + response.status);
@@ -86,17 +93,19 @@ async function storageClient() {
 
 export async function inventory(storage) {
   const objects = new Map();
+  const previewOnly = new Set();
   let cursor = null;
   let budget;
   do {
     const page = await storage("sync" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : ""));
     for (const [key, size] of page.objects) objects.set(key, size);
+    for (const key of page.previewOnly ?? []) previewOnly.add(key);
     budget = page.budget;
     cursor = page.cursor;
   } while (cursor);
   const bytes = [...objects.values()].reduce((sum, size) => sum + size, 0);
   if (!Number.isSafeInteger(budget.bytes) || bytes > budget.bytes) throw new Error("Check remote budget");
-  return { objects, bytes, budget };
+  return { objects, bytes, budget, previewOnly };
 }
 
 async function notify(message) {
@@ -127,9 +136,11 @@ async function sync({ pilot, prepareOnly, force }) {
     return;
   }
   const storage = await storageClient();
-  const { objects, bytes, budget } = await inventory(storage);
+  const { objects, bytes, budget, previewOnly } = await inventory(storage);
+  // Explicit local exclusions survive --force, daily scans and new imports.
+  const ignored = new Set(prev.ignored ?? []);
   const retries = {};
-  const pending = missing(items, objects).filter(item => {
+  const pending = missing(items, objects, previewOnly, ignored).filter(item => {
     const when = !pilot && prev.retries?.[item.file];
     if (when) retries[item.file] = when;
     return force || !(when > now);
@@ -140,7 +151,9 @@ async function sync({ pilot, prepareOnly, force }) {
   let cloudLimit = false;
   let failures = 0;
   let uploaded = 0;
-  console.log(new Date().toISOString(), { total, items: items.length, pending: pending.length, bytes, budget });
+  let coversOnly = 0;
+  console.log(new Date().toISOString(), { total, items: items.length, pending: pending.length,
+    ignored: ignored.size, previewOnly: previewOnly.size, bytes, budget });
   if (used >= 9 * GB && pending.length) stopped = true;
 
   async function worker() {
@@ -149,7 +162,9 @@ async function sync({ pilot, prepareOnly, force }) {
       try {
         await prepare(staging, item);
         const paths = [item.file, item.preview];
-        const uploads = paths.filter(path => !objects.get(path));
+        const fileSize = (await stat(join(staging, item.file))).size;
+        const plan = uploadPlan(item, fileSize, objects);
+        const { uploads } = plan;
         const sizes = await Promise.all(uploads.map(async path => (await stat(join(staging, path))).size));
         const bytes = sizes.reduce((sum, size) => sum + size, 0);
         // Reserve both files before either upload. Keep the reservation on uncertain failures.
@@ -163,7 +178,11 @@ async function sync({ pilot, prepareOnly, force }) {
           await notify("R2 媒体用量已达 8 GB，超过 9 GB 前将暂停上传。");
         }
         for (const path of uploads) {
-          await storage(path, join(staging, path));
+          await storage(path, join(staging, path), plan.previewOnly);
+        }
+        if (plan.previewOnly) {
+          coversOnly++;
+          console.log("preview only", item.file, fileSize);
         }
         for (const path of paths) await rm(join(staging, path), { force: true });
         delete retries[item.file];
@@ -187,14 +206,14 @@ async function sync({ pilot, prepareOnly, force }) {
       ? "媒体云端额度触发保护，本轮暂停。请检查当日操作次数和已预留的存储空间。"
       : "R2 媒体上传已暂停，新增文件将超过 9 GB。请检查存储用量。");
   }
-  console.log(new Date().toISOString(), { uploaded, failures, stopped, queued: pending.length, reservedBytes: used });
+  console.log(new Date().toISOString(), { uploaded, coversOnly, failures, stopped, queued: pending.length, reservedBytes: used });
   if (!pilot) {
     let checkAfter = Date.now() + day;
     if (!stopped) {
       if (pending.length) checkAfter = Date.now() + 600_000;
       for (const when of Object.values(retries)) checkAfter = Math.min(checkAfter, when);
     }
-    await writeFile(stateFile + ".tmp", JSON.stringify({ total, checkAfter, warned, stopped, retries }));
+    await writeFile(stateFile + ".tmp", JSON.stringify({ total, checkAfter, warned, stopped, retries, ignored: [...ignored] }));
     await rename(stateFile + ".tmp", stateFile);
   }
   if (failures || stopped) process.exitCode = 1;

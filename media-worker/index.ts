@@ -1,3 +1,5 @@
+import { maxVideoBytes } from "../web/src/lib/media.ts";
+
 type Env = { MEDIA: R2Bucket; BUDGET: D1Database; MEDIA_SYNC_TOKEN: string };
 const privateHeaders = { "Cache-Control": "private, no-store" };
 const empty = (status: number) => new Response(null, { status, headers: privateHeaders });
@@ -22,16 +24,22 @@ async function sync(request: Request, env: Env, url: URL) {
       !crypto.subtle.timingSafeEqual(received, expected)) return empty(401);
   const list = request.method === "GET" && url.pathname === "/sync";
   const size = list ? 0 : Number(request.headers.get("Content-Length"));
-  if (!list && (!request.body || !Number.isSafeInteger(size) || size < 1 || size > 95000000)) return empty(413);
+  const maximum = url.pathname.endsWith(".mp4") ? maxVideoBytes : 95_000_000;
+  if (!list && (!request.body || !Number.isSafeInteger(size) || size < 1 || size > maximum)) return empty(413);
+  const previewOnly = request.headers.get("X-Preview-Only") === "1";
+  if (previewOnly && !(url.pathname.startsWith("/v1/v-") && url.pathname.endsWith(".webp"))) return empty(400);
   const budget = await env.BUDGET.prepare(reserveSQL).bind(size).first();
   if (!budget) return empty(429);
   if (list) {
-    const result = await env.MEDIA.list({ limit: 1000, cursor: url.searchParams.get("cursor") ?? undefined });
+    const result = await env.MEDIA.list({ limit: 1000, cursor: url.searchParams.get("cursor") ?? undefined,
+      include: ["customMetadata"] });
     return json({ budget, objects: result.objects.map(o => [o.key, o.size]),
+      previewOnly: result.objects.filter(o => o.customMetadata?.previewOnly === "1").map(o => o.key),
       cursor: result.truncated ? result.cursor : null });
   }
   const written = await env.MEDIA.put(url.pathname.slice(1), request.body, {
     onlyIf: { etagDoesNotMatch: "*" },
+    customMetadata: previewOnly ? { previewOnly: "1" } : undefined,
     httpMetadata: { contentType: url.pathname.endsWith(".mp4") ? "video/mp4" : "image/webp", cacheControl: lifetime },
   });
   if (!written) return empty(412);
@@ -63,6 +71,11 @@ export default {
         "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff",
       });
       const part = object.range;
+      if (key.startsWith("v1/v-") && key.endsWith(".webp")) {
+        headers.set("Access-Control-Allow-Origin", "*");
+        headers.set("Access-Control-Expose-Headers", "X-Preview-Only");
+        if (object.customMetadata?.previewOnly === "1") headers.set("X-Preview-Only", "1");
+      }
       if (range && part && "offset" in part && part.offset != null && part.length != null) {
         headers.set("Content-Range", `bytes ${part.offset}-${part.offset + part.length - 1}/${object.size}`);
         headers.set("Content-Length", String(part.length));
