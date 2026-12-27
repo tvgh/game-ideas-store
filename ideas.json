@@ -1,6 +1,28 @@
 {
   "ideas": [
     {
+      "postid": 2137172926722142270,
+      "title": "扮演哈奴曼或罗摩、击杀罗刹的手机浏览器3D游戏",
+      "who": "@SainiSidharth",
+      "llm": "一开始只对Claude说了一句：“kill rakshas, you are hanuman or rama.” 经过40多条消息后，游戏可在手机浏览器免费游玩",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从一句角色设定提示开始，经过40多条消息后，做成可在手机浏览器免费游玩的3D游戏，并在24小时内上线",
+      "hype_note": null,
+      "post_url": "https://x.com/SainiSidharth/status/2137172926722142270",
+      "play_url": "https://snavatar.itch.io/rakshas-sanhar",
+      "media_url": "https://video.twimg.com/amplify_video/2137172794098278400/vid/avc1/720x900/CHKWXjYP0ioin2HW.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T13:05:07.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
       "postid": 2137171649216795077,
       "title": "可探索冲浪点的冲浪游戏：Opus 5.6加Three.js浏览器版",
       "who": "@cryptodan19",
@@ -47,6 +69,28 @@
       "_generated_at": "2026-12-27T13:05:00Z"
     },
     {
+      "postid": 2137171136349610475,
+      "title": "随着节奏给不断流来的请求书和估价单盖章的节奏游戏",
+      "who": "@kura_aidiv",
+      "llm": "用Opus5.6做了节奏游戏",
+      "models": [
+        "Opus5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "玩法是对流过来的请求书和估价单按节奏盖章；作者建议加到手机主屏幕后以网页应用打开，并横过来玩",
+      "hype_note": null,
+      "post_url": "https://x.com/kura_aidiv/status/2137171136349610475",
+      "play_url": "https://hankobeat.rarara-games.workers.dev/",
+      "media_url": "https://hankobeat.rarara-games.workers.dev/",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:58:00.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
       "postid": 2137170190584705112,
       "title": "1px之差能发现吗：Claude Opus 5.6制作的像素眼力游戏",
       "who": "@tyokodesign",
@@ -67,6 +111,29 @@
       "posted_at": "2026-12-27T12:54:14Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137169371873391069,
+      "title": "ジャマオウバスター：灵魂风格的战斗RPG",
+      "who": "@grgrk_mt2",
+      "llm": "使用了astra6.3和opus5.6",
+      "models": [
+        "astra6.3",
+        "opus5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "作者公开了新作「ジャマオウバスター」，并说明它是灵魂风格的战斗RPG",
+      "hype_note": null,
+      "post_url": "https://x.com/grgrk_mt2/status/2137169371873391069",
+      "play_url": "https://asobiai.games/g/xnb24xq5hv",
+      "media_url": "https://video.twimg.com/amplify_video/2137168941239934976/vid/avc1/1920x1080/FkAnuUu1Df18Oyfr.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:50:59.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
     },
     {
       "postid": 2137169254067965989,
@@ -164,6 +231,28 @@
       "_generated_at": "2026-12-27T13:05:00Z"
     },
     {
+      "postid": 2137164977848955150,
+      "title": "オニかぶり：把路上与对面行人动作撞车做成的游戏",
+      "who": "@unouplus",
+      "llm": "今天一边用claude code反复调整，一边做了这个游戏",
+      "models": [],
+      "tools": [
+        "claude code"
+      ],
+      "platform": "unspecified",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "灵感来自走路时与正面来人动作重合的尴尬场面；免费，手机和电脑都能马上玩，作者建议先从教程开始",
+      "hype_note": null,
+      "post_url": "https://x.com/unouplus/status/2137164977848955150",
+      "play_url": "https://onikaburi.unouplus.com/",
+      "media_url": "https://onikaburi.unouplus.com/",
+      "repo_url": null,
+      "posted_at": "2026-12-27T12:33:31.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
       "postid": 2137162946010874338,
       "title": "扮演Clawd的节日小游戏：Claude Opus 5.6制作",
       "who": "@jaspreetdesign_",
@@ -184,6 +273,190 @@
       "posted_at": "2026-12-27T12:25:27Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-27T13:05:00Z"
+    },
+    {
+      "postid": 2137153481769173353,
+      "title": "BAGGY TROUSERS：镜头始终只看着脚的第一人称游戏",
+      "who": "@RipArtistNFT",
+      "llm": "用Claude Opus 5.6制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "第一人称镜头只看脚；内容包括蜗牛、狗屎、鞋店、斯卡配乐，以及拿着草叉的蜗牛恶魔",
+      "hype_note": null,
+      "post_url": "https://x.com/RipArtistNFT/status/2137153481769173353",
+      "play_url": "https://itsmeripley.github.io/baggy-trousers/",
+      "media_url": "https://video.twimg.com/amplify_video/2137153383945383936/vid/avc1/1080x1920/LSXhIsp1DvNTtM-m.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T11:47:51.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137145985021468981,
+      "title": "选择大学城和家乡、沿路回家并经过收费站与牛群的驾驶游戏",
+      "who": "@Maulik88097051",
+      "llm": "用Claude制作，并由Embarko的一条提示上线",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Embarko"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家选择大学城和家乡后驾车往返，包含300个印度城镇和875条真实道路，路上有收费站和牛",
+      "hype_note": null,
+      "post_url": "https://x.com/Maulik88097051/status/2137145985021468981",
+      "play_url": "https://the-road-home.embarko.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137145765076283392/vid/avc1/720x1280/LXxP6aKeN-4JNHTP.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T11:18:03.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137137453198721453,
+      "title": "因找不到手感合适的滑雪游戏而为朋友重做的滑雪游戏",
+      "who": "@00xCRL",
+      "llm": "用Opus 5.6和Blender在4天内重建",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说一直没找到手感合适的滑雪游戏，于是为自己和朋友做了一款，并用4天重建",
+      "hype_note": null,
+      "post_url": "https://x.com/00xCRL/status/2137137453198721453",
+      "play_url": "https://bettexrider.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137137304757997568/vid/avc1/1280x720/QdxkXoJuDk6sfkQd.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T10:44:09.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137121056225947974,
+      "title": "一秒钟游戏的Astra版本：雕塑感红酒，画面更漂亮、谜题更容易",
+      "who": "@jsmasterypro",
+      "llm": "GPT-6.3 Astra与Claude Opus 5.6对比：同一份需求，做一个一秒钟游戏。Astra用时32分钟",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "同一份一秒钟游戏需求下，Astra用时32分钟，做出雕塑感红酒，画面更漂亮，谜题更容易",
+      "hype_note": null,
+      "post_url": "https://x.com/jsmasterypro/status/2137121056225947974",
+      "play_url": "https://one-second-astra.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137105979242098688/vid/avc1/1080x1350/sTvd1gSrqtoH9VdX.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T09:39:00.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137121056225947975,
+      "title": "一秒钟游戏的Claude版本：模拟红酒落地染色，蛋糕掉到地上",
+      "who": "@jsmasterypro",
+      "llm": "GPT-6.3 Astra与Claude Opus 5.6对比：同一份需求，做一个一秒钟游戏。Claude用时2小时6分钟",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Claude用时2小时6分钟，红酒是模拟出来的，会落地并留下污渍，蛋糕会掉到地上",
+      "hype_note": null,
+      "post_url": "https://x.com/jsmasterypro/status/2137121056225947974",
+      "play_url": "https://one-second-claude.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137105979242098688/vid/avc1/1080x1350/sTvd1gSrqtoH9VdX.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T09:39:00.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137118341873783230,
+      "title": "指挥收集、清理、核对三个AI代理并在ERP锁定前结账的90秒3D游戏",
+      "who": "@chengphui04",
+      "llm": "用Astra 6.3为#12DaysOfAstra制作",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家指挥Collector、Cleaner、Checker三个AI代理，找出重复发票和金额不符，并在ERP锁定前完成月末结账",
+      "hype_note": null,
+      "post_url": "https://x.com/chengphui04/status/2137118341873783230",
+      "play_url": "https://chengphui04-png.github.io/month-end-close-finance-agent-office/",
+      "media_url": "https://chengphui04-png.github.io/month-end-close-finance-agent-office/",
+      "repo_url": null,
+      "posted_at": "2026-12-27T09:28:13.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137112732528939323,
+      "title": "Kıran Kırana：完全在浏览器运行的破坏竞速游戏",
+      "who": "@Majr46703487779",
+      "llm": "使用Three.js和Claude Opus 5.6 (High)制作，并试用了OpenAI的新声音生成功能来做配乐",
+      "models": [
+        "Claude Opus 5.6 (High)"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "破坏竞速游戏完全在浏览器运行；配乐试用了OpenAI的新声音生成功能",
+      "hype_note": null,
+      "post_url": "https://x.com/Majr46703487779/status/2137112732528939323",
+      "play_url": "https://joutd.itch.io/kran-krana",
+      "media_url": "https://video.twimg.com/amplify_video/2137112664891363328/vid/avc1/1280x720/XIOuCwW--7M22hLk.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T09:05:55.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137110287845376495,
+      "title": "Last Brick Standing：可击穿砖墙、守卫灯塔或从驾驶舱射击的像素坦克游戏",
+      "who": "@EchoEchoNow",
+      "llm": "用Claude Opus 5.6 Max和原生WebGL2，历时3天制作",
+      "models": [
+        "Claude Opus 5.6 Max"
+      ],
+      "tools": [
+        "WebGL2"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "像素坦克游戏在浏览器运行，可以炸开砖墙、守卫灯塔，或从驾驶舱内开火，手机和电脑都能玩",
+      "hype_note": null,
+      "post_url": "https://x.com/EchoEchoNow/status/2137110287845376495",
+      "play_url": "https://tokendance.space/apps/01MATM789TTNTSV8M9R2SSVHFF",
+      "media_url": "https://video.twimg.com/amplify_video/2137109062181629952/vid/avc1/1920x1080/bcpKip33MP4aFql2.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T08:56:12.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-27T13:10:58.644Z"
     },
     {
       "postid": 2136990964694782423,
@@ -85822,7 +86095,7 @@
       "_generated_at": "2026-12-27T02:03:55Z"
     }
   ],
-  "last_generated_at": "2026-12-27T13:05:00Z",
-  "last_updated": "2026-12-27T13:02:23.679482+00:00",
-  "total_count": 3935
+  "last_generated_at": "2026-12-27T13:10:58.644Z",
+  "last_updated": "2026-12-27T13:11:08.683512+00:00",
+  "total_count": 3947
 }
