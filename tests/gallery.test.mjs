@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fetchPage, fetchTotal, refreshNotice } from "../web/src/lib/filters.ts";
+import { fetchIdea, gameLink, parseSearch, stringifySearch, validateSearch } from "../web/src/lib/game-link.ts";
 
 test("gallery checks live totals and bypasses stale first pages without losing filters", async (t) => {
   const signal = new AbortController().signal;
@@ -31,4 +32,37 @@ test("refresh reports catalog growth even when the visible 20 games do not chang
   assert.equal(refreshNotice(25, 48), "全库新增 23 款游戏");
   assert.equal(refreshNotice(48, 48), "已是最新");
   assert.equal(refreshNotice(undefined, 48), "");
+});
+
+test("game links preserve decimal IDs without changing the gallery filters", () => {
+  for (const game of ["1", "2136990964694782423", "000123456789012345678901234567"]) {
+    const filters = { q: "双人 + 合作", tool: ["blender", "godot"], playable: 1, sort: "oldest" };
+    assert.equal(gameLink(game), "/?game=" + game);
+    const search = stringifySearch({ ...filters, game });
+    assert.equal(new URLSearchParams(search).get("game"), game);
+    assert.deepEqual(validateSearch(parseSearch(search)), { ...filters, game });
+    assert.deepEqual(validateSearch(parseSearch(stringifySearch(filters))), filters);
+  }
+});
+
+test("malformed or ambiguous game IDs leave the gallery usable", () => {
+  for (const value of ["", "1.5", "1e2", "-1", "123/abc", "2&game=3", "9".repeat(31)]) {
+    const search = parseSearch("?repo=1&game=" + value);
+    assert.equal(search.game, undefined);
+    assert.deepEqual(validateSearch(search), { repo: 1 });
+  }
+});
+
+test("shared links request the exact game and distinguish missing records from outages", async (t) => {
+  const signal = new AbortController().signal;
+  const postid = "2136990964694782423";
+  const statuses = [200, 404, 503];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "/ideas/" + postid);
+    assert.equal(options.signal, signal);
+    return Response.json({ postid }, { status: statuses.shift() });
+  });
+  assert.deepEqual(await fetchIdea(postid, signal), { postid });
+  assert.equal(await fetchIdea(postid, signal), null);
+  await assert.rejects(fetchIdea(postid, signal), /暂时无法加载/);
 });

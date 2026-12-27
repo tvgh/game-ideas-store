@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import {
   ArrowDown,
   ArrowDownWideNarrow,
@@ -18,13 +18,13 @@ import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { IdeaCard, IdeaDetail } from "./idea";
 
 export function Gallery() {
-  const filters = useSearch({ from: "__root__" });
+  const { game, ...filters } = useSearch({ from: "__root__" });
+  const router = useRouter();
   const navigate = useNavigate();
   const update = (next: Filters, replace = false) => {
     void navigate({ to: "/", search: next, replace, resetScroll: false });
   };
   const [query, setQuery] = useState(filters.q ?? "");
-  const [openIdea, setOpenIdea] = useState<Idea | null>(null);
   const ideaTrigger = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
@@ -33,7 +33,7 @@ export function Gallery() {
     setQuery(filters.q ?? "");
   }, [filters.q]);
   useEffect(() => {
-    if (query.trim() === (filters.q ?? "")) return;
+    if (game || query.trim() === (filters.q ?? "")) return;
     const timer = setTimeout(() => {
       void navigate({
         to: "/",
@@ -43,7 +43,7 @@ export function Gallery() {
       });
     }, 350);
     return () => clearTimeout(timer);
-  }, [query, filters.q, navigate]);
+  }, [game, query, filters.q, navigate]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 3000);
@@ -98,7 +98,18 @@ export function Gallery() {
   function showIdea(idea: Idea) {
     const trigger = document.activeElement;
     ideaTrigger.current = trigger instanceof HTMLElement ? trigger : null;
-    setOpenIdea(idea);
+    void navigate({
+      to: "/",
+      search: { ...filters, game: idea.postid },
+      state: { fromGallery: true },
+      resetScroll: false,
+    });
+  }
+
+  function closeIdea() {
+    // Only pop a history entry that we pushed ourselves. Shared links may be the first visit.
+    if (router.state.location.state.fromGallery) router.history.back();
+    else update(filters, true);
   }
 
   async function load() {
@@ -313,7 +324,7 @@ export function Gallery() {
         )}
       </section>
 
-      <Dialog.Root open={openIdea !== null} onOpenChange={(open) => !open && setOpenIdea(null)}>
+      <Dialog.Root open={!!game} onOpenChange={(open) => !open && closeIdea()}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60" />
           <Dialog.Content
@@ -323,7 +334,7 @@ export function Gallery() {
               ideaTrigger.current?.focus({ preventScroll: true });
             }}
           >
-            {openIdea && <IdeaDetail idea={openIdea} />}
+            {game && <IdeaDetail key={game} postid={game} initialIdea={filtered.find((i) => i.postid === game)} />}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

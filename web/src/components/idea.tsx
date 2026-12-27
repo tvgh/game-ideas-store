@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
-import { ArrowRight, ArrowUpRight, CodeXml, Film, Gamepad2, ImageOff, Play, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, CodeXml, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
+import { fetchIdea, gameLink } from "../lib/game-link";
 import {
   canonModel,
   EVIDENCE_LABEL,
@@ -39,6 +41,20 @@ function PlayLink({ href }: { href: string }) {
 
 export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => void; fresh: boolean }) {
   const models = [...new Set(idea.models.map(canonModel))];
+  const detailLink = {
+    href: gameLink(idea.postid),
+    "aria-haspopup": "dialog" as const,
+    onClick(event: MouseEvent<HTMLAnchorElement>) {
+      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      onOpen();
+    },
+    onKeyDown(event: KeyboardEvent<HTMLAnchorElement>) {
+      if (event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) onOpen();
+    },
+  };
   return (
     <article className="game-card relative gap-4">
       {fresh && (
@@ -54,11 +70,10 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
           {when(idea.posted_at, true)}
         </time>
       </div>
-      <button
+      <a
+        {...detailLink}
         className="group flex w-full flex-1 flex-col gap-4 text-left"
         aria-label={"查看游戏详情 " + idea.title}
-        aria-haspopup="dialog"
-        onClick={onOpen}
       >
         {hasOnlyPlayLink(idea) ? (
           <span
@@ -86,14 +101,14 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
             </span>
           </span>
         </span>
-      </button>
+      </a>
       <div className="flex gap-2">
         {idea.play_url ? (
           <PlayLink href={idea.play_url} />
         ) : (
-          <button className="key key-dark min-h-11 grow text-base shadow-key" onClick={onOpen}>
+          <a className="key key-dark min-h-11 grow text-base shadow-key" {...detailLink}>
             查看详情 <ArrowRight size={18} />
-          </button>
+          </a>
         )}
         {idea.post_url && (
           <a
@@ -112,7 +127,57 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
   );
 }
 
-export function IdeaDetail({ idea }: { idea: Idea }) {
+function CopyLink({ postid }: { postid: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const url = new URL(gameLink(postid), window.location.origin).href;
+  useEffect(() => {
+    if (status !== "copied") return;
+    const timer = window.setTimeout(() => setStatus("idle"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
+
+  return status === "manual" ? (
+    <label className="w-full text-sm font-bold">
+      请手动复制游戏链接
+      <input className="mt-1 w-full border-2 p-2" readOnly value={url} onFocus={(e) => e.target.select()} />
+    </label>
+  ) : (
+    <button className="key" onClick={copy} aria-live="polite">
+      {status === "copied" ? <><Check size={17} /> 已复制</> : <><Link2 size={17} /> 复制链接</>}
+    </button>
+  );
+}
+
+export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIdea?: Idea }) {
+  const { data: idea, isPending, isError, refetch } = useQuery({
+    queryKey: ["idea", postid],
+    queryFn: ({ signal }) => fetchIdea(postid, signal),
+    initialData: initialIdea,
+    staleTime: 5 * 60_000,
+  });
+  if (!idea) {
+    return (
+      <div className="space-y-4 p-6">
+        <div className="flex items-center justify-between">
+          <Dialog.Title className="text-xl font-black">游戏详情</Dialog.Title>
+          <Dialog.Close className="key key-square" aria-label="关闭"><X size={20} /></Dialog.Close>
+        </div>
+        <Dialog.Description role="status">
+          {isPending ? "正在加载游戏详情…" : isError ? "游戏详情暂时无法加载" : "未找到这款游戏，请检查分享链接。"}
+        </Dialog.Description>
+        {isError && <button className="key" onClick={() => void refetch()}>再试一次</button>}
+      </div>
+    );
+  }
   const playOnly = hasOnlyPlayLink(idea);
   const mirror = mediaLinks(idea.media_url);
   const info = [
@@ -145,6 +210,7 @@ export function IdeaDetail({ idea }: { idea: Idea }) {
         {!playOnly && <Media key={idea.media_url} url={idea.media_url} title={idea.title} controls />}
         <div className="flex flex-wrap gap-2.5">
           {idea.play_url && <PlayLink href={idea.play_url} />}
+          <CopyLink postid={idea.postid} />
           {idea.post_url && (
             <a className="key" href={idea.post_url} target="_blank" rel="noreferrer">
               <ArrowUpRight size={17} /> 原帖

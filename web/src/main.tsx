@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, createRouter, RouterProvider } from "@tanstack/react-router";
 import { Gallery } from "./components/gallery";
-import { parseFilters } from "./lib/filters";
+import { parseSearch, stringifySearch, validateSearch } from "./lib/game-link";
 import "./styles.css";
 
 const queryClient = new QueryClient({
@@ -10,11 +10,14 @@ const queryClient = new QueryClient({
 });
 
 const routeTree = createRootRoute({
-  validateSearch: parseFilters,
+  validateSearch,
   component: Gallery,
 });
-const router = createRouter({ routeTree });
+const router = createRouter({ routeTree, parseSearch, stringifySearch, scrollRestoration: true });
 declare module "@tanstack/react-router" {
+  interface HistoryState {
+    fromGallery?: boolean;
+  }
   interface Register {
     router: typeof router;
   }
