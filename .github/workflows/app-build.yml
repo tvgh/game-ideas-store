@@ -14,7 +14,7 @@ jobs:
           - platform: android
             runner: ubuntu-latest
           - platform: ios
-            runner: macos-latest
+            runner: xcode-27
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     steps:
@@ -43,11 +43,6 @@ jobs:
       - name: Build iOS simulator and unsigned device apps
         if: matrix.platform == 'ios'
         run: |
-          if ! xcodebuild -version | grep -Eq '^Xcode (2[7-9]|[3-9][0-9])\.'; then
-            xcode=$(find /Applications -maxdepth 1 -name 'Xcode_27*.app' | sort -V | tail -1)
-            test -n "$xcode" || { echo "Runner requires Xcode 27+"; exit 1; }
-            export DEVELOPER_DIR="$xcode/Contents/Developer"
-          fi
           xcodebuild -version
           bash scripts/mobile-ios.sh
       - uses: actions/upload-artifact@v7

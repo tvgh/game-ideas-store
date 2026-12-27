@@ -15,7 +15,7 @@ Web、Android 和 iOS 共用 `web/src`。本地安装包内置 Vite 生成的页
 | `npm run mobile:bundle` | 在 `mobile-out/` 生成按 SHA-256 命名的 ZIP 和已签名的 `latest.json` |
 
 - Android 使用 JDK 21、SDK Platform 37.0 和 Build Tools 36.0.0。设置 `JAVA_HOME` 和 `ANDROID_HOME`，或使用脚本支持的独立工具目录。需要 Android 8 及以上，建议更新系统 WebView 以支持网页使用的弹出菜单。APK 使用调试签名。不同机器和临时 CI 运行器的调试证书可能不同，覆盖安装需要相同证书。
-- iOS 使用 macOS、Xcode 27 及以上、Swift Package Manager，目标为 iOS 17 及以上。解压模拟器包后，可用 `xcrun simctl install booted App.app` 安装。真机需要在 Xcode 打开 `ios/App/App.xcodeproj`、选择开发团队并签名。未签名的 IPA 无法直接安装。
+- iOS 使用 macOS、Xcode 27 及以上、Swift Package Manager，CI 使用 GitHub 的 `xcode-27` 运行器，目标为 iOS 17 及以上。解压模拟器包后，可用 `xcrun simctl install booted App.app` 安装。真机需要在 Xcode 打开 `ios/App/App.xcodeproj`、选择开发团队并签名。未签名的 IPA 无法直接安装。
 - 网站构建流程仍由 [ci.yml](.github/workflows/ci.yml) 管理。手动运行 [Mobile apps](.github/workflows/app-build.yml) 或推送 `app-v*` 标签可构建双端测试包。工作流只上传 GitHub Actions 构件，保留 14 天。
 
 ## 启用线上热更新
@@ -24,7 +24,7 @@ Web、Android 和 iOS 共用 `web/src`。本地安装包内置 Vite 生成的页
 
 1. 在相应 Cloudflare 账号创建私有 R2 存储桶 `ke-wan-ji-updates`。执行 `npm run build:updates`，然后在 `update-worker/` 内运行 `npx --yes cf@1.4.0 deploy --prebuilt --no-provision` 发布同名 Worker。确认地址与 [mobile.json](mobile.json) 的 `origin` 一致。不要在仓库根目录执行这条部署命令。
 2. `mobile.json` 的 `pin` 只存公钥指纹。当前安装包对应的签名私钥保存在构建机的 `~/.config/ke-wan-ji/mobile-signing.pem`，应单独安全保管。使用 GitHub Actions Secret `MOBILE_SIGNING_KEY` 保存该私钥。可通过 `gh secret set MOBILE_SIGNING_KEY -R tvgh/game-ideas-store < ~/.config/ke-wan-ji/mobile-signing.pem` 从文件输入。禁止提交私钥或打印内容。仅在建立新签名身份时运行 `node --experimental-strip-types scripts/mobile-key.mjs`，脚本拒绝覆盖已有文件。更换指纹后重新分发原生包。
-3. 配置独立的 GitHub Secret `MOBILE_R2_TOKEN` 用于上传更新文件，复用仓库变量 `CLOUDFLARE_ACCOUNT_ID`。保持网站部署和数据写入令牌原有权限。最后将仓库变量 `MOBILE_UPDATES_ENABLED` 设为 `true`。
+3. 用仅有更新桶对象写权限的 Cloudflare 用户 API 令牌设置 GitHub Secret `MOBILE_R2_TOKEN`。发布脚本校验令牌后通过 R2 的 S3 兼容接口上传，复用仓库变量 `CLOUDFLARE_ACCOUNT_ID`。保持网站部署和数据写入令牌原有权限。最后将仓库变量 `MOBILE_UPDATES_ENABLED` 设为 `true`。
 4. 从 main 手动运行 [Mobile web update](.github/workflows/hot-update.yml)。之后推送相关前端改动时自动执行。开关关闭时只测试和构建。工作流先上传 ZIP 并从 Worker 下载比对，确认提交仍为当前 main 后再发布和比对清单。
 
 ## 版本和故障恢复

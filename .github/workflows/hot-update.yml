@@ -9,6 +9,10 @@ on:
       - 'vite.config.ts'
       - 'package-lock.json'
       - 'mobile.json'
+      - 'scripts/mobile-bundle.mjs'
+      - 'scripts/mobile-release.mjs'
+      - 'scripts/publish-mobile.mjs'
+      - '.github/workflows/hot-update.yml'
 permissions:
   contents: read
 concurrency:
@@ -39,14 +43,5 @@ jobs:
         if: vars.MOBILE_UPDATES_ENABLED == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.MOBILE_R2_TOKEN }}
-        run: |
-          set -euo pipefail
-          origin=$(jq -r .origin mobile.json)
-          file=$(jq -r .checksum mobile-out/latest.json).zip
-          npx --yes cf@1.4.0 r2 objects put "$file" --bucket-name ke-wan-ji-updates --file "mobile-out/$file"
-          curl -fsS --max-time 60 "$origin/$file" | cmp - "mobile-out/$file"
-          git fetch --no-tags origin main
-          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          npx --yes cf@1.4.0 r2 objects put latest.json --bucket-name ke-wan-ji-updates --file mobile-out/latest.json
-          curl -fsS --max-time 30 "$origin/latest.json" | cmp - mobile-out/latest.json
+          MOBILE_R2_TOKEN: ${{ secrets.MOBILE_R2_TOKEN }}
+        run: node scripts/publish-mobile.mjs
