@@ -1,3 +1,4 @@
+import { catalogFetch } from "../platform/catalog.ts";
 import type { Idea } from "./ideas";
 
 export type Group = "model" | "tool" | "platform" | "lang";
@@ -31,7 +32,7 @@ export function parseFilters(source: Record<string, unknown>): Filters {
 }
 
 export async function fetchTotal(signal: AbortSignal): Promise<number> {
-  const response = await fetch("/stats", { signal });
+  const response = await catalogFetch("/stats", signal);
   if (!response.ok) throw new Error("目录总数暂时无法加载");
   return (await response.json()).total;
 }
@@ -51,7 +52,7 @@ export async function fetchPage(filters: Filters, cursor: string | null, signal:
   for (const [key, value] of Object.entries(filters)) {
     if (value != null) for (const item of [value].flat()) params.append(key, String(item));
   }
-  const response = await fetch("/ideas?" + params, { signal });
+  const response = await catalogFetch("/ideas?" + params, signal);
   if (!response.ok)
     throw new Error(response.status === 400 ? "请检查搜索词和筛选条件" : "目录暂时无法加载，请稍后重试");
   return response.json();

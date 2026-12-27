@@ -1,0 +1,52 @@
+name: Mobile web update
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'package-lock.json'
+      - 'mobile.json'
+permissions:
+  contents: read
+concurrency:
+  group: mobile-update-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:updates
+      - name: Compile mobile assets
+        run: MOBILE_BUILD=$(git show -s --format=%ct HEAD) npm run build:mobile
+      - name: Sign the update for the installed app
+        if: vars.MOBILE_UPDATES_ENABLED == 'true'
+        env:
+          MOBILE_SIGNING_KEY: ${{ secrets.MOBILE_SIGNING_KEY }}
+        run: node --experimental-strip-types scripts/mobile-bundle.mjs
+      - name: Publish and verify R2 objects
+        if: vars.MOBILE_UPDATES_ENABLED == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.MOBILE_R2_TOKEN }}
+        run: |
+          set -euo pipefail
+          origin=$(jq -r .origin mobile.json)
+          file=$(jq -r .checksum mobile-out/latest.json).zip
+          npx --yes cf@1.4.0 r2 objects put "$file" --bucket-name ke-wan-ji-updates --file "mobile-out/$file"
+          curl -fsS --max-time 60 "$origin/$file" | cmp - "mobile-out/$file"
+          git fetch --no-tags origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          npx --yes cf@1.4.0 r2 objects put latest.json --bucket-name ke-wan-ji-updates --file mobile-out/latest.json
+          curl -fsS --max-time 30 "$origin/latest.json" | cmp - mobile-out/latest.json

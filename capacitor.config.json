@@ -1,0 +1,15 @@
+{
+  "appId": "net.gameidea.app",
+  "appName": "游戏点子",
+  "webDir": "dist-app",
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": "off",
+      "statsUrl": "",
+      "channelUrl": "",
+      "updateUrl": "",
+      "autoDeleteFailed": false,
+      "appReadyTimeout": 15000
+    }
+  }
+}

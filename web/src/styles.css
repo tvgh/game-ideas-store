@@ -319,3 +319,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* iOS draws under the system bars. Android handles these insets natively. */
+html.mobile {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  scroll-padding-top: var(--safe-top);
+}
+.mobile body {
+  padding: var(--safe-top) var(--safe-side) var(--safe-bottom);
+}
+.mobile .catalog-toolbar {
+  top: var(--safe-top);
+}
+.mobile .modal {
+  width: min(46rem, 100% - 2rem - 2 * var(--safe-side));
+  max-height: calc(100dvh - 2.5rem - var(--safe-top) - var(--safe-bottom));
+  top: calc(50% + (var(--safe-top) - var(--safe-bottom)) / 2);
+}

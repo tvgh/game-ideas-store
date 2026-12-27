@@ -9,3 +9,14 @@ dist/
 __pycache__/
 .DS_Store
 ._*
+
+# Mobile build outputs and local signing material
+dist-app/
+mobile-out/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+/packages/

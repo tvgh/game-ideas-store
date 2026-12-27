@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, CodeXml, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
 import { fetchIdea, gameLink } from "../lib/game-link";
+import { shareUrl } from "../platform/catalog";
 import {
   canonModel,
   EVIDENCE_LABEL,
@@ -136,7 +137,7 @@ type ExtraAction = {
 function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] }) {
   const menuId = "idea-actions-" + postid;
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
-  const url = new URL(gameLink(postid), window.location.origin).href;
+  const url = shareUrl(gameLink(postid));
   useEffect(() => {
     if (status !== "copied") return;
     const timer = window.setTimeout(() => setStatus("idle"), 2000);

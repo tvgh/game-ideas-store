@@ -1,4 +1,5 @@
 import { defaultParseSearch, defaultStringifySearch } from "@tanstack/react-router";
+import { catalogFetch } from "../platform/catalog.ts";
 import { parseFilters, type Filters } from "./filters.ts";
 import type { Idea } from "./ideas";
 
@@ -31,7 +32,7 @@ export function gameLink(postid: string) {
 }
 
 export async function fetchIdea(postid: string, signal: AbortSignal): Promise<Idea | null> {
-  const response = await fetch("/ideas/" + postid, { signal });
+  const response = await catalogFetch("/ideas/" + postid, signal);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("游戏详情暂时无法加载");
   return response.json();

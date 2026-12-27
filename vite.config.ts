@@ -7,7 +7,18 @@ const revision = env.GITHUB_SHA || env.RENDER_GIT_COMMIT;
 export default defineConfig(({ mode }) => ({
   plugins: [
     tailwindcss(),
-    mode !== "render" && cloudflare(),
+    mode !== "render" && mode !== "mobile" && cloudflare(),
+    mode === "mobile" && {
+      name: "mobile-shell",
+      transformIndexHtml(html) {
+        const build = env.MOBILE_BUILD || String(Math.floor(Date.now() / 1000));
+        if (!/^[1-9]\d{0,12}$/.test(build)) throw new Error("Invalid mobile build number");
+        return {
+          html: html.replace("<html ", '<html class="mobile" ').replace("initial-scale=1.0", "initial-scale=1.0, viewport-fit=cover"),
+          tags: [{ tag: "meta", attrs: { name: "mobile-build", content: build } }],
+        };
+      },
+    },
     !!revision && /^[a-f0-9]{40}$/.test(revision) && {
       name: "catalog-revision",
       transformIndexHtml() {
@@ -18,6 +29,7 @@ export default defineConfig(({ mode }) => ({
   // Never resolve the /ideas API request to the repository's ideas.json seed.
   resolve: { extensions: [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx"] },
   build: {
+    outDir: mode === "mobile" ? "dist-app" : "dist",
     rolldownOptions: {
       onwarn(warning, warn) {
         // The SPA is entirely client-rendered, so dependency RSC markers are redundant.

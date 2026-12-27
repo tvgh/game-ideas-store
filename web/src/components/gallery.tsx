@@ -18,6 +18,11 @@ import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { IdeaCard, IdeaDetail } from "./idea";
 
 export function Gallery() {
+  useEffect(() => {
+    if (import.meta.env.MODE === "mobile") {
+      void import("../platform/mobile").then(({ startMobile }) => startMobile());
+    }
+  }, []);
   const { game, ...filters } = useSearch({ from: "__root__" });
   const router = useRouter();
   const navigate = useNavigate();
@@ -241,7 +246,7 @@ export function Gallery() {
         className="mx-auto max-w-[1248px] px-4 pt-5 outline-none md:px-6 md:pt-8"
         aria-labelledby="games-title"
       >
-        <div className="max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
+        <div className="catalog-toolbar max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3">
             <div className="flex items-baseline gap-4">
               <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">

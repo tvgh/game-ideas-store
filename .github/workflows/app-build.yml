@@ -1,0 +1,58 @@
+name: Mobile apps
+on:
+  workflow_dispatch:
+  push:
+    tags: ["app-v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          - platform: ios
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build the shared UI and sync the native project
+        run: |
+          MOBILE_BUILD=$(git show -s --format=%ct HEAD) npm run build:mobile
+          npx --no-install cap sync ${{ matrix.platform }}
+      - uses: actions/setup-java@v5
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Build Android debug APK
+        if: matrix.platform == 'android'
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
+          bash scripts/mobile-android.sh
+      - name: Build iOS simulator and unsigned device apps
+        if: matrix.platform == 'ios'
+        run: |
+          if ! xcodebuild -version | grep -Eq '^Xcode (2[7-9]|[3-9][0-9])\.'; then
+            xcode=$(find /Applications -maxdepth 1 -name 'Xcode_27*.app' | sort -V | tail -1)
+            test -n "$xcode" || { echo "Runner requires Xcode 27+"; exit 1; }
+            export DEVELOPER_DIR="$xcode/Contents/Developer"
+          fi
+          xcodebuild -version
+          bash scripts/mobile-ios.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gameidea-${{ matrix.platform }}-${{ github.sha }}
+          path: packages/
+          if-no-files-found: error
+          retention-days: 14
