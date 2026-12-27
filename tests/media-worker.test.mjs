@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import worker, { reserveSQL } from "../media-worker/index.ts";
 import { inventory } from "../scripts/media-sync.mjs";
+import { mediaLimits as limits } from "../web/src/lib/media-limits.ts";
 
 const url = "https://media.gameidea.net/v1/v-123-AB_CD.mp4";
 function createLedger() {
@@ -16,9 +17,11 @@ function createLedger() {
 test("ledger reserves bytes and Class A operations together and rolls only the operation counter daily", () => {
   const db = createLedger();
   const reserve = size => db.prepare(reserveSQL).get({ 1: size });
-  assert.equal(reserve(9_000_000_000).bytes, 9_000_000_000);
+  assert.equal(reserve(39_999_999_999).bytes, 39_999_999_999);
+  assert.equal(reserve(2), undefined);
+  assert.equal(reserve(1).bytes, 40_000_000_000);
   assert.equal(reserve(1), undefined);
-  assert.equal(reserve(0).operations, 2);
+  assert.equal(reserve(0).operations, 3);
   db.exec("UPDATE budget SET operations=4999");
   assert.equal(reserve(0).operations, 5000);
   assert.equal(reserve(0), undefined);
@@ -94,15 +97,17 @@ test("a full R2 object with an implicit range is cached as 200, explicit ranges 
 
 test("inventory paginates, accounts for partial uploads, and rejects unbudgeted bytes", async () => {
   const pages = [
-    { objects: [["first", 20]], cursor: "a+b", budget: { bytes: 100 } },
-    { objects: [["second", 50]], previewOnly: ["second"], cursor: null, budget: { bytes: 100 } },
+    { limits, objects: [["first", 20]], cursor: "a+b", budget: { bytes: 100 } },
+    { limits, objects: [["second", 50]], previewOnly: ["second"], cursor: null, budget: { bytes: 100 } },
   ];
   const data = await inventory(async path => pages[Number(path === "sync?cursor=a%2Bb")]);
   assert.equal(data.objects.size, 2);
   assert.deepEqual([...data.previewOnly], ["second"]);
   assert.equal(data.bytes, 70);
   assert.equal(data.budget.bytes, 100);
-  await assert.rejects(inventory(async () => ({ objects: [["a", 1]], budget: { bytes: 0 } })), /budget/);
+  await assert.rejects(inventory(async () => ({ limits, objects: [["a", 1]], budget: { bytes: 0 } })), /budget/);
+  await assert.rejects(inventory(async () => ({ ...pages[0], limits: undefined })), /配置不一致/);
+  await assert.rejects(inventory(async () => ({ ...pages[0], limits: { ...limits, maxStorageGB: 9 } })), /配置不一致/);
 });
 
 test("the edge rejects oversized writes before charging and persists a cover-only marker", async t => {
@@ -140,7 +145,9 @@ test("the edge rejects oversized writes before charging and persists a cover-onl
   assert.equal(head.headers.get("Access-Control-Expose-Headers"), "X-Preview-Only");
   assert.equal(head.headers.get("Access-Control-Allow-Origin"), "*");
   const listed = await worker.fetch(new Request("https://media.gameidea.net/sync", { headers }), env);
-  assert.deepEqual((await listed.json()).previewOnly, ["v1/v-123-AB_CD.webp"]);
+  const page = await listed.json();
+  assert.deepEqual(page.limits, limits);
+  assert.deepEqual(page.previewOnly, ["v1/v-123-AB_CD.webp"]);
   assert.equal(charged, 3);
   const legacy = await worker.fetch(new Request(url, { method: "HEAD" }), {
     MEDIA: { head: () => ({ size: 81_000_000, httpEtag: '"legacy"' }) },
@@ -150,9 +157,11 @@ test("the edge rejects oversized writes before charging and persists a cover-onl
 });
 
 test("pricing rounds each excess billing unit up independently", async () => {
-  const { estimate } = await import("../scripts/media-budget.mjs");
+  const { estimate, storageRate } = await import("../scripts/media-budget.mjs");
   assert.equal(estimate(10, 1e6, 10e6), 0);
-  assert.equal(estimate(9, 5000 * 32, 100000 * 32), 0);
+  const full = date => estimate(limits.maxStorageGB, limits.dailyClassA * 32, 100000 * 32, storageRate(new Date(date)));
+  assert.equal(full("2027-03-14"), 0.45);
+  assert.equal(full("2027-03-15"), 0.555);
   assert.equal(estimate(10.01, 0, 0), 0.0185);
   assert.equal(estimate(0, 1e6 + 1, 0), 4.50);
   assert.equal(estimate(0, 0, 10e6 + 1), 0.36);

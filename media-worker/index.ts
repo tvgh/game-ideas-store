@@ -1,4 +1,4 @@
-import { maxVideoBytes } from "../web/src/lib/media.ts";
+import { MB, maxStorageBytes, maxVideoBytes, mediaLimits } from "../web/src/lib/media-limits.ts";
 
 type Env = { MEDIA: R2Bucket; BUDGET: D1Database; MEDIA_SYNC_TOKEN: string };
 const privateHeaders = { "Cache-Control": "private, no-store" };
@@ -12,8 +12,8 @@ export const reserveSQL = `
   UPDATE budget SET bytes = bytes + ?1,
     operations = CASE WHEN day = date('now') THEN operations + 1 ELSE 1 END,
     day = date('now')
-  WHERE id = 1 AND bytes + ?1 <= 9000000000
-    AND (day < date('now') OR (day = date('now') AND operations < 5000))
+  WHERE id = 1 AND bytes + ?1 <= ${maxStorageBytes}
+    AND (day < date('now') OR (day = date('now') AND operations < ${mediaLimits.dailyClassA}))
   RETURNING bytes, operations, day`;
 
 async function sync(request: Request, env: Env, url: URL) {
@@ -24,7 +24,7 @@ async function sync(request: Request, env: Env, url: URL) {
       !crypto.subtle.timingSafeEqual(received, expected)) return empty(401);
   const list = request.method === "GET" && url.pathname === "/sync";
   const size = list ? 0 : Number(request.headers.get("Content-Length"));
-  const maximum = url.pathname.endsWith(".mp4") ? maxVideoBytes : 95_000_000;
+  const maximum = url.pathname.endsWith(".mp4") ? maxVideoBytes : mediaLimits.maxUploadImageMB * MB;
   if (!list && (!request.body || !Number.isSafeInteger(size) || size < 1 || size > maximum)) return empty(413);
   const previewOnly = request.headers.get("X-Preview-Only") === "1";
   if (previewOnly && !(url.pathname.startsWith("/v1/v-") && url.pathname.endsWith(".webp"))) return empty(400);
@@ -33,7 +33,7 @@ async function sync(request: Request, env: Env, url: URL) {
   if (list) {
     const result = await env.MEDIA.list({ limit: 1000, cursor: url.searchParams.get("cursor") ?? undefined,
       include: ["customMetadata"] });
-    return json({ budget, objects: result.objects.map(o => [o.key, o.size]),
+    return json({ budget, limits: mediaLimits, objects: result.objects.map(o => [o.key, o.size]),
       previewOnly: result.objects.filter(o => o.customMetadata?.previewOnly === "1").map(o => o.key),
       cursor: result.truncated ? result.cursor : null });
   }

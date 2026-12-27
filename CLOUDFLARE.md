@@ -91,22 +91,24 @@ node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788 catalog.json
 
 ### 媒体费用和保护
 
+总容量、提醒阈值、每日 A 类次数和单文件限制集中在 [media-limits.ts](web/src/lib/media-limits.ts)，使用十进制 GB、MB。调整后先发布媒体 Worker，再更新 Mac mini，并发布主站。同步脚本逐页核对云端配置，参数不一致时暂停，保留已有额度记录。Mac mini 在跨过每档阈值时记录日志并尝试发送系统通知。达到 40 GB 时保留读取和列目录能力，拒绝任何新增字节。
+
 在本机仓库运行 `npm run media:budget`，使用现有 cf 登录状态只读查询媒体预算、存储桶公开状态和订阅。查看[账单](https://dash.cloudflare.com/?to=/:account/billing/billable-usage)确认实际用量。Cloudflare [预算告警](https://developers.cloudflare.com/billing/manage/budget-alerts/)在账户按量费用到达 1 美元时发送邮件，原有告警保留。告警不会停服，R2 暂无[按金额停用](https://developers.cloudflare.com/billing/manage/spend-management/)的开关。
 
 | 本项目 | 防护 | R2 Standard 每月免费量 |
 | --- | --- | --- |
-| 存储 | 8 GB 提醒，9 GB 前停止新增 | 10 GB 月 |
+| 存储 | 9 GB 和 35 GB 提醒，超出 40 GB 拒绝新增 | 10 GB 月 |
 | A 类 | 上传和列目录合计每 UTC 日最多 5,000 次 | 100 万次 |
 | B 类 | 每个媒体请求最多一次 R2 读取。Workers Free 账户每天共享 10 万请求 | 1,000 万次 |
 | 公网传输 | 浏览器缓存一年，边缘缓存，按需播放 | R2 出站免流量费 |
 
-按每个账期最多跨越 32 个 UTC 日期估算，本站路径的上界为 9 GB、16 万次 A 类和 320 万次 B 类，预计 R2 每月新增 0 美元。按[官方价](https://developers.cloudflare.com/r2/pricing/)，超过免费量后的 A、B 类每百万次分别为 4.50、0.36 美元，按整计费单位向上取整。本订阅的标准存储超额费在 2027 年 3 月 15 日从 0.015 调整到 0.0185 美元/GB 月。以上不含其他桶、直连 S3、人工操作或本机电费。升级 Workers 套餐、开放存储桶或新增其他项目时需要重新核算。免费请求额度耗尽时，主站 API 和媒体都可能暂时不可用。
+按每个账期最多跨越 32 个 UTC 日期估算，本站路径的上界为 40 GB、16 万次 A 类和 320 万次 B 类。存储按账期内每日峰值的平均数计费。若整月存满 40 GB，扣除 10 GB 月免费量，预计每月 0.45 美元，调价后约 0.56 美元。按[官方价](https://developers.cloudflare.com/r2/pricing/)，超过免费量后的 A、B 类每百万次分别为 4.50、0.36 美元，按整计费单位向上取整。本订阅的标准存储超额费在 2027 年 3 月 15 日从 0.015 调整到 0.0185 美元/GB 月。以上不含其他桶、直连 S3、人工操作或本机电费。升级 Workers 套餐、开放存储桶或新增其他项目时需要重新核算。免费请求额度耗尽时，主站 API 和媒体都可能暂时不可用。
 
 [媒体 Worker](media-worker/index.ts)只对外提供指定文件的 GET 和 HEAD。上传和列目录必须独立鉴权。每次先在专用 D1 中原子预留操作数和字节数，超额返回 429，记账失败返回 503。失败或中断的上传不自动退回额度。若预留值与实际存储相差很大，先暂停上传，核对所有对象、在途写入和历史账期峰值，再核销多预留的字节。不得清空预算表。缓存命中时无需回源。域名防盗链[规则](media-worker/firewall.json)拦截携带外站来源的请求，允许空来源，无法防止伪造来源。
 
 ### 独立媒体服务
 
-媒体服务不使用主站 CI 的发布密钥。只有修改 `media-worker/` 时才需单独发布。项目使用私有 R2 Standard 桶 `ke-wan-ji-media`（亚太）和独立的 D1 `ke-wan-ji-media-budget`。禁止给桶绑定公网域名或打开 r2.dev。`media.gameidea.net` 绑定到媒体 Worker，关闭 workers.dev 和预览。新建空环境时先在专用 D1 执行 [budget.sql](media-worker/budget.sql)，仅空桶可从零记账。不得对游戏库执行该文件。
+媒体服务不使用主站 CI 的发布密钥。修改 `media-worker/` 或共享限额时需单独发布媒体 Worker。项目使用私有 R2 Standard 桶 `ke-wan-ji-media`（亚太）和独立的 D1 `ke-wan-ji-media-budget`。禁止给桶绑定公网域名或打开 r2.dev。`media.gameidea.net` 绑定到媒体 Worker，关闭 workers.dev 和预览。新建空环境时先在专用 D1 执行 [budget.sql](media-worker/budget.sql)，仅空桶可从零记账。不得对游戏库执行该文件。
 
 ```sh
 cd media-worker
@@ -122,7 +124,7 @@ cf deploy --prebuilt --no-provision
 
 [同步脚本](scripts/media-sync.mjs)读取主站公开目录，只处理[允许的路径](web/src/lib/media.ts)，包括 `video.twimg.com` 的 MP4 和 `pbs.twimg.com/media` 的图片。仅同步有权再分发的内容。两个前端共享同一份路径规则，详情保留原始链接。
 
-Mac mini 使用 Node.js 24、Homebrew 的 `ffmpeg` 和 `webp`。将 `scripts/media-sync.mjs`、`scripts/media-convert.mjs`、`scripts/install-media.sh`、`web/src/lib/media.ts` 按原目录结构复制到 `~/.local/share/ke-wan-ji-media/`，目录权限 700。使用安装时的 Node 绝对路径，升级 Node 后重新安装任务。更新时先暂停任务，再同步脚本和路径规则。
+Mac mini 使用 Node.js 24、Homebrew 的 `ffmpeg` 和 `webp`。将 `scripts/media-sync.mjs`、`scripts/media-convert.mjs`、`scripts/install-media.sh`、`web/src/lib/media.ts`、`web/src/lib/media-limits.ts` 按原目录结构复制到 `~/.local/share/ke-wan-ji-media/`，目录权限 700。使用安装时的 Node 绝对路径，升级 Node 后重新安装任务。更新时先暂停任务，再同步脚本和路径规则。
 
 ```sh
 cd ~/.local/share/ke-wan-ji-media
@@ -143,6 +145,6 @@ tail -n 30 sync.log errors.log
 
 原片不超过 100 MB 的视频按转码后 MP4 的实际大小判断，封面单独计入总容量。文件恰好 20,000,000 字节时允许上传，超过时只上传 WebP 封面并在 R2 对象的自定义元数据中标记 `previewOnly=1`。媒体 Worker 也会在预留额度前拒收超过上限的 MP4。已上传的大视频照常播放。详情页通过封面的 HEAD 响应读取标记，仅封面时保留原始链接，不加载视频。跳过上传可节省存储和播放流量，仍需下载原片和首次转码。
 
-手动复查可运行 `node scripts/media-sync.mjs --sync --force`，仍执行容量保护，跳过已标记的封面和 `state.json` 中 `ignored` 数组列出的文件。临时排除或恢复条目时，先暂停任务，再编辑这个数组，值为主文件的对象键，如 `v1/v-123-example.mp4`。恢复后再运行手动复查。更新 [maxVideoBytes](web/src/lib/media.ts) 时需同时发布媒体 Worker、前端和 Mac mini 脚本。
+手动复查可运行 `node scripts/media-sync.mjs --sync --force`，仍执行容量保护，跳过已标记的封面和 `state.json` 中 `ignored` 数组列出的文件。临时排除或恢复条目时，先暂停任务，再编辑这个数组，值为主文件的对象键，如 `v1/v-123-example.mp4`。恢复后再运行手动复查。
 
 暂停至下次登录可用 `launchctl bootout "gui/$(id -u)/net.gameidea.media"`。长期停用时在暂停后移走 `~/Library/LaunchAgents/net.gameidea.media.plist`。已上传媒体可独立访问。回退前端按部署手册操作，保留存储桶和域名供已缓存页面使用。

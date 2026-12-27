@@ -48,10 +48,12 @@ test("inventory excludes complete pairs and retries incomplete uploads", () => {
 });
 
 test("the storage check reserves the complete batch before uploading", () => {
-  assert.equal(quota(7_900_000_000, 10_000), "ok");
-  assert.equal(quota(7_999_999_999, 1), "warn");
-  assert.equal(quota(8_999_999_999, 1), "warn");
-  assert.equal(quota(8_999_999_999, 2), "stop");
+  assert.deepEqual(quota(8_999_999_999, 0), { stop: false, warningGB: 0 });
+  assert.deepEqual(quota(8_999_999_999, 1), { stop: false, warningGB: 9 });
+  assert.deepEqual(quota(34_999_999_999, 0), { stop: false, warningGB: 9 });
+  assert.deepEqual(quota(34_999_999_999, 1), { stop: false, warningGB: 35 });
+  assert.deepEqual(quota(39_999_999_999, 1), { stop: false, warningGB: 35 });
+  assert.equal(quota(39_999_999_999, 2).stop, true);
 });
 
 test("20 decimal MB applies only to newly encoded videos and never to existing videos", () => {

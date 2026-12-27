@@ -7,7 +7,8 @@ import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { openAsBlob } from "node:fs";
-import { mediaKeys, maxVideoBytes } from "../web/src/lib/media.ts";
+import { mediaKeys } from "../web/src/lib/media.ts";
+import { GB, mediaLimits, maxStorageBytes, maxVideoBytes } from "../web/src/lib/media-limits.ts";
 import { prepare, run } from "./media-convert.mjs";
 
 const root = join(homedir(), ".local/share/ke-wan-ji-media");
@@ -16,7 +17,7 @@ const stateFile = join(root, "state.json");
 const config = join(homedir(), ".config/ke-wan-ji/media-upload.env");
 const remote = "https://media.gameidea.net/";
 const day = 86400000;
-const GB = 1_000_000_000;
+const { firstWarningGB, secondWarningGB, maxStorageGB } = mediaLimits;
 
 export function uniqueMedia(urls) {
   const items = new Map();
@@ -43,9 +44,10 @@ export function uploadPlan(item, fileSize, objects) {
 }
 
 export function quota(used, additional) {
-  if (used + additional > 9 * GB) return "stop";
-  if (used + additional >= 8 * GB) return "warn";
-  return "ok";
+  const next = used + additional;
+  const warningGB = next >= secondWarningGB * GB ? secondWarningGB :
+    next >= firstWarningGB * GB ? firstWarningGB : 0;
+  return { stop: next > maxStorageBytes, warningGB };
 }
 
 async function get(path) {
@@ -98,6 +100,9 @@ export async function inventory(storage) {
   let budget;
   do {
     const page = await storage("sync" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : ""));
+    if (Object.entries(mediaLimits).some(([key, value]) => page.limits?.[key] !== value)) {
+      throw new Error("Mac mini 与媒体 Worker 容量配置不一致，已暂停同步。请核对 media-limits.ts。");
+    }
     for (const [key, size] of page.objects) objects.set(key, size);
     for (const key of page.previewOnly ?? []) previewOnly.add(key);
     budget = page.budget;
@@ -148,7 +153,7 @@ async function sync({ pilot, prepareOnly, force }) {
     return force || !(when > now);
   });
   let used = budget.bytes;
-  let warned = prev.warned && used >= 8 * GB;
+  let warningGB = prev.warningGB ?? 0;
   let stopped = false;
   let cloudLimit = false;
   let failures = 0;
@@ -156,7 +161,16 @@ async function sync({ pilot, prepareOnly, force }) {
   let coversOnly = 0;
   console.log(new Date().toISOString(), { total, items: items.length, pending: pending.length,
     ignored: ignored.size, previewOnly: previewOnly.size, bytes, budget });
-  if (used >= 9 * GB && pending.length) stopped = true;
+  async function checkWarning(level) {
+    const crossed = level > warningGB;
+    warningGB = level;
+    if (crossed) {
+      const detail = level === firstWarningGB ? "即将用尽免费存储额度。" : "请检查剩余容量。";
+      await notify(`R2 媒体预留已达 ${level} GB，${detail}超过 ${maxStorageGB} GB 的上传将暂停。`);
+    }
+  }
+  await checkWarning(quota(used, 0).warningGB);
+  if (used >= maxStorageBytes && pending.length) stopped = true;
 
   async function worker() {
     while (!stopped && failures < 10 && pending.length) {
@@ -175,15 +189,13 @@ async function sync({ pilot, prepareOnly, force }) {
         const sizes = await Promise.all(uploads.map(async path => (await stat(join(staging, path))).size));
         const bytes = sizes.reduce((sum, size) => sum + size, 0);
         // Reserve both files before either upload. Keep the reservation on uncertain failures.
-        if (stopped || quota(used, bytes) === "stop") {
+        const next = quota(used, bytes);
+        if (stopped || next.stop) {
           stopped = true;
           break;
         }
         used += bytes;
-        if (!warned && quota(used, 0) === "warn") {
-          warned = true;
-          await notify("R2 媒体用量已达 8 GB，超过 9 GB 前将暂停上传。");
-        }
+        await checkWarning(next.warningGB);
         for (const path of uploads) {
           await storage(path, join(staging, path), plan.previewOnly);
         }
@@ -211,7 +223,7 @@ async function sync({ pilot, prepareOnly, force }) {
   if (stopped && (!prev.stopped || now >= prev.checkAfter)) {
     await notify(cloudLimit
       ? "媒体云端额度触发保护，本轮暂停。请检查当日操作次数和已预留的存储空间。"
-      : "R2 媒体上传已暂停，新增文件将超过 9 GB。请检查存储用量。");
+      : `R2 媒体上传已暂停，新增文件将超过 ${maxStorageGB} GB。请检查存储用量。`);
   }
   console.log(new Date().toISOString(), { uploaded, coversOnly, originalOnly: Object.keys(originalOnly).length,
     failures, stopped, queued: pending.length, reservedBytes: used });
@@ -222,7 +234,7 @@ async function sync({ pilot, prepareOnly, force }) {
       for (const when of Object.values(retries)) checkAfter = Math.min(checkAfter, when);
     }
     await writeFile(stateFile + ".tmp", JSON.stringify({
-      total, checkAfter, warned, stopped, retries, ignored: [...ignored], originalOnly,
+      total, checkAfter, warningGB, stopped, retries, ignored: [...ignored], originalOnly,
     }));
     await rename(stateFile + ".tmp", stateFile);
   }

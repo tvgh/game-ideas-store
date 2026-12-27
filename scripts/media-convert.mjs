@@ -3,9 +3,10 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { MB, mediaLimits } from "../web/src/lib/media-limits.ts";
 
 const execute = promisify(execFile);
-const maxSourceBytes = 100_000_000;
+const maxSourceBytes = mediaLimits.maxSourceVideoMB * MB;
 
 // No request body or range probe. If a source cannot confirm its size, retry
 // the metadata check later rather than starting an unbounded download.
@@ -133,7 +134,7 @@ export async function prepare(dir, item, request = fetch) {
   }
   if (!staged) {
     await run("curl", ["-gfsS", "--proto", "=https", "--max-time", "280", "--connect-timeout", "12",
-      "--max-filesize", video ? String(maxSourceBytes) : "24000000", "--remove-on-error",
+      "--max-filesize", String(video ? maxSourceBytes : mediaLimits.maxSourceImageMB * MB), "--remove-on-error",
       "-o", input + ".part", url]);
     await rename(input + ".part", input);
     const actual = (await stat(input)).size;

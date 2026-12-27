@@ -13,6 +13,7 @@ for binary in ffmpeg ffprobe cwebp; do command -v "$binary" >/dev/null; done
 test -f scripts/media-sync.mjs
 test -f scripts/media-convert.mjs
 test -f web/src/lib/media.ts
+test -f web/src/lib/media-limits.ts
 mkdir -p "$HOME/Library/LaunchAgents"
 tmp="$(mktemp "$root/job.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT

@@ -1,6 +1,3 @@
-// Decimal MB. This is a write limit only. Existing larger objects remain playable.
-export const maxVideoBytes = 20_000_000;
-
 // Shared with the Mac mini synchronizer. Only these public asset paths are eligible.
 // An X delivery tag can vary between posts without changing the file.
 export function mediaKeys(raw: string | null) {
