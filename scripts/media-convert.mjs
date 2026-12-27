@@ -74,7 +74,10 @@ async function transcode(input, output) {
       ? ["-c:a", "copy"] : ["-c:a", hardware ? "aac_at" : "aac", "-b:a", "80k"];
     const options = hardware && !lowBitrate
       ? ["-hwaccel", "videotoolbox", "-hwaccel_output_format", "videotoolbox_vld"] : ["-threads", "2"];
-    await ffmpeg(input, ["-map", "0:v:0", "-map", "0:a:0?", ...video, ...audio, "-movflags", "+faststart", output], options);
+    // A variable-rate stream can report a final frame extending past the end of
+    // the MP4 timeline. Limit padding to that timeline and still verify the result.
+    await ffmpeg(input, ["-map", "0:v:0", "-map", "0:a:0?", ...video, ...audio,
+      "-t", String(src.duration), "-movflags", "+faststart", output], options);
   }
   if (src.codec_name === "h264" && src.pix_fmt === "yuv420p") {
     await encode(true).catch(() => encode(false));

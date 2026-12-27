@@ -137,6 +137,7 @@ async function sync({ pilot, prepareOnly, force }) {
   let used = budget.bytes;
   let warned = prev.warned && used >= 8 * GB;
   let stopped = false;
+  let cloudLimit = false;
   let failures = 0;
   let uploaded = 0;
   console.log(new Date().toISOString(), { total, items: items.length, pending: pending.length, bytes, budget });
@@ -170,7 +171,7 @@ async function sync({ pilot, prepareOnly, force }) {
       } catch (error) {
         console.error("failed", item.file, error.message);
         if (error.message === "Media storage HTTP 429") {
-          await notify("媒体云端额度触发保护，本轮暂停。请检查当日操作次数和已预留的存储空间。");
+          cloudLimit = true;
           stopped = true;
           return;
         }
@@ -182,7 +183,9 @@ async function sync({ pilot, prepareOnly, force }) {
   }
   await Promise.all(Array.from({ length: pending.length > 50 ? 6 : 2 }, worker));
   if (stopped && (!prev.stopped || now >= prev.checkAfter)) {
-    await notify("R2 媒体上传已暂停，新增文件将超过 9 GB。请检查存储用量。");
+    await notify(cloudLimit
+      ? "媒体云端额度触发保护，本轮暂停。请检查当日操作次数和已预留的存储空间。"
+      : "R2 媒体上传已暂停，新增文件将超过 9 GB。请检查存储用量。");
   }
   console.log(new Date().toISOString(), { uploaded, failures, stopped, queued: pending.length, reservedBytes: used });
   if (!pilot) {
