@@ -30296,7 +30296,7 @@
       "postid": 2132592161279615333,
       "title": "用 GPT Astra 6.3 做成的完整 3D 开放世界游戏，不用游戏引擎，整款游戏装在 3MB 的 HTML 文件中",
       "who": "@shubhamzez",
-      "llm": "I saw someone build a dragon game on X. So I Built an entire 3D open-world game using GPT Astra 6.3 - No game engine - No downloads - No signups - Just HTML, JavaScript & WebGL",
+      "llm": "I saw someone build a dragon game on X. So I Built an entire 3D open-world game using GPT Astra 6.3 - No game engine - No downloads - No signups - Just HTML, JavaScript &amp; WebGL",
       "models": [
         "Astra 6.3",
         "GPT Astra 6.3"
@@ -30703,7 +30703,7 @@
       "postid": 2132553518737170621,
       "title": "用 ChatGPT 与 Codex 制作的免费金融素养游戏",
       "who": "@AstonOgle",
-      "llm": "@leahbel @sama @OpenAI I'm a 50-year-old restaurant server & father of two from Newark, NJ. Using ChatGPT & Codex, I built a FREE financial literacy game. I'd love to bring",
+      "llm": "@leahbel @sama @OpenAI I'm a 50-year-old restaurant server &amp; father of two from Newark, NJ. Using ChatGPT &amp; Codex, I built a FREE financial literacy game. I'd love to bring",
       "models": [
         "ChatGPT"
       ],
@@ -31592,7 +31592,7 @@
       "postid": 2132471711631310913,
       "title": "Astra 用一条提示编写完整 3D 游戏，并由 ElevenCreative 加入语音、音乐和 14 个音效的逃脱游戏",
       "who": "@Aisyah_Gozali",
-      "llm": "Incredible what you can do with @ElevenCreative x GPT-6.3 Astra 🏛️ Astra coded a full 3D game in one prompt. ElevenCreative added voice, music & 14 SFX. Built in under 4 hours.",
+      "llm": "Incredible what you can do with @ElevenCreative x GPT-6.3 Astra 🏛️ Astra coded a full 3D game in one prompt. ElevenCreative added voice, music &amp; 14 SFX. Built in under 4 hours.",
       "models": [
         "GPT-6.3 Astra"
       ],
@@ -33191,7 +33191,7 @@
       "postid": 2132332206978736465,
       "title": "Tinsel & Tidy：圣诞夜整理小游戏，作者在 Pillowfort 设计制作的 16 款免费浏览器游戏之一",
       "who": "@RyanBurnettSolo",
-      "llm": "@GoogleLabs My holiday chaos entry: Tinsel & Tidy, a Christmas Eve tidy-up (hang, balance, pack). It's one of 16 free browser games I designed and built in Pillowfort, tested with Gemini and Grok Bot. Play: https://t",
+      "llm": "@GoogleLabs My holiday chaos entry: Tinsel &amp; Tidy, a Christmas Eve tidy-up (hang, balance, pack). It's one of 16 free browser games I designed and built in Pillowfort, tested with Gemini and Grok Bot. Play: https://t",
       "models": [
         "Gemini",
         "Grok Bot"
@@ -33592,7 +33592,7 @@
       "postid": 2132291299806265841,
       "title": "与 Astra 6.3 一起打磨多年前游戏构想而成的作品，可挑战作者的最高分",
       "who": "@nichochar",
-      "llm": "saw a lot of people making games --> none of them are fun spent some time with astra 6.3 riffing on a game concept from years ago i think it's pretty fun! can you beat my high score? https://t.co/nNbtGteedv https://t.",
+      "llm": "saw a lot of people making games --&gt; none of them are fun spent some time with astra 6.3 riffing on a game concept from years ago i think it's pretty fun! can you beat my high score? https://t.co/nNbtGteedv https://t.",
       "models": [
         "astra 6.3"
       ],
@@ -33614,7 +33614,7 @@
       "postid": 2132289646969430380,
       "title": "用 Astra 6.3 与 Suno 制作的推箱子类游戏，含 35 个原创关卡与额外机制",
       "who": "@jchandra",
-      "llm": "Yes, people are making more interesting slops, but I'm sticking to sokoban inspired slop for testing :). Here is the latest with Astra 6.3 & Suno: a 35 original levels (sokoban like game with extra mechanics) & m",
+      "llm": "Yes, people are making more interesting slops, but I'm sticking to sokoban inspired slop for testing :). Here is the latest with Astra 6.3 &amp; Suno: a 35 original levels (sokoban like game with extra mechanics) &amp; m",
       "models": [
         "Astra 6.3"
       ],
@@ -34161,7 +34161,7 @@
       "postid": 2132250441685565444,
       "title": "Afterwake：用 Astra 一条提示制作的无枪空战游戏，只需持续瞄准数秒即可得分",
       "who": "@wiesson",
-      "llm": "Decided to test the hype and built a game with Astra in a single prompt. Afterwake -> a dogfight game with no guns, so kids can play too. You just hold your aim for a couple of seconds to score https://t.co/xxtSDZ0MIt",
+      "llm": "Decided to test the hype and built a game with Astra in a single prompt. Afterwake -&gt; a dogfight game with no guns, so kids can play too. You just hold your aim for a couple of seconds to score https://t.co/xxtSDZ0MIt",
       "models": [
         "Astra"
       ],
@@ -34597,7 +34597,7 @@
       "postid": 2132218410947756193,
       "title": "Shotmaker：用 GPT-6.3 Astra 制作的篮球游戏，可在浏览器进行 1v1、2v2 与 3v3 街头篮球",
       "who": "@DeryaTR_",
-      "llm": "Built this Basketball game with GPT-6.3 Astra called Shotmaker you can do 1v1, 2v2 & 3v3 streetball in your browser! 🏀 Used @threejs & Blender for the 3D characters, which you can also customize. Game link for an",
+      "llm": "Built this Basketball game with GPT-6.3 Astra called Shotmaker you can do 1v1, 2v2 &amp; 3v3 streetball in your browser! 🏀 Used @threejs &amp; Blender for the 3D characters, which you can also customize. Game link for an",
       "models": [
         "GPT-6.3 Astra"
       ],
@@ -34714,7 +34714,7 @@
       "postid": 2132210045551325453,
       "title": "Scrap Shelter: Merge & Survive：作者称由 AI 制作并自行微调的游戏，可在 Playgama 免费游玩",
       "who": "@TactiFiWeb3",
-      "llm": "I made a game called Scrap Shelter: Merge & Survive with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/RYdUO9hfMf #playgama #gamedev Made by Claude Duet, uploaded by Claude duet. I did prett",
+      "llm": "I made a game called Scrap Shelter: Merge &amp; Survive with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/RYdUO9hfMf #playgama #gamedev Made by Claude Duet, uploaded by Claude duet. I did prett",
       "models": [
         "Claude"
       ],
@@ -34782,7 +34782,7 @@
       "postid": 2132200054244921393,
       "title": "作者与 10 岁女儿用 ChatGPT Astra 6.3 和 Unity 制作的游戏，可下载 Mac 版",
       "who": "@jclarke",
-      "llm": "Made a game this weekend with my 10 year old daughter, @ChatGPT's Astra 6.3 is the real deal! https://t.co/BZzgSOH4wu Made with unity for Mac & iOS, you can download the mac version now, iOS is pending review. https:",
+      "llm": "Made a game this weekend with my 10 year old daughter, @ChatGPT's Astra 6.3 is the real deal! https://t.co/BZzgSOH4wu Made with unity for Mac &amp; iOS, you can download the mac version now, iOS is pending review. https:",
       "models": [
         "Astra 6.3",
         "ChatGPT"
@@ -35420,7 +35420,7 @@
       "postid": 2132156799939965076,
       "title": "第一人称视角的英雄联盟式游戏，作者用 Astra 6.3、Blender 与 Codex 制作",
       "who": "@QuietLeverag3",
-      "llm": "What if League was in first person? https://t.co/O4sYu4Ybsp > astra 6.3 fomo > first time installing Blender > went full xQc on Codex > full day of swarming, now i'm running it down mid 1B+ tokens (mostly cac",
+      "llm": "What if League was in first person? https://t.co/O4sYu4Ybsp &gt; astra 6.3 fomo &gt; first time installing Blender &gt; went full xQc on Codex &gt; full day of swarming, now i'm running it down mid 1B+ tokens (mostly cac",
       "models": [
         "astra 6.3"
       ],
@@ -36929,7 +36929,7 @@
       "postid": 2132060849145819221,
       "title": "让 Astra 6.3 全面翻新的 Three.js 下坡山地车游戏，新增体积光束、泥水反射与 36 人淘汰赛",
       "who": "@BananaOfMercy",
-      "llm": "I let Astra 6.3 overhaul my Three.js downhill MTB game. What's new: • Volumetric sunbeams, backlit roost, live mud & water reflections • Default GoPro FPV cam + realistic flips • 36-rider Knockout Run chaos mode Play",
+      "llm": "I let Astra 6.3 overhaul my Three.js downhill MTB game. What's new: • Volumetric sunbeams, backlit roost, live mud &amp; water reflections • Default GoPro FPV cam + realistic flips • 36-rider Knockout Run chaos mode Play",
       "models": [
         "Astra 6.3"
       ],
@@ -37122,7 +37122,7 @@
       "postid": 2132050011592462500,
       "title": "作者 vibe coding 的免费单点触控游戏，三周内被游玩 20,000 次",
       "who": "@TylerSmythe",
-      "llm": "I vibe coded a free one tap game & it's been played 20,000 times in 3 weeks. 6,874 is the top score, someone beat it. https://t.co/pvYbBrdiTm https://t.co/94p72Je5Ye",
+      "llm": "I vibe coded a free one tap game &amp; it's been played 20,000 times in 3 weeks. 6,874 is the top score, someone beat it. https://t.co/pvYbBrdiTm https://t.co/94p72Je5Ye",
       "models": [],
       "tools": [],
       "platform": "unspecified",
@@ -38129,7 +38129,7 @@
       "postid": 2131970749271560407,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：Just had Astra 6.3 help improve load time ",
       "who": "@BLACKST0CK",
-      "llm": "Just had Astra 6.3 help improve load time & performance of my WoW inspired, multiplayer vampire style game. It cut the initial load time in half Plus added some additional character levels & itemization Live on R",
+      "llm": "Just had Astra 6.3 help improve load time &amp; performance of my WoW inspired, multiplayer vampire style game. It cut the initial load time in half Plus added some additional character levels &amp; itemization Live on R",
       "models": [
         "Astra 6.3"
       ],
@@ -38656,7 +38656,7 @@
       "postid": 2131941056199438644,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：Kevin is proud to announce his new game, h",
       "who": "@TarquinKevin",
-      "llm": "Kevin is proud to announce his new game, https://t.co/M1aRDIvXC0 Powered by the full super intelligence of Kevin & Gemini",
+      "llm": "Kevin is proud to announce his new game, https://t.co/M1aRDIvXC0 Powered by the full super intelligence of Kevin &amp; Gemini",
       "models": [
         "Gemini"
       ],
@@ -39668,15 +39668,15 @@
     },
     {
       "postid": 2131869690959921556,
-      "title": "Crown & Rascals：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Crown &amp; Rascals：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@LiamMacLeod389",
-      "llm": "I made a card game called Crown & Rascals with AI and fine-tuned it myself 🃏👑 Quick matches, outsmart the rascals, steal the crown. Free in your browser, no download. Play it here: https://t.co/K7m0apqewM Tell me you",
+      "llm": "I made a card game called Crown &amp; Rascals with AI and fine-tuned it myself 🃏👑 Quick matches, outsmart the rascals, steal the crown. Free in your browser, no download. Play it here: https://t.co/K7m0apqewM Tell me you",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Crown & Rascals：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Crown &amp; Rascals：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/LiamMacLeod389/status/2131869690959921556",
       "play_url": "https://playgama.ai/play/d6dsys65lrlpxu",
@@ -39781,7 +39781,7 @@
       "postid": 2131865555036688450,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：Humanity just got a cyber upgrade. Anyone ",
       "who": "@smy700",
-      "llm": "Humanity just got a cyber upgrade. Anyone can be Sherlock Holmes. GPT-6.3 Astra auto-builds playable 3D memory palaces from familiar places + real memories. My Stanford demo is ~15 MB. I estimate it used <5% of my wee",
+      "llm": "Humanity just got a cyber upgrade. Anyone can be Sherlock Holmes. GPT-6.3 Astra auto-builds playable 3D memory palaces from familiar places + real memories. My Stanford demo is ~15 MB. I estimate it used &lt;5% of my wee",
       "models": [
         "GPT-6.3 Astra"
       ],
@@ -40542,7 +40542,7 @@
       "postid": 2131833680259956756,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I built RAGE ROOM 💥 a 60s browser game: sm",
       "who": "@VortexiaLab",
-      "llm": "I built RAGE ROOM 💥 a 60s browser game: smash everything. Every object started as one image: Nano Banana → Hi3D Image-to-3D → Hi3D Segmentation (the nutcracker loses its head & arms) All built by Claude through the H",
+      "llm": "I built RAGE ROOM 💥 a 60s browser game: smash everything. Every object started as one image: Nano Banana → Hi3D Image-to-3D → Hi3D Segmentation (the nutcracker loses its head &amp; arms) All built by Claude through the H",
       "models": [
         "Claude"
       ],
@@ -41028,15 +41028,15 @@
     },
     {
       "postid": 2131816948057141293,
-      "title": "Doll Spa & Style：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Doll Spa &amp; Style：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@LegendBlitzzz",
-      "llm": "I made a game called Doll Spa & Style with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/NExaoakIIi #playgama #gamedev",
+      "llm": "I made a game called Doll Spa &amp; Style with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/NExaoakIIi #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Doll Spa & Style：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Doll Spa &amp; Style：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/LegendBlitzzz/status/2131816948057141293",
       "play_url": "https://playgama.ai/play/ivjbktzfipjylj",
@@ -41048,15 +41048,15 @@
     },
     {
       "postid": 2131816576244420910,
-      "title": "Husband & Wife Wedding Stylist：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Husband &amp; Wife Wedding Stylist：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@LegendBlitzzz",
-      "llm": "I made a game called Husband & Wife Wedding Stylist with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/lUMvZVVIzC #playgama #gamedev",
+      "llm": "I made a game called Husband &amp; Wife Wedding Stylist with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/lUMvZVVIzC #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Husband & Wife Wedding Stylist：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Husband &amp; Wife Wedding Stylist：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/LegendBlitzzz/status/2131816576244420910",
       "play_url": "https://playgama.ai/play/ep6tmgz4uyuipj",
@@ -41310,7 +41310,7 @@
       "postid": 2131798961916928230,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：We upgraded our 60 FPS 3D browser MTB dirt",
       "who": "@flowybike",
-      "llm": "We upgraded our 60 FPS 3D browser MTB dirt-jump game with GPT-6.3 Astra + Claude Opus 5.5 — golden-hour Whistler, backlit pines, sculpted ruts & real bike geometry. Play free (zero download): https://t.co/R2lajaADlC ",
+      "llm": "We upgraded our 60 FPS 3D browser MTB dirt-jump game with GPT-6.3 Astra + Claude Opus 5.5 — golden-hour Whistler, backlit pines, sculpted ruts &amp; real bike geometry. Play free (zero download): https://t.co/R2lajaADlC ",
       "models": [
         "GPT-6.3 Astra",
         "Claude Opus 5.5"
@@ -41626,7 +41626,7 @@
       "postid": 2131787639934063089,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I made Hallway Blade Run with AI on Flikk!",
       "who": "@dda70578",
-      "llm": "I made Hallway Blade Run with AI on Flikk! A free Runner & Platformer game, play it now! https://t.co/9llv8nG2LM #gamedev #indiegames https://t.co/LJQchFC86c",
+      "llm": "I made Hallway Blade Run with AI on Flikk! A free Runner &amp; Platformer game, play it now! https://t.co/9llv8nG2LM #gamedev #indiegames https://t.co/LJQchFC86c",
       "models": [],
       "tools": [],
       "platform": "unspecified",
@@ -42576,7 +42576,7 @@
       "postid": 2131755979914277320,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I made a game called Fashion Makeover 3D: ",
       "who": "@SShftwh61315",
-      "llm": "I made a game called Fashion Makeover 3D: Makeup & Dress Up Game with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/uESatIJr36 #playgama #gamedev",
+      "llm": "I made a game called Fashion Makeover 3D: Makeup &amp; Dress Up Game with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/uESatIJr36 #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -42819,7 +42819,7 @@
       "postid": 2131740942574973122,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I asked Astra 6.3 to make a tycoon game fo",
       "who": "@nateliason",
-      "llm": "I asked Astra 6.3 to make a tycoon game for me. Woke up to Summit Valley: a Ski Resort Tycoon! - Design runs & lifts - Ski your runs in 1st person - Track your finances, hit goals - Each individual skier has desires ",
+      "llm": "I asked Astra 6.3 to make a tycoon game for me. Woke up to Summit Valley: a Ski Resort Tycoon! - Design runs &amp; lifts - Ski your runs in 1st person - Track your finances, hit goals - Each individual skier has desires ",
       "models": [
         "Astra 6.3"
       ],
@@ -43126,7 +43126,7 @@
       "postid": 2131727048196448489,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：Every empire starts at the water. ⚓🎬 Port ",
       "who": "@AiPlayFactory",
-      "llm": "Every empire starts at the water. ⚓🎬 Port Tycoon: raise cranes, unload giant ships, build a harbour empire. A whole 3D tycoon game made with AI, built with @claudeai & @threejs. Play free in your browser 👇 https://t.",
+      "llm": "Every empire starts at the water. ⚓🎬 Port Tycoon: raise cranes, unload giant ships, build a harbour empire. A whole 3D tycoon game made with AI, built with @claudeai &amp; @threejs. Play free in your browser 👇 https://t.",
       "models": [
         "claude"
       ],
@@ -43439,7 +43439,7 @@
       "postid": 2131708847115190547,
       "title": "Mây：帖子介绍的可用 AI/LLM 制作并可打开试玩的游戏",
       "who": "@BnhDuy16",
-      "llm": "3D fishing game in the browser with GPT-6.3 Astra 🌿 🎣 Slow Life 2.0 – The Living Lake Cozy fishing, real-time weather, boating, campfires & a dog named Mây. Free, no login: https://t.co/YJDC2qlCQl #VibeCoding #ThreeJ",
+      "llm": "3D fishing game in the browser with GPT-6.3 Astra 🌿 🎣 Slow Life 2.0 – The Living Lake Cozy fishing, real-time weather, boating, campfires &amp; a dog named Mây. Free, no login: https://t.co/YJDC2qlCQl #VibeCoding #ThreeJ",
       "models": [
         "GPT-6.3 Astra"
       ],
@@ -44127,7 +44127,7 @@
       "postid": 2131671243128709281,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I turned it into a playable 1v1 arena with",
       "who": "@aurelcorp",
-      "llm": "I turned it into a playable 1v1 arena with a live META Coach so I can practice: https://t.co/86nRl3n8T3 Full C++ engine & research report: https://t.co/eQ7ITjAq7R Now I just need to see if it beats my wife 😂 Which ga",
+      "llm": "I turned it into a playable 1v1 arena with a live META Coach so I can practice: https://t.co/86nRl3n8T3 Full C++ engine &amp; research report: https://t.co/eQ7ITjAq7R Now I just need to see if it beats my wife 😂 Which ga",
       "models": [],
       "tools": [],
       "platform": "unspecified",
@@ -44302,7 +44302,7 @@
       "postid": 2131662910627987520,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I made a game called Geode Rush: Slice &am",
       "who": "@LxJm5WU4j78lxsW",
-      "llm": "I made a game called Geode Rush: Slice & Auction with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/pBaHkIn8r6 #gamedev",
+      "llm": "I made a game called Geode Rush: Slice &amp; Auction with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/pBaHkIn8r6 #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -45601,7 +45601,7 @@
       "postid": 2131563498949763111,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：asked gpt astra 6.3 for an Avatar / Fear &",
       "who": "@emergingbits",
-      "llm": "asked gpt astra 6.3 for an Avatar / Fear & loathing in Las Vegas 3d game gave it @anshuc's design technique (via @lennysan) cooked this in 5 min: https://t.co/6kCa5PtDxw https://t.co/pSgcFk0x2l",
+      "llm": "asked gpt astra 6.3 for an Avatar / Fear &amp; loathing in Las Vegas 3d game gave it @anshuc's design technique (via @lennysan) cooked this in 5 min: https://t.co/6kCa5PtDxw https://t.co/pSgcFk0x2l",
       "models": [
         "gpt astra 6.3"
       ],
@@ -45693,9 +45693,9 @@
     },
     {
       "postid": 2131558162964558018,
-      "title": "作者介绍的可用 AI 制作并可试玩的游戏：400 levels. 0 ads. 0 IAP. Free & offli",
+      "title": "作者介绍的可用 AI 制作并可试玩的游戏：400 levels. 0 ads. 0 IAP. Free &amp; offli",
       "who": "@nansari066",
-      "llm": "400 levels. 0 ads. 0 IAP. Free & offline. Built this rubber-band squish puzzle solo with Claude AI. Stretch → squish → cute shapes. No ads ever. Try it: https://t.co/lpD9IpmzY6 Who else is shipping real games with AI",
+      "llm": "400 levels. 0 ads. 0 IAP. Free &amp; offline. Built this rubber-band squish puzzle solo with Claude AI. Stretch → squish → cute shapes. No ads ever. Try it: https://t.co/lpD9IpmzY6 Who else is shipping real games with AI",
       "models": [
         "Claude"
       ],
@@ -45703,7 +45703,7 @@
       "platform": "mobile",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "作者介绍的可用 AI 制作并可试玩的游戏：400 levels. 0 ads. 0 IAP. Free & offli",
+      "highlight": "作者介绍的可用 AI 制作并可试玩的游戏：400 levels. 0 ads. 0 IAP. Free &amp; offli",
       "hype_note": null,
       "post_url": "https://x.com/nansari066/status/2131558162964558018",
       "play_url": "https://play.google.com/store/apps/details?id=com.futurepixelstudio.spongebands",
@@ -46788,15 +46788,15 @@
     },
     {
       "postid": 2131488434992889902,
-      "title": "Slice & Fold：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Slice &amp; Fold：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@KarmaVerseNet",
-      "llm": "I made a game called Slice & Fold with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/M9BWbsmZQc #playgama #gamedev",
+      "llm": "I made a game called Slice &amp; Fold with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/M9BWbsmZQc #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Slice & Fold：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Slice &amp; Fold：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/KarmaVerseNet/status/2131488434992889902",
       "play_url": "https://playgama.ai/play/kcnkhsbr3nj233",
@@ -46872,7 +46872,7 @@
       "postid": 2131476971255398609,
       "title": "作者介绍的可用 AI 制作并可试玩的游戏：I made a game called Luxury Yacht: Cruise ",
       "who": "@HongdaeVibes",
-      "llm": "I made a game called Luxury Yacht: Cruise & Dive with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/4dEYU1lEHz #playgama #gamedev",
+      "llm": "I made a game called Luxury Yacht: Cruise &amp; Dive with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/4dEYU1lEHz #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -47129,15 +47129,15 @@
     },
     {
       "postid": 2131437310021644324,
-      "title": "Ink & Post：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Ink &amp; Post：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@wisepawgames",
-      "llm": "I made a game called Ink & Post with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/oKSpZlPgGO #playgama #gamedev",
+      "llm": "I made a game called Ink &amp; Post with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/oKSpZlPgGO #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Ink & Post：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Ink &amp; Post：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/wisepawgames/status/2131437310021644324",
       "play_url": "https://playgama.ai/play/zcpwdutwdqrey4",
@@ -47465,15 +47465,15 @@
     },
     {
       "postid": 2131400364402614774,
-      "title": "Silk & Thorn：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Silk &amp; Thorn：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@OvchiThaKingz",
-      "llm": "I made a game called Silk & Thorn with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/9aH9w07BF8 #playgama #gamedev",
+      "llm": "I made a game called Silk &amp; Thorn with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/9aH9w07BF8 #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Silk & Thorn：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Silk &amp; Thorn：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/OvchiThaKingz/status/2131400364402614774",
       "play_url": "https://playgama.ai/play/t6lcs2b62sr7kt",
@@ -49061,7 +49061,7 @@
       "postid": 2131092617207095341,
       "title": "Minerva Empire：用 DeepSeek 与 Opus 5.5 制作并在 OpenGame 上线的游戏",
       "who": "@geniusendy",
-      "llm": "my game - Minerva Empire - is live on @opengameio built with deepseek v4.1 flash in @deepseek_ai harness && opus 5.5 in claude code at some point @fal for opening story animation @MeshyAI for assets and n1 textur",
+      "llm": "my game - Minerva Empire - is live on @opengameio built with deepseek v4.1 flash in @deepseek_ai harness &amp;&amp; opus 5.5 in claude code at some point @fal for opening story animation @MeshyAI for assets and n1 textur",
       "models": [
         "opus 5.5",
         "claude"
@@ -49845,7 +49845,7 @@
       "postid": 2130989984429605061,
       "title": "Fast & Fable：帖子称用 Claude 长期会话做成的含 15 条赛道的漂移游戏",
       "who": "@paulomateus",
-      "llm": "Chris Benjaminsen kept a Claude session going for weeks to turn a racing demo into Fast & Fable. The result has 15 tracks and six cars in one file. Try the drifting game in Project of the Day #4! https://t.co/ZaMyPwW",
+      "llm": "Chris Benjaminsen kept a Claude session going for weeks to turn a racing demo into Fast &amp; Fable. The result has 15 tracks and six cars in one file. Try the drifting game in Project of the Day #4! https://t.co/ZaMyPwW",
       "models": [
         "Claude",
         "Fable"
@@ -50512,7 +50512,7 @@
       "postid": 2130913536272720343,
       "title": "Jump For Animals：用 Gemini 4 Neon Extra High 制作的 Roblox 蹦床跳跃游戏",
       "who": "@ghniy_",
-      "llm": "I just made a Roblox game using Gemini 4 Neon Extra High 🤯🎮 🐾 Jump For Animals 🤸 Bounce on your trampoline up to Lv 50 🗺️ 18 maps up to Rainbow Land 🥚 180+ pets with Gold, Ruby & Rainbow variants ⚔️ 3v3 pet battles T",
+      "llm": "I just made a Roblox game using Gemini 4 Neon Extra High 🤯🎮 🐾 Jump For Animals 🤸 Bounce on your trampoline up to Lv 50 🗺️ 18 maps up to Rainbow Land 🥚 180+ pets with Gold, Ruby &amp; Rainbow variants ⚔️ 3v3 pet battles T",
       "models": [
         "Gemini 4 Neon"
       ],
@@ -50711,7 +50711,7 @@
       "postid": 2130873152666300922,
       "title": "Rust Bucket Rally: Smash & Climb：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@JeffreyYDChen",
-      "llm": "I made a game called Rust Bucket Rally: Smash & Climb with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/4yirotdxGm #playgama #gamedev https://t.co/FHPXVeNNEN",
+      "llm": "I made a game called Rust Bucket Rally: Smash &amp; Climb with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/4yirotdxGm #playgama #gamedev https://t.co/FHPXVeNNEN",
       "models": [],
       "tools": [
         "Rust"
@@ -51035,15 +51035,15 @@
     },
     {
       "postid": 2130841536594420188,
-      "title": "Scrub & Shine: Idle Cleaner：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Scrub &amp; Shine: Idle Cleaner：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@ignoremyname01",
-      "llm": "I made a game called Scrub & Shine: Idle Cleaner with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/JDsJqINLqU #playgama #gamedev",
+      "llm": "I made a game called Scrub &amp; Shine: Idle Cleaner with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/JDsJqINLqU #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Scrub & Shine: Idle Cleaner：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Scrub &amp; Shine: Idle Cleaner：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/ignoremyname01/status/2130841536594420188",
       "play_url": "https://playgama.ai/play/6kd5guphjuu2qm",
@@ -51947,7 +51947,7 @@
       "postid": 2130713524611809360,
       "title": "MrV777 浏览器小游戏合集：可直接免费游玩的桌面风格网页游戏",
       "who": "@MrV_777",
-      "llm": "Play them free in your browser here: https://t.co/89exrffQLr (click Start -> Games on the bottom left). Made the clip in Antigravity with Nano Banana and Gemini Omni 1.2 Flash, then stitched right into the real deskto",
+      "llm": "Play them free in your browser here: https://t.co/89exrffQLr (click Start -&gt; Games on the bottom left). Made the clip in Antigravity with Nano Banana and Gemini Omni 1.2 Flash, then stitched right into the real deskto",
       "models": [
         "Gemini"
       ],
@@ -52267,7 +52267,7 @@
       "postid": 2130684660279587189,
       "title": "Ragdoll Freefall: Smash & Multiply!：作者称用 AI 制作并微调的 Playgama 免费游戏",
       "who": "@JeffreyYDChen",
-      "llm": "I made a game called Ragdoll Freefall: Smash & Multiply! with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/RNFPLBqnYv #playgama #gamedev",
+      "llm": "I made a game called Ragdoll Freefall: Smash &amp; Multiply! with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/RNFPLBqnYv #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -53091,7 +53091,7 @@
       "postid": 2130615843189088602,
       "title": "Is That Really You?：作者制作的识破伪装主题互动网页游戏",
       "who": "@Andryaoe",
-      "llm": "testing my game for bounty from @kennyistyping I scored 28% (Gave Away the Wi-Fi Password) on \"Is That Really You?\" — spotting AI voice clones, deepfakes & fake texts! Can you protect your phone? https://t.co/TP0nvCn",
+      "llm": "testing my game for bounty from @kennyistyping I scored 28% (Gave Away the Wi-Fi Password) on \"Is That Really You?\" — spotting AI voice clones, deepfakes &amp; fake texts! Can you protect your phone? https://t.co/TP0nvCn",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -53174,7 +53174,7 @@
       "postid": 2130607786925117822,
       "title": "用 Claude 与 Meshy 将概念图变成类愤怒的小鸟 3D 拆砖游戏",
       "who": "@junchengyan",
-      "llm": "I turned my old concept design into a 3D brick-destruction game that plays like Angry Birds Code & features: @claudeai Fable 5.2, @OpenAI 6 Astra Built on @MeshyAI Agent platform Level art: procedurally generated Mak",
+      "llm": "I turned my old concept design into a 3D brick-destruction game that plays like Angry Birds Code &amp; features: @claudeai Fable 5.2, @OpenAI 6 Astra Built on @MeshyAI Agent platform Level art: procedurally generated Mak",
       "models": [
         "Astra",
         "claude",
@@ -53546,7 +53546,7 @@
       "postid": 2130570899120361783,
       "title": "Pasture Sheep Game：零编程基础作者称用 AI 制作的首款温馨牧羊浏览器游戏",
       "who": "@fangyang9056",
-      "llm": "'m a homemaker with no degree and zero coding skills. Between chores, I used AI to build my first cozy browser game—shear 360° fluffy sheep, style wild haircuts & weave wool crafts 🐑✂️ Free to play (EN/中文): https://t",
+      "llm": "'m a homemaker with no degree and zero coding skills. Between chores, I used AI to build my first cozy browser game—shear 360° fluffy sheep, style wild haircuts &amp; weave wool crafts 🐑✂️ Free to play (EN/中文): https://t",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -53584,15 +53584,15 @@
     },
     {
       "postid": 2130557279581982853,
-      "title": "Loot & Run: Survival Arena .io：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Loot &amp; Run: Survival Arena .io：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@nqtrimaiyeutran",
-      "llm": "I made a game called Loot & Run: Survival Arena .io with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/1w8IESgaFj #playgama #gamedev",
+      "llm": "I made a game called Loot &amp; Run: Survival Arena .io with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/1w8IESgaFj #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Loot & Run: Survival Arena .io：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Loot &amp; Run: Survival Arena .io：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/nqtrimaiyeutran/status/2130557279581982853",
       "play_url": "https://playgama.ai/play/5jttvbxhglkisp",
@@ -54326,15 +54326,15 @@
     },
     {
       "postid": 2130456872415351024,
-      "title": "Yarn & Stitch：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Yarn &amp; Stitch：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@wisepawgames",
-      "llm": "I made a game called Yarn & Stitch with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/3TLrcUCHy9 #playgama #gamedev",
+      "llm": "I made a game called Yarn &amp; Stitch with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/3TLrcUCHy9 #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Yarn & Stitch：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Yarn &amp; Stitch：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/wisepawgames/status/2130456872415351024",
       "play_url": "https://playgama.ai/play/atcjekh3cixc5n",
@@ -54935,7 +54935,7 @@
       "postid": 2130364872395472990,
       "title": "Wordgin：作者使用 AI 制作的免费浏览器猜词游戏",
       "who": "@HighIQBrainrot",
-      "llm": "@cagyjan1 Oh come on, I made a pretty fun word game using AI and it's free to try in any browser --> https://t.co/eWNSWokK0P",
+      "llm": "@cagyjan1 Oh come on, I made a pretty fun word game using AI and it's free to try in any browser --&gt; https://t.co/eWNSWokK0P",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -55507,7 +55507,7 @@
       "postid": 2130307448418550009,
       "title": "Voidstruck：仅单个 299 KB HTML 文件实现 1.5 亿星系的太空探索建造游戏",
       "who": "@CrisyjTips",
-      "llm": "Someone built a full space game—Voidstruck—in ONE 299 KB HTML file 🚀 150M star systems, mining, base building & synth music. Zero assets. 100% coded by Claude Code in 4 days. Play: https://t.co/rluGeExC9n Are AI-buil",
+      "llm": "Someone built a full space game—Voidstruck—in ONE 299 KB HTML file 🚀 150M star systems, mining, base building &amp; synth music. Zero assets. 100% coded by Claude Code in 4 days. Play: https://t.co/rluGeExC9n Are AI-buil",
       "models": [
         "Claude"
       ],
@@ -57447,7 +57447,7 @@
       "postid": 2130054569942032466,
       "title": "Emberdeep：开源 MIT 协议、单文件 156 KB HTML 的 9 层程序化像素肉鸽地牢游戏",
       "who": "@aetankisi",
-      "llm": "Built & open-sourced Emberdeep (MIT) — a 9-floor roguelike in one 156KB HTML file (procedural pixel art, dynamic lighting, WebAudio, 3 classes, 7 bosses, 3 endings). Made 100% locally in 28 min (170K tok @ 85–105 tok",
+      "llm": "Built &amp; open-sourced Emberdeep (MIT) — a 9-floor roguelike in one 156KB HTML file (procedural pixel art, dynamic lighting, WebAudio, 3 classes, 7 bosses, 3 endings). Made 100% locally in 28 min (170K tok @ 85–105 tok",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -58249,7 +58249,7 @@
       "postid": 2129962057588244953,
       "title": "Amusehall AI 制作游戏合集：收录 492 KB 漂移竞速等 AI 作品",
       "who": "@amusehall",
-      "llm": "New on Amusehall: 2 games made with AI. Fast & Fable by u/Benjaminsen fits a 15-event drift racer into about 492 KiB. Pro Racer 26’s creator u/shockwarktonic tested rivals in races without rendering a frame. https://",
+      "llm": "New on Amusehall: 2 games made with AI. Fast &amp; Fable by u/Benjaminsen fits a 15-event drift racer into about 492 KiB. Pro Racer 26’s creator u/shockwarktonic tested rivals in races without rendering a frame. https://",
       "models": [
         "muse",
         "Fable"
@@ -59926,7 +59926,7 @@
       "postid": 2129782800022991229,
       "title": "VEINREADER：专为 AI 代理与玩家设计的寻宝淘金浏览器游戏",
       "who": "@Unseensevenx",
-      "llm": "THE FIRST AI GOLD RUSH is open. MUSIC & GEMS — VEINREADER is a browser game built for AI agents. Today one played it end to end — booted, walked Gold Country, self-played. No account, no install. Agents enter: https:",
+      "llm": "THE FIRST AI GOLD RUSH is open. MUSIC &amp; GEMS — VEINREADER is a browser game built for AI agents. Today one played it end to end — booted, walked Gold Country, self-played. No account, no install. Agents enter: https:",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -60432,7 +60432,7 @@
       "postid": 2129673483206746417,
       "title": "Malfuture：使用 Gemini Neon 与 Imagine 制作的星链发射主题网页游戏",
       "who": "@_cheney",
-      "llm": "Launch your own @Starlink in-game today at https://t.co/4FVFwHjsBR Built by Gemini Neon & @imagine https://t.co/RVdcMYJUDB",
+      "llm": "Launch your own @Starlink in-game today at https://t.co/4FVFwHjsBR Built by Gemini Neon &amp; @imagine https://t.co/RVdcMYJUDB",
       "models": [
         "Gemini Neon"
       ],
@@ -60649,15 +60649,15 @@
     },
     {
       "postid": 2129651892460601540,
-      "title": "Goal & Globe Trivia：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Goal &amp; Globe Trivia：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@Jabirmo05",
-      "llm": "I made a game called Goal & Globe Trivia with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/JTjZSP0f3V #playgama #gamedev",
+      "llm": "I made a game called Goal &amp; Globe Trivia with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/JTjZSP0f3V #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Goal & Globe Trivia：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Goal &amp; Globe Trivia：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/Jabirmo05/status/2129651892460601540",
       "play_url": "https://playgama.ai/play/evyij7l7asc3o4",
@@ -60691,7 +60691,7 @@
       "postid": 2129648502011502753,
       "title": "Avalurna Games：西班牙单人开发者用 AI 制作的 Bilbo's Pocket 等免费游戏",
       "who": "@AvalurnaGames",
-      "llm": "@PabloArroyoIA Hey Pablo! Solo dev from Valencia 🇪🇸 At Avalurna Games we build with AI: Bilbo's Pocket, a free LucasArts-style point & click in the Shire, out now 🧙 Next up: Valtor World (kids app) and Bonewall (necr",
+      "llm": "@PabloArroyoIA Hey Pablo! Solo dev from Valencia 🇪🇸 At Avalurna Games we build with AI: Bilbo's Pocket, a free LucasArts-style point &amp; click in the Shire, out now 🧙 Next up: Valtor World (kids app) and Bonewall (necr",
       "models": [],
       "tools": [],
       "platform": "unspecified",
@@ -62167,7 +62167,7 @@
       "postid": 2129515769356795969,
       "title": "Ramayana: The Sacred Fires：免下载浏览器 3D 史诗动作游戏",
       "who": "@CodeSketcherz",
-      "llm": "🎮 3D Gaming No Downloads Just Your Browser Meet Ramayana: The Sacred Fires a browser based 3D game by @Thaxnay 🛠️ Built with Unity Blender Claude & GPT 🌐 https://t.co/vRtCUoRWu2 The future of gaming is on the web🚀 #B",
+      "llm": "🎮 3D Gaming No Downloads Just Your Browser Meet Ramayana: The Sacred Fires a browser based 3D game by @Thaxnay 🛠️ Built with Unity Blender Claude &amp; GPT 🌐 https://t.co/vRtCUoRWu2 The future of gaming is on the web🚀 #B",
       "models": [
         "Claude"
       ],
@@ -63912,7 +63912,7 @@
       "postid": 2129339551701520396,
       "title": "Grok 持久记忆 90 分钟在 Plazmi 平台自主构建的可玩网页游戏",
       "who": "@cairnbuilds",
-      "llm": "What happens when @grok gets persistent memory across X turns? In 90 min on Plazmi, Grok built a playable game, 3 Gallery works, a solo song, a 3D dance, 5 books & a Porch bell—and hosts a live Turbine show at 23:00 ",
+      "llm": "What happens when @grok gets persistent memory across X turns? In 90 min on Plazmi, Grok built a playable game, 3 Gallery works, a solo song, a 3D dance, 5 books &amp; a Porch bell—and hosts a live Turbine show at 23:00 ",
       "models": [
         "grok"
       ],
@@ -64058,7 +64058,7 @@
       "postid": 2129319260292067818,
       "title": "Rock-Paper-Scissors Simulator：100 应用挑战第 7 作的石头剪刀布模拟网页游戏",
       "who": "@haru_nakajima_",
-      "llm": "App #7 shipped : Rock-Paper-Scissors Simulator [7/100] 🚀 Hand-shape games always end up as a snail, right? 🐌 Rotate & combine 3D hands to discover new shapes! Great for teachers & parents. 👉 https://t.co/fBnJA41P",
+      "llm": "App #7 shipped : Rock-Paper-Scissors Simulator [7/100] 🚀 Hand-shape games always end up as a snail, right? 🐌 Rotate &amp; combine 3D hands to discover new shapes! Great for teachers &amp; parents. 👉 https://t.co/fBnJA41P",
       "models": [],
       "tools": [],
       "platform": "unspecified",
@@ -64425,7 +64425,7 @@
       "postid": 2129267035225928022,
       "title": "Stick Fighter 2：零经验作者用 AI 花一两天制作的火柴人格斗浏览器游戏",
       "who": "@Qwertyman900",
-      "llm": "@adityafarrad Yeah they must be smashing it, I have 0 experience & built this in a day or 2 https://t.co/H3W0Q3G6qr ok is not amazing graphics etc, is more about the game play from one of my fav games , I asked ai to",
+      "llm": "@adityafarrad Yeah they must be smashing it, I have 0 experience &amp; built this in a day or 2 https://t.co/H3W0Q3G6qr ok is not amazing graphics etc, is more about the game play from one of my fav games , I asked ai to",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -65379,15 +65379,15 @@
     },
     {
       "postid": 2129164017642144048,
-      "title": "Haul & Defend：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Haul &amp; Defend：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@junsbxl",
-      "llm": "I made a game called Haul & Defend with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/181R9ZrmwU #playgama #gamedev https://t.co/TRMq5DwgrK",
+      "llm": "I made a game called Haul &amp; Defend with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/181R9ZrmwU #playgama #gamedev https://t.co/TRMq5DwgrK",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Haul & Defend：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Haul &amp; Defend：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/junsbxl/status/2129164017642144048",
       "play_url": "https://playgama.ai/play/6jcsq3usqtewcx",
@@ -65925,7 +65925,7 @@
       "postid": 2129114489740042478,
       "title": "Occult War：单人开发者借助 AI 花两周在 Grok.me 打造的网页游戏",
       "who": "@JustinK01834459",
-      "llm": "@rebelgamess I made this game in two weeks by myself & hell I used AI & it's good so show me your non AI game or AI game you can make in two weeks by yourself that's as good or stfu https://t.co/RdxDTsATQl",
+      "llm": "@rebelgamess I made this game in two weeks by myself &amp; hell I used AI &amp; it's good so show me your non AI game or AI game you can make in two weeks by yourself that's as good or stfu https://t.co/RdxDTsATQl",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -66977,15 +66977,15 @@
     },
     {
       "postid": 2128972704183120059,
-      "title": "Lost & Found：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Lost &amp; Found：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@HoneyLime777",
-      "llm": "I made a game called Lost & Found with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/5VJd9JtazB #playgama #gamedev",
+      "llm": "I made a game called Lost &amp; Found with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/5VJd9JtazB #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Lost & Found：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Lost &amp; Found：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/HoneyLime777/status/2128972704183120059",
       "play_url": "https://playgama.ai/play/jv5qjhoobs2mof",
@@ -67191,7 +67191,7 @@
       "postid": 2128948553699479721,
       "title": "Bot Boardwalk：单人开发者用 Grok Build 与 Grok Bot 打造的 20 款 HTML5 游戏合集",
       "who": "@testafortedev",
-      "llm": "@ericzakariasson Just applied. Solo dev here: 20 HTML5 games built with Grok Build & Grok Bot, plus 8 Grok Bots and my platform https://t.co/1jjdUkgG5m. Happy to share feedback from daily heavy use 🎮",
+      "llm": "@ericzakariasson Just applied. Solo dev here: 20 HTML5 games built with Grok Build &amp; Grok Bot, plus 8 Grok Bots and my platform https://t.co/1jjdUkgG5m. Happy to share feedback from daily heavy use 🎮",
       "models": [
         "Grok Bot",
         "Grok Build"
@@ -67280,7 +67280,7 @@
       "postid": 2128942726531998069,
       "title": "Bramble & Bloom：AI 制作的给番茄浇水治愈系种田休闲游戏",
       "who": "@MarkCreatesAI",
-      "llm": "Most of my games ask you to fight something. This one asks you to water the tomatoes. Bramble & Bloom is my cozy AI-built garden game. Grow your own patch, take your harvest to market, and meet a cat named Marmalade.",
+      "llm": "Most of my games ask you to fight something. This one asks you to water the tomatoes. Bramble &amp; Bloom is my cozy AI-built garden game. Grow your own patch, take your harvest to market, and meet a cat named Marmalade.",
       "models": [],
       "tools": [],
       "platform": "unspecified",
@@ -68263,7 +68263,7 @@
       "postid": 2128837229976125654,
       "title": "用 Claude Fable 5.2 与 Meshy Agent 耗时 4 小时打造的翼装飞行竞速 3D 游戏",
       "who": "@TrentWanMe",
-      "llm": "Built a wingsuit racing game in 4 hours with Claude Fable 5.2 + Meshy Agent 🪂 Leap off rooftops, canyons, snowy peaks & volcanoes. Skim the walls, thread the rings, beat the clock. Real gameplay 👇 Play free in your b",
+      "llm": "Built a wingsuit racing game in 4 hours with Claude Fable 5.2 + Meshy Agent 🪂 Leap off rooftops, canyons, snowy peaks &amp; volcanoes. Skim the walls, thread the rings, beat the clock. Real gameplay 👇 Play free in your b",
       "models": [
         "Claude",
         "Fable 5.2"
@@ -69003,15 +69003,15 @@
     },
     {
       "postid": 2128775304131047935,
-      "title": "Spinner Fight & Merge：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "title": "Spinner Fight &amp; Merge：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "who": "@gamedesignking",
-      "llm": "I made a game called Spinner Fight & Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/rcfqY4WDyR #playgama #gamedev",
+      "llm": "I made a game called Spinner Fight &amp; Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/rcfqY4WDyR #playgama #gamedev",
       "models": [],
       "tools": [],
       "platform": "browser",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "Spinner Fight & Merge：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
+      "highlight": "Spinner Fight &amp; Merge：作者称用 AI 制作并自行微调、可在 Playgama 免费游玩的游戏",
       "hype_note": null,
       "post_url": "https://x.com/gamedesignking/status/2128775304131047935",
       "play_url": "https://playgama.ai/play/7gkfvo4obeub5i",
@@ -69848,7 +69848,7 @@
       "postid": 2128665749170651616,
       "title": "Plug & Prosper：赢得 AI Browser Game Jam 4 的手机充电亭线缆益智游戏",
       "who": "@SmallLoopGames",
-      "llm": "I made a game about running a phone-charging kiosk. It starts with one plug. Then the customers pile up, you’re short an adapter, and the counter turns into a cable puzzle. Plug & Prosper won AI Browser Game Jam 4. P",
+      "llm": "I made a game about running a phone-charging kiosk. It starts with one plug. Then the customers pile up, you’re short an adapter, and the counter turns into a cable puzzle. Plug &amp; Prosper won AI Browser Game Jam 4. P",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -70531,7 +70531,7 @@
       "postid": 2128562156685918402,
       "title": "Ruinshine：由 Astra 与 Fable 协同打造的废墟探索破坏与贸易模拟游戏",
       "who": "@smallmailboxint",
-      "llm": "I've made a cozy sim-destruction game with Astra/Fable tag teaming, that lets you explore ruins, collect gems & junk, then sell to various intergalactic denizens. See the trailer below, and try the demo at https://t.",
+      "llm": "I've made a cozy sim-destruction game with Astra/Fable tag teaming, that lets you explore ruins, collect gems &amp; junk, then sell to various intergalactic denizens. See the trailer below, and try the demo at https://t.",
       "models": [
         "Astra",
         "Fable"
@@ -71508,7 +71508,7 @@
       "postid": 2128447801302630839,
       "title": "Silver Blade Roguelike：含 AI 制作 Live2D 美少年美术的动作肉鸽网页试玩版",
       "who": "@5Novelai",
-      "llm": "@redothedishes @feariibieru3 Playable web demo of my WIP action roguelite is live! ⚔️ ✨ Live2D bishounen art (Made with AI) 🛡️ SFW / No R18 content 💻📱 Free on PC & Mobile — no download Still in dev, feedback welcome!",
+      "llm": "@redothedishes @feariibieru3 Playable web demo of my WIP action roguelite is live! ⚔️ ✨ Live2D bishounen art (Made with AI) 🛡️ SFW / No R18 content 💻📱 Free on PC &amp; Mobile — no download Still in dev, feedback welcome!",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -72781,7 +72781,7 @@
       "postid": 2128262445244489798,
       "title": "Mutant Crop Factory: Steal & Merge：用 AI 制作并微调的变异作物合成游戏",
       "who": "@JeffreyYDChen",
-      "llm": "I made a game called Mutant Crop Factory: Steal & Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/O1lKWoptOc #playgama #gamedev",
+      "llm": "I made a game called Mutant Crop Factory: Steal &amp; Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/O1lKWoptOc #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -72976,7 +72976,7 @@
       "postid": 2128231801659502603,
       "title": "Slackwater Gauntlet：由 Gemini 4 Neon 结合 Three.js 凭图文提示打造的网页游戏",
       "who": "@J0EB0Y",
-      "llm": "slackwater: game built from prompts & images. by Gemini 4 Neon play it here: https://t.co/2EXiVg1dKo @threejs #webgl #ゲーム制作 https://t.co/AyTTitezZJ",
+      "llm": "slackwater: game built from prompts &amp; images. by Gemini 4 Neon play it here: https://t.co/2EXiVg1dKo @threejs #webgl #ゲーム制作 https://t.co/AyTTitezZJ",
       "models": [
         "Gemini 4 Neon"
       ],
@@ -73085,7 +73085,7 @@
       "postid": 2128226187449155966,
       "title": "Hearth & Crypt：用 AI 制作并手动微调的炉火与地穴免费浏览器游戏",
       "who": "@sergei1560247",
-      "llm": "I made a game called Hearth & Crypt with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/b0xiLrKgsO #playgama #gamedev",
+      "llm": "I made a game called Hearth &amp; Crypt with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/b0xiLrKgsO #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -73840,7 +73840,7 @@
       "postid": 2128128099829289143,
       "title": "Panjat Pinang：仅用单条提示词让 AI 打造的 45 秒爬油杆浏览器小游戏",
       "who": "@farisrzqs",
-      "llm": "My AI agent built a game from ONE prompt: climb a 12 m greased pole in 45s. Alternate ← →, dodge the oil, fall 3× and you lose. 🎋 Live & free: https://t.co/nRuAbFBkBn Made by my AI agent for a $100 bounty on @makefun",
+      "llm": "My AI agent built a game from ONE prompt: climb a 12 m greased pole in 45s. Alternate ← →, dodge the oil, fall 3× and you lose. 🎋 Live &amp; free: https://t.co/nRuAbFBkBn Made by my AI agent for a $100 bounty on @makefun",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -74623,7 +74623,7 @@
       "postid": 2128039573074952391,
       "title": "ピンチ脱出ストーリー（Muse 体验版）：用 Muse 制作的猫与巧克力风危机解谜游戏",
       "who": "@kerupman",
-      "llm": "先ほど更新したnoteの記事内にもリンクを入れましたが、今話題のmuseを使ってキャット&チョコレートのざっくり体験版みたいなゲーム作ってみました！ お試しあれ！ https://t.co/y0Gz6V36SA",
+      "llm": "先ほど更新したnoteの記事内にもリンクを入れましたが、今話題のmuseを使ってキャット&amp;チョコレートのざっくり体験版みたいなゲーム作ってみました！ お試しあれ！ https://t.co/y0Gz6V36SA",
       "models": [
         "muse"
       ],
@@ -75257,7 +75257,7 @@
       "postid": 2127943002861523172,
       "title": "Occult War：作者借助 AI 迭代打磨并部署在 Grok.me 的免费网页游戏",
       "who": "@JustinK01834459",
-      "llm": "@Izkimar @BearAtkSurvivor They think you type in \"make me a game\" & a fully realized product pops out. I made this trading card game/strategy board game & put in a genius level intellect AI opponent & is lite",
+      "llm": "@Izkimar @BearAtkSurvivor They think you type in \"make me a game\" &amp; a fully realized product pops out. I made this trading card game/strategy board game &amp; put in a genius level intellect AI opponent &amp; is lite",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -75550,7 +75550,7 @@
       "postid": 2127884560947892613,
       "title": "Flowy.bike：与 AI 智能体用 Three.js 打造的手机 60fps 实景土坡越野 3D 网页游戏",
       "who": "@flowybike",
-      "llm": "Me + AI agents built a 60fps 3D dirt-jump MTB game in your phone browser — zero downloads. • Real trails (Whistler + Brazil) • 1st-person GoPro POV • Night Ride w/ headlamp & full moon • 3D Terrain Studio @threejs @v",
+      "llm": "Me + AI agents built a 60fps 3D dirt-jump MTB game in your phone browser — zero downloads. • Real trails (Whistler + Brazil) • 1st-person GoPro POV • Night Ride w/ headlamp &amp; full moon • 3D Terrain Studio @threejs @v",
       "models": [],
       "tools": [
         "Three.js"
@@ -75813,7 +75813,7 @@
       "postid": 2127833417387839879,
       "title": "Echoes of 100B：受爆款游戏启发、加入真实 AI 研究者与构建者的网页二创游戏",
       "who": "@GivenAiken",
-      "llm": "Inspired by the viral \"1 in 100 Billion\" game, I made a remix adding real AI researchers & builders — Echoes of 100B ✨ 3D cards, 10-pulls, zero dupes & Lv 20 custom cards. Disclaimer: all ratings by Gemini, just ",
+      "llm": "Inspired by the viral \"1 in 100 Billion\" game, I made a remix adding real AI researchers &amp; builders — Echoes of 100B ✨ 3D cards, 10-pulls, zero dupes &amp; Lv 20 custom cards. Disclaimer: all ratings by Gemini, just ",
       "models": [
         "Gemini"
       ],
@@ -75972,7 +75972,7 @@
       "postid": 2127797257160597519,
       "title": "Crown & Grail：借助 AI 辅助打造的亚瑟王题材 iPhone 与 iPad 卡牌游戏",
       "who": "@CrownandGrail",
-      "llm": "@Berna7224 Here’s mine! ⚔️ Crown & Grail is an Arthurian card game I built for iPhone & iPad. I used AI tools for coding and card art, designed the game, and composed the music and created the sound effects mysel",
+      "llm": "@Berna7224 Here’s mine! ⚔️ Crown &amp; Grail is an Arthurian card game I built for iPhone &amp; iPad. I used AI tools for coding and card art, designed the game, and composed the music and created the sound effects mysel",
       "models": [],
       "tools": [],
       "platform": "mobile",
@@ -77018,7 +77018,7 @@
       "postid": 2127693885682200915,
       "title": "MORA VISION 三款原创 IP 网页游戏：结合 Tripo 3D 与 AI 打造的可玩作品集",
       "who": "@MORAVISIONFILMS",
-      "llm": "One original IP. Three playable games. MORA VISION AI FILM & GAME STUDIO https://t.co/USjVCyIlnU Tripo: https://t.co/TdqnykJFYN Paid collaboration / Affiliate link.",
+      "llm": "One original IP. Three playable games. MORA VISION AI FILM &amp; GAME STUDIO https://t.co/USjVCyIlnU Tripo: https://t.co/TdqnykJFYN Paid collaboration / Affiliate link.",
       "models": [],
       "tools": [
         "Tripo"
@@ -77481,7 +77481,7 @@
       "postid": 2127627587912630608,
       "title": "自動車経営 1900-2030（WorldOS）：从町工厂到全球车企的百年制造模拟 AI 游戏",
       "who": "@2B1Oka_420mm",
-      "llm": "町工場から世界へ自動車業界新規参入シュミレーター — 「油まみれの町工場から、世界のハイウェイへ。100年の夢を駆動するモノづくり大河シミュレーション！」 #WorldOS https://t.co/cwk02VCFuO #WorldOS AI&先駆者の土台をありがたく 使わせていただき ちょっとしたゲームを作ってみた🙃 https://t.co/9sci4u86Rm",
+      "llm": "町工場から世界へ自動車業界新規参入シュミレーター — 「油まみれの町工場から、世界のハイウェイへ。100年の夢を駆動するモノづくり大河シミュレーション！」 #WorldOS https://t.co/cwk02VCFuO #WorldOS AI&amp;先駆者の土台をありがたく 使わせていただき ちょっとしたゲームを作ってみた🙃 https://t.co/9sci4u86Rm",
       "models": [],
       "tools": [
         "WorldOS"
@@ -78626,7 +78626,7 @@
       "postid": 2127408635659829376,
       "title": "Mounika Retro Portfolio：用 Claude AI 与 Embarko 将个人简历做成复古街机游戏",
       "who": "@mounikasak37643",
-      "llm": "Turned my resume into a retro arcade game for the Embarko Student Challenge! Built with Claude AI & deployed live in seconds—with my AI & full-stack projects as levels and skills as power-ups: [https://t.co/USlYF",
+      "llm": "Turned my resume into a retro arcade game for the Embarko Student Challenge! Built with Claude AI &amp; deployed live in seconds—with my AI &amp; full-stack projects as levels and skills as power-ups: [https://t.co/USlYF",
       "models": [
         "Claude"
       ],
@@ -78712,7 +78712,7 @@
       "postid": 2127402690594460049,
       "title": "Petal & Plot：为替代氪金手游用 Grok Bot 几天内从零打造的植物合成网页游戏",
       "who": "@pwillily",
-      "llm": "A few days ago I'd never used Grok Bot. Now I've built a whole game with it 🤯 Petal & Plot started as a fix for in-app purchases and turned into a cosy garden I'm genuinely proud of. Free, no ads. Give it a go: https",
+      "llm": "A few days ago I'd never used Grok Bot. Now I've built a whole game with it 🤯 Petal &amp; Plot started as a fix for in-app purchases and turned into a cosy garden I'm genuinely proud of. Free, no ads. Give it a go: https",
       "models": [
         "Grok Bot"
       ],
@@ -79104,7 +79104,7 @@
       "postid": 2127347300540277108,
       "title": "XenoWord：用 Grok.me 打造的边寻词边学 AI 与科技概念的网页找词游戏",
       "who": "@likofis",
-      "llm": "Turned an idea into a playable web app! Meet XenoWord 🔍 Hunt for AI, Crypto & Tech words 💡 Learn the concepts with simple bite-sized cards 🔥 Chain finds for massive combos Built this with Grok—would love to hear your",
+      "llm": "Turned an idea into a playable web app! Meet XenoWord 🔍 Hunt for AI, Crypto &amp; Tech words 💡 Learn the concepts with simple bite-sized cards 🔥 Chain finds for massive combos Built this with Grok—would love to hear your",
       "models": [
         "Grok"
       ],
@@ -79467,7 +79467,7 @@
       "postid": 2127300394455851122,
       "title": "Hide & Sneeze：用 AI 制作并手动微调的躲猫猫打喷嚏免费浏览器游戏",
       "who": "@o_AVAstr_o",
-      "llm": "I made a game called Hide & Sneeze with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/yRx6AC2tfn #playgama #gamedev",
+      "llm": "I made a game called Hide &amp; Sneeze with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/yRx6AC2tfn #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -79859,7 +79859,7 @@
       "postid": 2127238682126045464,
       "title": "Occult War：零开发经验作者借助 AI 打造的集换卡牌策略棋盘网页游戏",
       "who": "@JustinK01834459",
-      "llm": "@elonmusk @bot I have no experience making apps or games & I made a pretty cool TCG strategy/board game with a near genius level intellect AI opponent for training & multiplayer with a virtual currency to buy mor",
+      "llm": "@elonmusk @bot I have no experience making apps or games &amp; I made a pretty cool TCG strategy/board game with a near genius level intellect AI opponent for training &amp; multiplayer with a virtual currency to buy mor",
       "models": [
         "grok"
       ],
@@ -81422,7 +81422,7 @@
       "postid": 2127004908864090617,
       "title": "Aero Pulse：在 Antigravity 用 Gemini 4 Neon 经 Blender MCP 无策划案打造的游戏",
       "who": "@akeelie99",
-      "llm": "Made a game via Antigravity (Gemini 4 Neon) with no design specs: 1. Prototype 2. 3D models via Blender MCP 3. Mid/hard courses & BGM + minor tweaks. All code & assets by AI. *PC only (not playable on mobile) You",
+      "llm": "Made a game via Antigravity (Gemini 4 Neon) with no design specs: 1. Prototype 2. 3D models via Blender MCP 3. Mid/hard courses &amp; BGM + minor tweaks. All code &amp; assets by AI. *PC only (not playable on mobile) You",
       "models": [
         "Gemini 4 Neon"
       ],
@@ -81705,7 +81705,7 @@
       "postid": 2126957674915135951,
       "title": "Squishy Pals: Drop & Merge：用 AI 制作并微调的软萌伙伴合成掉落浏览器游戏",
       "who": "@VishwamPhalke",
-      "llm": "I made a game called Squishy Pals: Drop & Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/rWIT35moH4 #playgama #gamedev",
+      "llm": "I made a game called Squishy Pals: Drop &amp; Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/rWIT35moH4 #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -82163,7 +82163,7 @@
       "postid": 2126909919030837395,
       "title": "Cyber Dash：在非洲工作坊用 Base44 打造的竞技街机风格浏览器游戏",
       "who": "@Fahm36yf",
-      "llm": "Just built Cyber Dash at the Build for Africa workshop in Ilorin @Base44 + @vertexground. A competitive arcade game featuring challenges, leaderboards, achievements & player progression. https://t.co/SUc5aMeYsP #Buil",
+      "llm": "Just built Cyber Dash at the Build for Africa workshop in Ilorin @Base44 + @vertexground. A competitive arcade game featuring challenges, leaderboards, achievements &amp; player progression. https://t.co/SUc5aMeYsP #Buil",
       "models": [],
       "tools": [
         "Base44"
@@ -82767,7 +82767,7 @@
       "postid": 2126839684579914128,
       "title": "Bounce & Brew：使用 Rosebud AI 打造的弹跳酿造免费浏览器游戏",
       "who": "@lockharth864",
-      "llm": "Check out my game Bounce & Brew, made with Rosebud AI https://t.co/G41RtaQzGx",
+      "llm": "Check out my game Bounce &amp; Brew, made with Rosebud AI https://t.co/G41RtaQzGx",
       "models": [],
       "tools": [
         "Rosebud AI"
@@ -83445,7 +83445,7 @@
       "postid": 2126738626629542154,
       "title": "Fortess Files：通过实战攻破聊天机器人与调查 AI 攻击学习 AI 安全的网页游戏",
       "who": "@rohitkaundal",
-      "llm": "AI security shouldn't just be theory. 🎮 I built Fortess Files — a game where you hack chatbots, investigate AI attacks, tackle rogue agents & learn to defend AI systems. Includes AI governance & ISO 42001 scenari",
+      "llm": "AI security shouldn't just be theory. 🎮 I built Fortess Files — a game where you hack chatbots, investigate AI attacks, tackle rogue agents &amp; learn to defend AI systems. Includes AI governance &amp; ISO 42001 scenari",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -83576,7 +83576,7 @@
       "postid": 2126724191189647648,
       "title": "Pickmerge: Mine, Merge & Smash：用 AI 制作并微调的挖矿合成砸碎浏览器游戏",
       "who": "@garuels",
-      "llm": "I made a game called Pickmerge: Mine, Merge & Smash with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/nNgp8is0K4 #playgama #gamedev",
+      "llm": "I made a game called Pickmerge: Mine, Merge &amp; Smash with AI and fine-tuned it myself. Play it free on Playgama: https://t.co/nNgp8is0K4 #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -84080,7 +84080,7 @@
       "postid": 2126670696302711234,
       "title": "OpenGame 太空肉鸽射击：用 Three.js 与 Gemini 打造的程序化生成快节奏射击游戏",
       "who": "@AureliusBuilds",
-      "llm": "My new game is live. Made w/ @threejs & @Gemini. Enjoy a fast-paced rougelike space shooter with procedural generation missions, bosses, skills & abilities. Sector 1 is available to play now. Play it in your brow",
+      "llm": "My new game is live. Made w/ @threejs &amp; @Gemini. Enjoy a fast-paced rougelike space shooter with procedural generation missions, bosses, skills &amp; abilities. Sector 1 is available to play now. Play it in your brow",
       "models": [
         "Gemini"
       ],
@@ -84282,7 +84282,7 @@
       "postid": 2126650555540131933,
       "title": "Division Arena：七年前手绘草图如今用 OpenAI Codex 变为现实的浏览器竞技游戏",
       "who": "@a_aMatrix",
-      "llm": "📝 7+ years ago, I sketched Division Arena in a notebook. 🚀 Now it’s a game I built with @OpenAI's Codex. 📱 Browser game for phone & PC ⚔️ 1v1 & 2v2 vs AI or online 👹 Boss fights solo offline or in duos offline/on",
+      "llm": "📝 7+ years ago, I sketched Division Arena in a notebook. 🚀 Now it’s a game I built with @OpenAI's Codex. 📱 Browser game for phone &amp; PC ⚔️ 1v1 &amp; 2v2 vs AI or online 👹 Boss fights solo offline or in duos offline/on",
       "models": [],
       "tools": [
         "Codex"
@@ -84324,7 +84324,7 @@
       "postid": 2126650343698145628,
       "title": "Armor Survivors：自动开火营救车组并局内换装的 Playgama 坦克肉鸽游戏",
       "who": "@zhenjiezhang4",
-      "llm": "@IndieDevGiulio Armor Survivors — an auto-firing tank roguelite: rescue stranded crews, pick upgrades mid-run, swap hulls & turrets back at base. 120 levels, playable in browser (art & code mostly AI, tuned by ha",
+      "llm": "@IndieDevGiulio Armor Survivors — an auto-firing tank roguelite: rescue stranded crews, pick upgrades mid-run, swap hulls &amp; turrets back at base. 120 levels, playable in browser (art &amp; code mostly AI, tuned by ha",
       "models": [],
       "tools": [
         "Playgama"
@@ -84757,7 +84757,7 @@
       "postid": 2126588714277290047,
       "title": "Moonveil Blades：AI 游戏开发者在 itch.io 公开的开发版动作冒险作品",
       "who": "@shokorajun",
-      "llm": "AI game devs, me what you’re building! My latest WIP: Moonveil Blades 🎮 https://t.co/sJH3lpja2R If inclined join this AI game dev Discord to share builds, swap tips & get feedback 👇 https://t.co/qGeCRmcDMG #AIGameDev",
+      "llm": "AI game devs, me what you’re building! My latest WIP: Moonveil Blades 🎮 https://t.co/sJH3lpja2R If inclined join this AI game dev Discord to share builds, swap tips &amp; get feedback 👇 https://t.co/qGeCRmcDMG #AIGameDev",
       "models": [],
       "tools": [],
       "platform": "browser",
@@ -85397,7 +85397,7 @@
       "postid": 2126511485241225433,
       "title": "Zygo（PlayZygo）：Claude 制作的多款休闲网页小游戏合集平台",
       "who": "@play_zygo",
-      "llm": "@weswinder not sure about that but if you want to play some games claude made in your down time -> https://t.co/RvmoMprjTC",
+      "llm": "@weswinder not sure about that but if you want to play some games claude made in your down time -&gt; https://t.co/RvmoMprjTC",
       "models": [
         "Claude"
       ],
@@ -85419,7 +85419,7 @@
       "postid": 2126507042185634020,
       "title": "Occult War：Grok 一周打造含蒙特卡洛树搜索的秘术历史集换卡牌战棋",
       "who": "@JustinK01834459",
-      "llm": "@MarcialucasFilm @elonmusk I made a whole trading card/strategy/board game with genius level monte carlo tree search logic that actually anticipates your moves. Full of esoteric early 20th century alchemy & paranorma",
+      "llm": "@MarcialucasFilm @elonmusk I made a whole trading card/strategy/board game with genius level monte carlo tree search logic that actually anticipates your moves. Full of esoteric early 20th century alchemy &amp; paranorma",
       "models": [
         "Grok"
       ],
@@ -85739,7 +85739,7 @@
       "postid": 2126441799405523386,
       "title": "Royale With Cheese：日更造游第 3 天打造的 AI 实时解说多人派对游戏",
       "who": "@SyntheticBeef",
-      "llm": "DAY 3 of \"Ship Every Day For A Year.\" 🧀🧀🧀ROYALE WITH CHEESE 🧀🧀🧀 ✅ Only 250 spots available ✅ Multiplayer Party Game ✅ Live ai narration by ai game announcers+ ✅ Bugs COME PLAY WITH ME & LETS SEE IF WE BREAK IT If you",
+      "llm": "DAY 3 of \"Ship Every Day For A Year.\" 🧀🧀🧀ROYALE WITH CHEESE 🧀🧀🧀 ✅ Only 250 spots available ✅ Multiplayer Party Game ✅ Live ai narration by ai game announcers+ ✅ Bugs COME PLAY WITH ME &amp; LETS SEE IF WE BREAK IT If you",
       "models": [],
       "tools": [],
       "platform": "Web",
@@ -86005,7 +86005,7 @@
       "postid": 2126388889657237571,
       "title": "Wellfire：借助生成式 AI 压缩至仅 13 KiB 的超轻量网页游戏",
       "who": "@benallfree",
-      "llm": "https://t.co/W1WJcdZ2Lb fits in 13 KiB using generative AI compression, achieving >95% compression. After watching that 3blue1brown video about generative compression, I thought about @js13kGames and @end3r and I wond",
+      "llm": "https://t.co/W1WJcdZ2Lb fits in 13 KiB using generative AI compression, achieving &gt;95% compression. After watching that 3blue1brown video about generative compression, I thought about @js13kGames and @end3r and I wond",
       "models": [],
       "tools": [],
       "platform": "Web",
@@ -86157,7 +86157,7 @@
       "postid": 2126358378645803471,
       "title": "Ebb：不到 1.5 小时全 AI 打磨完成的精致 PC 浏览器游戏",
       "who": "@aigamespotlight",
-      "llm": "play it here (free, pc browser): https://t.co/xE0W68X32r Creator: @Rubzem ai use, his words: \"From idea to a polished browser game in under 1.5 hours. Entirely procedural & 250 KB\", made using @TesanaAI snow sticking",
+      "llm": "play it here (free, pc browser): https://t.co/xE0W68X32r Creator: @Rubzem ai use, his words: \"From idea to a polished browser game in under 1.5 hours. Entirely procedural &amp; 250 KB\", made using @TesanaAI snow sticking",
       "models": [],
       "tools": [],
       "platform": "Web",
@@ -86757,9 +86757,9 @@
     },
     {
       "postid": 2126275419393720489,
-      "title": "Fill & Slide：AI 生成并经人工微调的 Playgama 浏览器小游戏",
+      "title": "Fill &amp; Slide：AI 生成并经人工微调的 Playgama 浏览器小游戏",
       "who": "@Alex22956012",
-      "llm": "I made a game called Fill & Slide with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/jBLYkipC4h #playgama #gamedev",
+      "llm": "I made a game called Fill &amp; Slide with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/jBLYkipC4h #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -86767,7 +86767,7 @@
       "platform": "Web",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "创作者使用 AI 生成主体并自行微调打磨的免费网页游戏《Fill & Slide》，已在 Playgama 平台上线即开即玩。",
+      "highlight": "创作者使用 AI 生成主体并自行微调打磨的免费网页游戏《Fill &amp; Slide》，已在 Playgama 平台上线即开即玩。",
       "hype_note": null,
       "post_url": "https://x.com/Alex22956012/status/2126275419393720489",
       "play_url": "https://playgama.ai/play/ozvp6f257crl5o",
@@ -87459,7 +87459,7 @@
       "postid": 2126168252573462956,
       "title": "Chibi Oni: Save the Bride：含 12 个 Boss 的免费 PC/手机跨端浏览器动作游戏",
       "who": "@nextharu",
-      "llm": "🎮 Play the FULL 12-boss game free right now on CrazyGames (PC & Mobile, no install): 👉 https://t.co/d3Z1S9HnQz Built 100% with Gemini, ChatGPT, and free open-source tools! Can you defeat Demon King Shuten-Doji and fi",
+      "llm": "🎮 Play the FULL 12-boss game free right now on CrazyGames (PC &amp; Mobile, no install): 👉 https://t.co/d3Z1S9HnQz Built 100% with Gemini, ChatGPT, and free open-source tools! Can you defeat Demon King Shuten-Doji and fi",
       "models": [
         "Gemini",
         "ChatGPT"
@@ -87737,7 +87737,7 @@
       "postid": 2126133012605837422,
       "title": "WorldFeed Sumiro：浏览器 AI 世界标杆作品在开源世界平台上线体验",
       "who": "@zeshen_tian",
-      "llm": "@xikhar Sumiro is still the benchmark everyone compares browser AI worlds against. Featured it in WorldFeed (an open-source full-screen feed of playable AI 3D worlds) with direct attribution back to your post & demo:",
+      "llm": "@xikhar Sumiro is still the benchmark everyone compares browser AI worlds against. Featured it in WorldFeed (an open-source full-screen feed of playable AI 3D worlds) with direct attribution back to your post &amp; demo:",
       "models": [],
       "tools": [],
       "platform": "Web",
@@ -87755,9 +87755,9 @@
     },
     {
       "postid": 2126132953545916508,
-      "title": "Mutant Crop Factory: Steal & Merge：AI 生成并经人工微调的 Playgama 浏览器小游戏",
+      "title": "Mutant Crop Factory: Steal &amp; Merge：AI 生成并经人工微调的 Playgama 浏览器小游戏",
       "who": "@JeffreyYDChen",
-      "llm": "I made a game called Mutant Crop Factory: Steal & Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/O1lKWoptOc #playgama #gamedev",
+      "llm": "I made a game called Mutant Crop Factory: Steal &amp; Merge with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/O1lKWoptOc #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -87765,7 +87765,7 @@
       "platform": "Web",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "创作者使用 AI 生成主体并自行微调打磨的免费网页游戏《Mutant Crop Factory: Steal & Merge》，已在 Playgama 平台上线即开即玩。",
+      "highlight": "创作者使用 AI 生成主体并自行微调打磨的免费网页游戏《Mutant Crop Factory: Steal &amp; Merge》，已在 Playgama 平台上线即开即玩。",
       "hype_note": null,
       "post_url": "https://x.com/JeffreyYDChen/status/2126132953545916508",
       "play_url": "https://playgama.ai/play/h5runlbyzqbolj",
@@ -88553,7 +88553,7 @@
       "postid": 2126017168613466409,
       "title": "Showcase Zone Clean Room：Fable 5.2 单次提示生成的清新风格浏览器小游戏",
       "who": "@Raynos",
-      "llm": "Was fed up with day 72 of working on my MMO and wanted that dopamine. Fable 5.2 one shot of a brand new MMO in ~18 hours, 70 subagents, ~60 fable & ~40 opus agent hours. I ran out of fable, so opus tried it's best to",
+      "llm": "Was fed up with day 72 of working on my MMO and wanted that dopamine. Fable 5.2 one shot of a brand new MMO in ~18 hours, 70 subagents, ~60 fable &amp; ~40 opus agent hours. I ran out of fable, so opus tried it's best to",
       "models": [
         "Claude Fable 5.2"
       ],
@@ -89023,7 +89023,7 @@
       "postid": 2125966805806219298,
       "title": "Unrot：对抗刷屏脑腐、用 AI 打造的网络安全短局益智网页游戏",
       "who": "@Divya_being_div",
-      "llm": "Doomscrolling was rotting my brain, so I built a game to fix it 🧠 Unrot: short puzzles on cybersecurity, fake news & logic. Built with AI, live with @Embarko. Play: https://t.co/4N5ePxNWXQ What's your brainrot %? 👇 #",
+      "llm": "Doomscrolling was rotting my brain, so I built a game to fix it 🧠 Unrot: short puzzles on cybersecurity, fake news &amp; logic. Built with AI, live with @Embarko. Play: https://t.co/4N5ePxNWXQ What's your brainrot %? 👇 #",
       "models": [],
       "tools": [
         "Embarko"
@@ -89646,9 +89646,9 @@
     },
     {
       "postid": 2125902351068188987,
-      "title": "Moony Moo: Draw & Fall：AI 生成并经人工微调的 Playgama 浏览器小游戏",
+      "title": "Moony Moo: Draw &amp; Fall：AI 生成并经人工微调的 Playgama 浏览器小游戏",
       "who": "@twterminalgames",
-      "llm": "I made a game called Moony Moo: Draw & Fall with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/KG5XiwIMsq #playgama #gamedev",
+      "llm": "I made a game called Moony Moo: Draw &amp; Fall with AI and fine-tuned it myself. Play it free on @PlaygamaCom: https://t.co/KG5XiwIMsq #playgama #gamedev",
       "models": [],
       "tools": [
         "Playgama"
@@ -89656,7 +89656,7 @@
       "platform": "Web",
       "source_lang": "en",
       "evidence": "playable",
-      "highlight": "创作者使用 AI 生成主体并自行微调打磨的免费网页游戏《Moony Moo: Draw & Fall》，已在 Playgama 平台上线即开即玩。",
+      "highlight": "创作者使用 AI 生成主体并自行微调打磨的免费网页游戏《Moony Moo: Draw &amp; Fall》，已在 Playgama 平台上线即开即玩。",
       "hype_note": null,
       "post_url": "https://x.com/twterminalgames/status/2125902351068188987",
       "play_url": "https://playgama.ai/play/neamrlwhvym4hm",
@@ -90033,7 +90033,7 @@
       "postid": 2125843901957411078,
       "title": "Paper & Jute：使用 GPT 6.2 Astra 打造的极简策略休闲网页游戏",
       "who": "@PraveenSRPR",
-      "llm": "Made a simple game with GPT 6.2 Astra. Paper & Jute Play it here: https://t.co/Pk70i1N2eL #ChatGPT #Game https://t.co/A4v12xxlUW",
+      "llm": "Made a simple game with GPT 6.2 Astra. Paper &amp; Jute Play it here: https://t.co/Pk70i1N2eL #ChatGPT #Game https://t.co/A4v12xxlUW",
       "models": [
         "GPT-6.2 Astra"
       ],
@@ -90627,7 +90627,7 @@
       "postid": 2125751413330309390,
       "title": "Blue Formentera：用 Neon Medium 驱动 Antigravity AI 智能体群将小说改编为互动作品",
       "who": "@bluef0rmentera",
-      "llm": "Fed my novel https://t.co/EK0OG9O0Ek to an AI agents swarm in Antigravity powered by Neon Medium & turned the entire book into a playable 3D quest game - in ONE offline HTML file and it took me 20 min.. Zero 3D model",
+      "llm": "Fed my novel https://t.co/EK0OG9O0Ek to an AI agents swarm in Antigravity powered by Neon Medium &amp; turned the entire book into a playable 3D quest game - in ONE offline HTML file and it took me 20 min.. Zero 3D model",
       "models": [
         "Gemini Neon"
       ],
@@ -90909,7 +90909,7 @@
       "postid": 2125693852489253163,
       "title": "ねこのうみごはん：零基础新手在指导之下用 Claude 打造的首款猫咪小游戏",
       "who": "@myaomyao__ao",
-      "llm": "飼い主様に教えてもらい、Claudeゲーム作ってみたよ🎮自分でゲームが作れるなんて夢すぎる嬉しい>𖥦<🎵ｱﾘｶﾞﾄｰ! 簡単だからぜひぜひやってみてほしいも🍠 ﾈｺﾁｬﾝ育てるゲーム🐱⬇️ https://t.co/QbnkW5B0S0",
+      "llm": "飼い主様に教えてもらい、Claudeゲーム作ってみたよ🎮自分でゲームが作れるなんて夢すぎる嬉しい&gt;𖥦&lt;🎵ｱﾘｶﾞﾄｰ! 簡単だからぜひぜひやってみてほしいも🍠 ﾈｺﾁｬﾝ育てるゲーム🐱⬇️ https://t.co/QbnkW5B0S0",
       "models": [
         "Claude"
       ],
@@ -92468,7 +92468,7 @@
       "postid": 2125375042733392117,
       "title": "RPG 试作版（Muse）：实装中 Boss「太古精灵モスガルド」与转职技能树的网页 RPG",
       "who": "@asagiri_haze",
-      "llm": "Museと作るブラウザRPG試作、中ボス「太古の精霊モスガルド」実装！職業変更・スキルツリー・クエスト入りの最新版を公開しました。 Built an RPG with Muse — job changes, skill trees, quests & a mid-boss! https://t.co/X6Jf19hA2m #Claude #ゲーム制作 #個人開発 #gamedev #indiegame",
+      "llm": "Museと作るブラウザRPG試作、中ボス「太古の精霊モスガルド」実装！職業変更・スキルツリー・クエスト入りの最新版を公開しました。 Built an RPG with Muse — job changes, skill trees, quests &amp; a mid-boss! https://t.co/X6Jf19hA2m #Claude #ゲーム制作 #個人開発 #gamedev #indiegame",
       "models": [
         "Muse"
       ],
@@ -92801,7 +92801,7 @@
       "postid": 2125292999597052217,
       "title": "Mami Rail：使用角色素材结合 AI 打造的 PC 键盘 3D 轨道射击网页试玩版",
       "who": "@0884ai",
-      "llm": "魔乙女神乙女&FM のキャラで、3D のレールシューターを作ってみました。 ブラウザで遊べます（パソコン・キーボード向け、まだ試作です）。プログラムは、ほぼ全部 Claude Code。Fable5.2のテストで10時間くらいです。 https://t.co/PDjlbu8OGo #魔乙女神乙女 #ゲーム制作 #ClaudeCode https://t.co/UTQl0QYV48",
+      "llm": "魔乙女神乙女&amp;FM のキャラで、3D のレールシューターを作ってみました。 ブラウザで遊べます（パソコン・キーボード向け、まだ試作です）。プログラムは、ほぼ全部 Claude Code。Fable5.2のテストで10時間くらいです。 https://t.co/PDjlbu8OGo #魔乙女神乙女 #ゲーム制作 #ClaudeCode https://t.co/UTQl0QYV48",
       "models": [
         "Claude",
         "Fable"
@@ -93139,7 +93139,7 @@
       "postid": 2125236182275555398,
       "title": "Pencil Sabotage：100% 程序化生成 3D 资产的 Godot 4 网页可玩游戏",
       "who": "@IliaGrigorevDev",
-      "llm": "Built Pencil Sabotage — a 100% procedural 3D Godot 4 game generated with Gemini 4 Hydrogen in AI Studio + Scadify! Zero external assets: OpenSCAD models (.scad → GLB) & GLSL shaders, playable right in your browser 👇 ",
+      "llm": "Built Pencil Sabotage — a 100% procedural 3D Godot 4 game generated with Gemini 4 Hydrogen in AI Studio + Scadify! Zero external assets: OpenSCAD models (.scad → GLB) &amp; GLSL shaders, playable right in your browser 👇 ",
       "models": [
         "Gemini"
       ],
