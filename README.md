@@ -48,6 +48,6 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 
 Web、Android 和 iOS 共用 `web/src/`。本地打包、签名热更新与 GitHub Actions 见 [移动端维护说明](MOBILE.md)。
 
-推送到 `main` 后，GitHub Actions 自动测试并向 Cloudflare 和 Render 发布同一个提交。操作命令、重新部署、验收和回滚见 [双平台部署手册](DEPLOY.md)。Agent 从 [AGENTS.md](AGENTS.md) 开始，本地启动和数据恢复见 [Cloudflare 运维说明](CLOUDFLARE.md)。
+推送代码到 `main` 后，GitHub Actions 自动测试并向 Cloudflare 和 Render 发布同一个提交。前端变更还会自动发布 App 热更新。仅改动文档和旧服务 JSON 数据时跳过构建。操作命令、重新部署、验收和回滚见 [双平台部署手册](DEPLOY.md)。Agent 从 [AGENTS.md](AGENTS.md) 开始，本地启动和数据恢复见 [Cloudflare 运维说明](CLOUDFLARE.md)。
 
 两站使用同一套前端代码。Render 静态站把读取请求转发到 Cloudflare Worker，共用同一个 D1。外部系统只向上面的 Cloudflare 地址写入。旧版 Render Python 服务保留给原有调用方，它写入的 `ideas.json` 不会自动同步到 D1。

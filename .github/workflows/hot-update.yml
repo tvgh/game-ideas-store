@@ -1,23 +1,11 @@
 name: Mobile web update
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'web/**'
-      - 'index.html'
-      - 'vite.config.ts'
-      - 'package-lock.json'
-      - 'mobile.json'
-      - 'scripts/mobile-bundle.mjs'
-      - 'scripts/mobile-release.mjs'
-      - 'scripts/publish-mobile.mjs'
-      - '.github/workflows/hot-update.yml'
 permissions:
   contents: read
 concurrency:
-  group: mobile-update-${{ github.ref }}
-  cancel-in-progress: false
+  group: catalog-${{ github.ref }}
+  queue: max
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
@@ -31,17 +19,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build:updates
-      - name: Compile mobile assets
-        run: MOBILE_BUILD=$(git show -s --format=%ct HEAD) npm run build:mobile
-      - name: Sign the update for the installed app
-        if: vars.MOBILE_UPDATES_ENABLED == 'true'
-        env:
-          MOBILE_SIGNING_KEY: ${{ secrets.MOBILE_SIGNING_KEY }}
-        run: node --experimental-strip-types scripts/mobile-bundle.mjs
-      - name: Publish and verify R2 objects
-        if: vars.MOBILE_UPDATES_ENABLED == 'true'
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          MOBILE_R2_TOKEN: ${{ secrets.MOBILE_R2_TOKEN }}
-        run: node scripts/publish-mobile.mjs
+      - name: Publish mobile update
+        uses: ./.github/actions/mobile-update
+        with:
+          enabled: ${{ vars.MOBILE_UPDATES_ENABLED }}
+          signing-key: ${{ secrets.MOBILE_SIGNING_KEY }}
+          account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          token: ${{ secrets.MOBILE_R2_TOKEN }}

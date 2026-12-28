@@ -1,0 +1,37 @@
+name: Mobile web update
+description: Build, sign and verify one shared bundle for Android and iOS
+inputs:
+  enabled:
+    description: Publish when enabled
+    required: true
+  signing-key:
+    description: Mobile manifest signing key
+    required: false
+  account:
+    description: Cloudflare account
+    required: false
+  token:
+    description: R2 upload token
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Check the update Worker
+      shell: bash
+      run: npm run build:updates
+    - name: Compile mobile assets
+      shell: bash
+      run: MOBILE_BUILD=$(git show -s --format=%ct HEAD) npm run build:mobile
+    - name: Sign the update for the installed app
+      if: inputs.enabled == 'true'
+      env:
+        MOBILE_SIGNING_KEY: ${{ inputs.signing-key }}
+      shell: bash
+      run: node --experimental-strip-types scripts/mobile-bundle.mjs
+    - name: Publish and verify R2 objects
+      if: inputs.enabled == 'true'
+      env:
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.account }}
+        MOBILE_R2_TOKEN: ${{ inputs.token }}
+      shell: bash
+      run: node scripts/publish-mobile.mjs

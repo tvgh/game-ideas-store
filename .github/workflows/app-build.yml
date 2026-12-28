@@ -1,22 +1,28 @@
 name: Mobile apps
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: 临时打包平台
+        type: choice
+        options: [both, android, ios]
+        default: both
+        required: true
   push:
-    tags: ["app-v*"]
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'app-v[0-9]+.[0-9]+.[0-9]+'
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || github.event.created == true
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: android
-            runner: ubuntu-latest
-          - platform: ios
-            # 如遇 Xcode 兼容性问题，或 Xcode 27 运行器供应恢复，将下一行改为 runner: xcode-27 后重试。
-            runner: macos-latest
-    runs-on: ${{ matrix.runner }}
+        platform: ${{ fromJSON(inputs.platform == 'android' && '["android"]' || inputs.platform == 'ios' && '["ios"]' || '["android","ios"]') }}
+    # 如遇 Xcode 兼容性问题或 Xcode 27 运行器供应恢复，把下行 macos-latest 换回 xcode-27 后重试。
+    runs-on: ${{ matrix.platform == 'ios' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
@@ -46,9 +52,48 @@ jobs:
         run: |
           xcodebuild -version
           bash scripts/mobile-ios.sh
+      - name: Archive the signed web bundle without publishing to R2
+        if: github.event_name == 'push' && matrix.platform == 'android'
+        env:
+          MOBILE_SIGNING_KEY: ${{ secrets.MOBILE_SIGNING_KEY }}
+        run: |
+          node --experimental-strip-types scripts/mobile-bundle.mjs
+          cp mobile-out/*.zip mobile-out/latest.json packages/
       - uses: actions/upload-artifact@v7
         with:
           name: gameidea-${{ matrix.platform }}-${{ github.sha }}
           path: packages/
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: gameidea-*-${{ github.sha }}
+          path: packages
+          merge-multiple: true
+      - name: Verify and archive both platforms on the existing tag
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for file in gameidea-debug.apk gameidea-unsigned.ipa gameidea-simulator.zip; do
+            unzip -tq "$file"
+          done
+          checksum=$(jq -er '.checksum | select(test("^[0-9a-f]{64}$"))' latest.json)
+          echo "$checksum  $checksum.zip" | sha256sum -c -
+          unzip -tq "$checksum.zip"
+          printf 'Tag %s\nCommit %s\nBuild %s/%s/actions/runs/%s\n' \
+            "$GITHUB_REF_NAME" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > BUILD.txt
+          sha256sum * > ../SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" ./* ../SHA256SUMS --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes --title "$GITHUB_REF_NAME" \
+            --notes "Android 调试包、iOS 无签名包和模拟器包。对应提交 ${GITHUB_SHA}。"
