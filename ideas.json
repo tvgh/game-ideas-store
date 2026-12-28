@@ -1,6 +1,347 @@
 {
   "ideas": [
     {
+      "postid": 2137354024479342823,
+      "title": "Aufguss：以桑拿 Aufguss 仪式为目标让所有人热到昏倒的游戏",
+      "game_type": "模拟",
+      "who": "@worldofray",
+      "llm": "游戏由 Suno 做原声、本地 Qwen3 TTS 做语音、Gemini Neon 统筹想法、Opus 5.6 做初始引擎、Astra 6.3 做视觉润色和玩法机制",
+      "models": [
+        "Qwen3 TTS",
+        "Gemini Neon",
+        "Opus 5.6",
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Suno"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "目标是让桑拿里的所有人因热衰竭昏倒；作者承认画面一般、玩法有别扭之处，并说触屏比桌面鼠标更好操作但观感较差。",
+      "hype_note": null,
+      "post_url": "https://x.com/worldofray/status/2137354024479342823",
+      "play_url": "https://aufguss.worldofray.workers.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2137353518029713408/vid/avc1/1920x1080/_VF0VE9fUOS51gL3.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T01:04:44.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137352391054004593,
+      "title": "After Rain — Meridian Run：用 Astra 制作的独立竞赛版本",
+      "game_type": "竞技",
+      "who": "@ntvrlihz",
+      "llm": "After Rain — Meridian Run，用 Astra 制作",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "帖子称 Meridian Run 是 After Rain 的独立竞赛版本，属于 NTVRLI World，并可在 Astra Games 游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/ntvrlihz/status/2137352391054004593",
+      "play_url": "https://astra-games.ycombinator.com/g/after-rain-meridian-run-26s",
+      "media_url": "https://video.twimg.com/amplify_video/2137349916707999744/vid/avc1/1920x1080/Ah2vk5uHRNm_OHPW.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T00:58:14.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137350171260604705,
+      "title": "为 12 days of Astra 比赛制作的小游戏",
+      "game_type": "",
+      "who": "@DylanLister88",
+      "llm": "我还为 12 days of Astra 比赛做了这个小游戏",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "帖子给出游戏地址，并说明这是为 12 days of Astra 比赛做的小游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/DylanLister88/status/2137350171260604705",
+      "play_url": "https://wild-australia.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2137350130223419392/vid/avc1/1280x720/yF5kAKtK6sh_ncxm.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T00:49:25.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137337450372681760,
+      "title": "第一人称消防救援游戏：Opus 5.6 在浏览器和 Windows 上做成可玩版本",
+      "game_type": "动作",
+      "who": "@sarah_gamedev",
+      "llm": "我让 Opus 5.6 在 20 美元的 Claude 方案加 Hermes Agent（10 美元）上做一个可玩的第一人称消防救援游戏",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code",
+        "Hermes Agent",
+        "Unreal Engine 5.9"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说用 20 美元 Claude 方案加 Hermes Agent，13 小时后游戏可在浏览器和 Windows 运行；可玩地址在作者自己的回复里。",
+      "hype_note": null,
+      "post_url": "https://x.com/sarah_gamedev/status/2137337450372681760",
+      "play_url": "https://firerescue.sarahyung.com/",
+      "media_url": "https://video.twimg.com/amplify_video/2137337420895154176/vid/avc1/1280x720/-9ZhNGmg3udSjFf9.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:58:52.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137334612825436258,
+      "title": "Rapid Tide：完全在浏览器运行的快艇竞速游戏",
+      "game_type": "竞技",
+      "who": "@CaffinatedAK",
+      "llm": "想看看用现代网页技术和 AI 辅助开发能把浏览器游戏推到哪一步，并用 Codex 构建",
+      "models": [],
+      "tools": [
+        "Codex",
+        "Three.js",
+        "WebGPU",
+        "WebGL2",
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "有六艘赛艇、四个不同环境、动态天气、实时水面反射和竞速 AI 对手，速度接近 300 km/h，大量时间花在船与浪、尾流和落地反应上。",
+      "hype_note": null,
+      "post_url": "https://x.com/CaffinatedAK/status/2137334612825436258",
+      "play_url": "https://rapid-tide.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137331804168445952/vid/avc1/1920x1080/HbR6rgFNxjQVFltV.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:47:36.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137330615037112699,
+      "title": "赛博朋克城市飞行汽车游戏：车辆用 Blender 建模，城市由纯代码生成",
+      "game_type": "竞技",
+      "who": "@stellrcodes",
+      "llm": "Opus 5.6 真的不可思议！过去一周我实现了做一个赛博朋克城市飞行汽车游戏的梦想",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "主帖说很快会免费在浏览器开放，作者随后在自己的回复里给出 Play here 链接。",
+      "hype_note": null,
+      "post_url": "https://x.com/stellrcodes/status/2137330615037112699",
+      "play_url": "https://www.vaidikv.me/marine-drive",
+      "media_url": "https://video.twimg.com/amplify_video/2137330520291966976/vid/avc1/1280x720/1aQ-567kqUexjHcm.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:31:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137328062500946210,
+      "title": "木筏上的最后种子：用愤怒辣椒和油漆对抗机器并抵达安全岛",
+      "game_type": "策略",
+      "who": "@titepommee",
+      "llm": "用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "受 Plants vs. Zombies 启发，改成彩弹和机器人；玩家困在木筏上，种植愤怒辣椒、向机器投掷油漆。可玩地址在作者回复中。",
+      "hype_note": null,
+      "post_url": "https://x.com/titepommee/status/2137328062500946210",
+      "play_url": "https://madebysourasith-sudo.github.io/tidegarden-game/",
+      "media_url": "https://video.twimg.com/amplify_video/2137328002371354624/vid/avc1/1280x720/srIzkgFOW3Us2uqk.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:21:34.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137326084777496715,
+      "title": "BEASTBLIGHT：用 Claude 参与开发的牌组构筑 Roguelike",
+      "game_type": "策略",
+      "who": "@MoMo3DWorks",
+      "llm": "十一月和十二月是用 Claude 开发的最后几个月",
+      "models": [],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "帖子同时给出正式版和可玩 Demo，并提到开发中有多种 AI 模型、古怪行为、漏洞和被放弃的点子。",
+      "hype_note": null,
+      "post_url": "https://x.com/MoMo3DWorks/status/2137326084777496715",
+      "play_url": "https://yebersonorta.itch.io/beastblight-demo",
+      "media_url": "https://video.twimg.com/amplify_video/2137326007761686528/vid/avc1/1280x720/P8ixXsKqZgaNCjZD.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:13:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137305083222384806,
+      "title": "带风筝的卡丁车竞速：同一坡道无风筝 27 米、有风筝 64 米",
+      "game_type": "竞技",
+      "who": "@ExtrudeGStudio",
+      "llm": "我用 Claude Opus 5.6 做了这款竞速游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "同一坡道、同一辆卡丁车，不带风筝飞 27 米，带风筝飞 64 米。",
+      "hype_note": null,
+      "post_url": "https://x.com/ExtrudeGStudio/status/2137305083222384806",
+      "play_url": "https://raheelswati.itch.io/dorikart",
+      "media_url": "https://video.twimg.com/amplify_video/2137304952502386688/vid/avc1/720x1280/-RAOtv0Dazu1RyEC.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T21:50:15.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137302379603124413,
+      "title": "The World We Drew：用 GPT-6.3 Astra 端到端搭起基础的浏览器游戏",
+      "game_type": "",
+      "who": "@noeldelisle",
+      "llm": "我用一个 AI 模型 GPT-6.3 Astra 端到端做出了这款游戏的基础",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Unity 6"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者说在接触美术或音频工具之前，由一个模型端到端做出游戏基础，并提到 484 次提交和 244 次以上经过验证的 Unity 6 构建。",
+      "hype_note": null,
+      "post_url": "https://x.com/noeldelisle/status/2137302379603124413",
+      "play_url": "https://www.theworldwedrew.com/play",
+      "media_url": "https://video.twimg.com/amplify_video/2137302314956328960/vid/avc1/1920x1080/halJT7WAx0uJUHdE.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T21:39:31.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137294092883120181,
+      "title": "九十年代动画风格漂移游戏：浏览器免费游玩，支持手机、电脑或手柄",
+      "game_type": "竞技",
+      "who": "@ledger_eth",
+      "llm": "用 Opus 5.6 制作",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者回复说明可在手机、电脑或手柄上游玩，并邀请玩家在下方留下最好成绩。",
+      "hype_note": null,
+      "post_url": "https://x.com/ledger_eth/status/2137294092883120181",
+      "play_url": "https://kazedrift.fun/",
+      "media_url": "https://video.twimg.com/amplify_video/2137293992928636928/vid/avc1/720x900/IKxhEXJmUesjZDu7.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-27T21:06:35.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137278812413206765,
+      "title": "浏览器标签页里的在线多人超级英雄游戏：开房间邀请朋友并把对手撞穿墙壁",
+      "game_type": "动作",
+      "who": "@khalidmkhatib",
+      "llm": "用 Claude Opus 5.6 在浏览器标签页里做了一个在线多人超级英雄游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "threejs"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "不用 Unity 或 Unreal，可开房间邀请朋友，把对方以 399 km/h 撞穿墙壁。可玩地址在作者回复。",
+      "hype_note": null,
+      "post_url": "https://x.com/khalidmkhatib/status/2137278812413206765",
+      "play_url": "https://updraftheros.com/",
+      "media_url": "https://video.twimg.com/amplify_video/2137278717940432896/vid/avc1/1920x1080/tuoKg25Eno8vRbqb.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T20:05:52.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137273798407926260,
+      "title": "太阳升起时死者会冻结的僵尸游戏：七个夜晚抵达最后一艘船",
+      "game_type": "动作",
+      "who": "@binito_dev",
+      "llm": "用 Claude Opus 5.6 在不到 24 小时内做成",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "每个像素都由代码绘制，可在浏览器和手机运行；作者回复说前三个夜晚可免费游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/binito_dev/status/2137273798407926260",
+      "play_url": "https://hermic-company.com/play/nothing-lasts/index.html",
+      "media_url": "https://video.twimg.com/amplify_video/2137273735212335104/vid/avc1/1080x1080/-4r-rmknYnVrx1R5.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T19:45:56.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137273217069027665,
+      "title": "Afterglow：用 Rust 自定义引擎和 WebGPU 写成的漂移游戏",
+      "game_type": "竞技",
+      "who": "@lkuczborski",
+      "llm": "完全用 Opus 5.6 构建",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "WebGPU"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "浏览器中 60 fps，有多辆车、多机位和回放；正文同时给出开源仓库。",
+      "hype_note": null,
+      "post_url": "https://x.com/lkuczborski/status/2137273217069027665",
+      "play_url": "https://lkuczborski.github.io/Afterglow",
+      "media_url": "https://video.twimg.com/amplify_video/2137262733158416384/vid/avc1/3840x2160/fAKUtKThz8p6xWAe.mp4",
+      "repo_url": "https://github.com/lkuczborski/Afterglow",
+      "posted_at": "2026-12-27T19:43:38.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
       "postid": 2137172926722142270,
       "title": "扮演哈奴曼或罗摩、击杀罗刹的手机浏览器3D游戏",
       "who": "@SainiSidharth",
@@ -409,6 +750,27 @@
       "posted_at": "2026-12-27T09:28:13.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-27T13:10:58.644Z"
+    },
+    {
+      "postid": 2137113188479234098,
+      "title": "ムツ：停电冬夜里由手掌大小的六足机器人把家里的灯重新点亮",
+      "game_type": "冒险",
+      "who": "@Gajeraiku",
+      "llm": "和 AI（Claude）一起制作的第一款游戏已经公开",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "六本足ロボ「ムツ」可以在墙壁和天花板上行走，免费在浏览器游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Gajeraiku/status/2137113188479234098",
+      "play_url": "https://plicy.net/GamePlay/245681",
+      "media_url": "https://plicy.net/GamePlay/245681",
+      "repo_url": null,
+      "posted_at": "2026-12-27T09:07:44.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:13:31.778Z"
     },
     {
       "postid": 2137112732528939323,
@@ -92690,7 +93052,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-28T00:35:11Z",
-  "last_updated": "2026-12-28T00:35:13.806541+00:00",
-  "total_count": 4253
+  "last_generated_at": "2026-12-28T01:13:31.778Z",
+  "last_updated": "2026-12-28T01:14:09.615852+00:00",
+  "total_count": 4268
 }
