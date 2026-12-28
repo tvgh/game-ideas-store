@@ -73,6 +73,26 @@
       "_generated_at": "2026-12-28T01:13:31.778Z"
     },
     {
+      "postid": 2137347908483883359,
+      "title": "Worlds inside things：Claude制作的浏览器可玩小游戏玩具",
+      "who": "@emollick",
+      "llm": "我让Claude找到并执行一个新游戏/玩具的想法，经过来回后得出了“Worlds inside things”，可爱且可玩四五分钟",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Claude提出并实现了Worlds inside things概念，可玩几分钟，可能让电脑变慢",
+      "hype_note": null,
+      "post_url": "https://x.com/emollick/status/2137347908483883359",
+      "play_url": "https://play-worlds-inside-things.netlify.app/",
+      "media_url": "https://pbs.twimg.com/media/HalhghjWkAEHuxz.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-28T00:40:26Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:12:00Z"
+    },
+    {
       "postid": 2137337450372681760,
       "title": "第一人称消防救援游戏：Opus 5.6 在浏览器和 Windows 上做成可玩版本",
       "game_type": "动作",
@@ -152,6 +172,26 @@
       "_generated_at": "2026-12-28T01:13:31.778Z"
     },
     {
+      "postid": 2137328405045752001,
+      "title": "带回海带的无人机游戏：用Claude制作的塔斯马尼亚海带恢复浏览器游戏",
+      "who": "@gtrfrost",
+      "llm": "So I made a game with Claude about bringing it back",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "飞小型无人机切海带、捡海胆、种植礁石看谁迁入，免费无需登录在Shard Space玩",
+      "hype_note": null,
+      "post_url": "https://x.com/gtrfrost/status/2137328405045752001",
+      "play_url": "https://shard.space/galaxy/?open=9q9qIoqmO0jJpLhLBmVclFe1fZNdwIeNUV5wUFZYhEc&via=x-bring-back-the-kelp-1",
+      "media_url": "https://video.twimg.com/amplify_video/2137328225433112576/vid/avc1/1080x1080/ExGYJcRuZRMEvEd8.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:22:56Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:12:00Z"
+    },
+    {
       "postid": 2137328062500946210,
       "title": "木筏上的最后种子：用愤怒辣椒和油漆对抗机器并抵达安全岛",
       "game_type": "策略",
@@ -196,6 +236,48 @@
       "posted_at": "2026-12-27T23:13:42.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137323076970762643,
+      "title": "Pyramid Drop跳伞游戏：用Claude AI制作的浏览器小游戏",
+      "who": "@mk21mahto",
+      "llm": "Built a small skydiving game using Claude AI",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Claude AI探索新编程语言Blood，制作小跳伞游戏，可在itch.io玩",
+      "hype_note": null,
+      "post_url": "https://x.com/mk21mahto/status/2137323076970762643",
+      "play_url": "https://mk21mahto.itch.io/pyramid-drop",
+      "media_url": "https://video.twimg.com/amplify_video/2137322775106723840/vid/avc1/1280x720/nBX_7B8CUmRhxt-x.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T23:01:45Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:12:00Z"
+    },
+    {
+      "postid": 2137316719807070218,
+      "title": "澳大利亚荒野游戏：用Astra制作的可玩浏览器野生动物观察游戏",
+      "who": "@DylanLister88",
+      "llm": "Built with Astra for the 12 Days of Christmas competition",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "找10种本土野生动物，有些需要停桨等待才出现，免费浏览器玩",
+      "hype_note": null,
+      "post_url": "https://x.com/DylanLister88/status/2137316719807070218",
+      "play_url": "https://wild-australia.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2137316685246054400/vid/avc1/1280x720/OkgAa52yzUXsSsPs.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T22:36:30Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:12:00Z"
     },
     {
       "postid": 2137305083222384806,
@@ -340,6 +422,29 @@
       "posted_at": "2026-12-27T19:43:38.000Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T01:13:31.778Z"
+    },
+    {
+      "postid": 2137204529636462828,
+      "title": "Windline滑雪游戏：Astra和Opus花20小时制作的浏览器滑雪游戏",
+      "who": "@manxlab",
+      "llm": "GPT-6.3 Astra and Opus 5.6 spent 20 hours building me a snowboarding game",
+      "models": [
+        "GPT-6.3 Astra",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "两座山的浏览器滑雪游戏，Claude还制作了启动视频并添加了音效，免费可玩",
+      "hype_note": null,
+      "post_url": "https://x.com/manxlab/status/2137204529636462828",
+      "play_url": "https://manxlab.com/games/windline/",
+      "media_url": "https://video.twimg.com/amplify_video/2137202690039955456/vid/avc1/1280x720/U8UbCcrk5IPHUxux.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-27T15:10:41Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T01:12:00Z"
     },
     {
       "postid": 2137172926722142270,
@@ -93052,7 +93157,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-28T01:13:31.778Z",
-  "last_updated": "2026-12-28T01:14:09.615852+00:00",
-  "total_count": 4268
+  "last_generated_at": "2026-12-28T01:12:00Z",
+  "last_updated": "2026-12-28T01:14:32.292985+00:00",
+  "total_count": 4273
 }
