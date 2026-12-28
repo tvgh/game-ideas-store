@@ -14,8 +14,10 @@ import {
   X,
 } from "lucide-react";
 import { fetchPage, fetchTotal, refreshNotice, type Filters } from "../lib/filters";
+import { adjustBlur, DEFAULT_BLUR } from "../lib/header-cover";
 import type { Idea } from "../lib/ideas";
 import { FilterBar, hasFilters, SelectedFilters } from "./filters";
+import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
 import { SubmitIdeaDialog } from "./submit-idea";
 
@@ -36,6 +38,9 @@ export function Gallery() {
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
   const [submitOpen, setSubmitOpen] = useState(false);
+  const [coverGeneration, setCoverGeneration] = useState(0);
+  const [blur, setBlur] = useState(DEFAULT_BLUR);
+  const stepBlur = (direction: -1 | 1) => setBlur((value) => adjustBlur(value, direction));
   const loadMore = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     setQuery(filters.q ?? "");
@@ -129,6 +134,7 @@ export function Gallery() {
     setNotice("");
     const result = await refetch();
     if (!result.isSuccess) return;
+    setCoverGeneration((n) => n + 1);
     const known = new Set(filtered.map((idea) => idea.postid));
     const added = result.data.pages.flatMap((p) => p.ideas).filter((i) => !known.has(i.postid));
     setNewIds(new Set(added.map((i) => i.postid)));
@@ -137,7 +143,8 @@ export function Gallery() {
 
   return (
     <main className="min-h-screen pb-16">
-      <header className="border-b-4 bg-coral pb-6 md:pb-7">
+      <header className="relative isolate border-b-4 bg-coral pb-6 md:pb-7">
+        <HeaderCover generation={coverGeneration} blur={blur} />
         <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-6" aria-label="游戏导航">
           <a href="/" className="key gap-2 px-2 text-xl font-black max-[22.5rem]:text-sm sm:px-3">
             <img src="/favicon.svg" width="32" height="25" alt="" />
@@ -172,8 +179,30 @@ export function Gallery() {
             <span className="masthead block" lang="en">
               AI Game Idea
             </span>
-            <a href="#games" className="title-stamp">
+            <span className="title-stamp group select-none">
               游戏点子
+              <button
+                type="button"
+                className="absolute inset-y-0 left-0 z-10 w-1/2"
+                aria-label="降低背景模糊"
+                aria-describedby="blur-level"
+                onClick={() => stepBlur(-1)}
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 z-10 w-1/2"
+                aria-label="增加背景模糊"
+                aria-describedby="blur-level"
+                onClick={() => stepBlur(1)}
+              />
+              <span
+                id="blur-level"
+                role="tooltip"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-full left-1/2 z-20 hidden mt-1 -translate-x-1/2 border-2 bg-black px-2 py-0.5 text-xs leading-tight font-bold tracking-normal whitespace-nowrap text-white group-hover:block group-has-focus-visible:block [-webkit-text-stroke:0]"
+              >
+                {blur}
+              </span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 48"
@@ -187,7 +216,7 @@ export function Gallery() {
                 />
                 <path d="M20 18h4v4h-4v4h-4v-4h4z" fill="white" />
               </svg>
-            </a>
+            </span>
           </h1>
           <form
             role="search"
@@ -253,9 +282,10 @@ export function Gallery() {
               <button
                 type="button"
                 className="text-sm font-semibold text-muted underline"
+                title="提交作品"
                 onClick={() => setSubmitOpen(true)}
               >
-                我要收录
+                我要上墙
               </button>
             </div>
             <button
