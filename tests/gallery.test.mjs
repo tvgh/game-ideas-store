@@ -12,7 +12,7 @@ test("gallery checks live totals and bypasses stale first pages without losing f
     return Response.json({ total: 48, ideas: [], next_cursor: null });
   });
   assert.equal(await fetchTotal(signal), 48);
-  const filters = { sort: "oldest", tool: ["blender", "godot"] };
+  const filters = { sort: "oldest", tool: ["blender", "godot"], game_type: ["模拟", "竞技"] };
   await fetchPage(filters, null, signal);
   await fetchPage(filters, "1798257444000000000", signal);
   const [stats, first, next] = requests;
@@ -25,6 +25,7 @@ test("gallery checks live totals and bypasses stale first pages without losing f
   for (const url of [first, next]) {
     assert.equal(url.searchParams.get("sort"), "oldest");
     assert.deepEqual(url.searchParams.getAll("tool"), filters.tool);
+    assert.deepEqual(url.searchParams.getAll("game_type"), filters.game_type);
   }
 });
 
@@ -36,7 +37,7 @@ test("refresh reports catalog growth even when the visible 20 games do not chang
 
 test("game links preserve decimal IDs without changing the gallery filters", () => {
   for (const game of ["1", "2136990964694782423", "000123456789012345678901234567"]) {
-    const filters = { q: "双人 + 合作", tool: ["blender", "godot"], playable: 1, sort: "oldest" };
+    const filters = { q: "双人 + 合作", game_type: ["策略", "动作"], tool: ["blender", "godot"], playable: 1, sort: "oldest" };
     assert.equal(gameLink(game), "/?game=" + game);
     const search = stringifySearch({ ...filters, game });
     assert.equal(new URLSearchParams(search).get("game"), game);

@@ -43,6 +43,8 @@ npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
 
 ## 生产迁移
 
+`0002_game_type.sql` 为 D1 中已有 `game_type` 的记录补建类型索引和计数，不改写原文，也不从旧服务的 `ideas.json` 导入数据。新版 Worker 会为新收录的游戏自动建索引。请在两批导入之间完成迁移和发布，避免旧版 Worker 在迁移后继续写入未建索引的记录。
+
 只有新增迁移时才执行。先检查 [migrations](migrations) 中的待执行 SQL，在本地运行 `npm run db:local` 验证，确认备份可用、迁移兼容当前线上代码。用已有的 `cf` CLI 核对账号和 [生产数据库绑定](cloudflare.config.ts)，在依赖新结构的提交进入 `main` 前应用迁移。
 
 ```sh

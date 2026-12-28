@@ -8,6 +8,7 @@ import { shareUrl } from "../platform/catalog";
 import {
   canonModel,
   EVIDENCE_LABEL,
+  gameType,
   hasOnlyPlayLink,
   isVideoUrl,
   LANG_LABEL,
@@ -41,6 +42,7 @@ function PlayLink({ href }: { href: string }) {
 }
 
 export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => void; fresh: boolean }) {
+  const type = gameType(idea);
   const models = [...new Set(idea.models.map(canonModel))];
   const detailLink = {
     href: gameLink(idea.postid),
@@ -90,7 +92,8 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
         )}
         <span className="flex w-full flex-1 flex-col border-2 bg-inset group-hover:bg-[#fffceb]">
           <span className="flex items-center gap-1 bg-black px-2 py-1 text-[11px] font-bold text-white">
-            查看游戏详情 <ArrowRight size={13} />
+            查看游戏详情 <ArrowRight size={13} className="shrink-0" />
+            {type && <span className="ml-auto max-w-1/2 truncate text-xs text-accent" title={type}>{type}</span>}
           </span>
           <span className="flex min-h-36 grow flex-col gap-1.5 p-3.5">
             <span className="line-clamp-2 text-base leading-snug font-extrabold wrap-anywhere">
@@ -257,6 +260,7 @@ export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIde
       : null,
   ].filter((item): item is ExtraAction => item !== null);
   const info = [
+    ["游戏类型", gameType(idea)],
     ["模型", idea.models.map(canonModel).join("、")],
     ["工具", idea.tools.join("、")],
     ["平台", named(PLATFORM_LABEL, idea.platform)],
@@ -293,7 +297,7 @@ export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIde
         {idea.hype_note && <p className="border-2 bg-accent p-3 text-sm">夸大说明　{idea.hype_note}</p>}
         <dl className="grid gap-px border-2 bg-black text-sm sm:grid-cols-2">
           {info.map(([label, value]) => (
-            <div key={label} className="bg-inset p-3">
+            <div key={label} className="bg-inset p-3 sm:last:col-span-2">
               <dt className="text-xs font-bold text-muted">{label}</dt>
               <dd className="mt-1">{value || "未注明"}</dd>
             </div>

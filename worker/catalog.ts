@@ -65,6 +65,7 @@ export function parseBatch(text: string) {
       ...raw,
       postid: raw.postid,
       title,
+      game_type: string(raw.game_type, "game_type", 80),
       posted_at,
       who: string(raw.who, "who", 200),
       llm: string(raw.llm, "llm"),
@@ -83,6 +84,7 @@ export function parseBatch(text: string) {
       _generated_at: string(raw._generated_at, "_generated_at", 64) || generated,
     };
     const groups = {
+      game_type: payload.game_type ? [payload.game_type] : [],
       model: payload.models.map(canonModel),
       tool: payload.tools,
       platform: [payload.platform],
@@ -156,7 +158,7 @@ export function listQuery(params: URLSearchParams) {
     where.push("search MATCH " + bind(phrase));
   }
 
-  const groups = ["model", "tool", "platform", "lang"].map((kind) => ({
+  const groups = ["game_type", "model", "tool", "platform", "lang"].map((kind) => ({
     kind,
     values: params
       .getAll(kind)

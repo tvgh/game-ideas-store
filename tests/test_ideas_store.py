@@ -198,6 +198,14 @@ class IdeasStoreGitHubTests(unittest.TestCase):
         self.assertIn("ideas.json", put[2]["message"])
         self.assertIn("[skip ci]", put[2]["message"])
 
+    def test_incremental_save_preserves_game_type_and_legacy_entries(self) -> None:
+        self.github.put_file("ideas.json", store_payload([idea(1)]))
+        ideas_store.save_incremental({"ideas": [{**idea(2), "game_type": "模拟"}]})
+
+        saved = {item["postid"]: item for item in ideas_store._github_load()["ideas"]}
+        self.assertNotIn("game_type", saved[1])
+        self.assertEqual(saved[2]["game_type"], "模拟")
+
     def test_incremental_save_deduplicates_across_shards(self) -> None:
         self.github.put_file("ideas.json", store_payload([idea(1)]))
         self.github.put_file("ideas-0002.json", store_payload([idea(2)]))
