@@ -338,3 +338,7 @@ html.mobile {
   max-height: calc(100dvh - 2.5rem - var(--safe-top) - var(--safe-bottom));
   top: calc(50% + (var(--safe-top) - var(--safe-bottom)) / 2);
 }
+.mobile .back-to-top {
+  right: calc(1rem + var(--safe-side));
+  bottom: calc(1rem + var(--safe-bottom));
+}

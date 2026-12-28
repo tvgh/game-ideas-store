@@ -5,6 +5,7 @@ import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import {
   ArrowDown,
   ArrowDownWideNarrow,
+  ArrowUp,
   ArrowUpNarrowWide,
   Dices,
   RefreshCw,
@@ -16,6 +17,7 @@ import { fetchPage, fetchTotal, refreshNotice, type Filters } from "../lib/filte
 import type { Idea } from "../lib/ideas";
 import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { IdeaCard, IdeaDetail } from "./idea";
+import { SubmitIdeaDialog } from "./submit-idea";
 
 export function Gallery() {
   useEffect(() => {
@@ -33,6 +35,7 @@ export function Gallery() {
   const ideaTrigger = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
+  const [submitOpen, setSubmitOpen] = useState(false);
   const loadMore = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     setQuery(filters.q ?? "");
@@ -78,6 +81,7 @@ export function Gallery() {
   }, [checkedAt, dataUpdatedAt, first, total, refetch]);
 
   const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
+  const autoPaged = (catalog.data?.pages.length ?? 0) > 1 && !catalog.isPlaceholderData;
   const refreshing = catalog.isFetching;
   const error = catalog.error?.message;
   const { hasNextPage, isFetching, isFetchingNextPage, isPlaceholderData, fetchNextPage } = catalog;
@@ -98,7 +102,11 @@ export function Gallery() {
   const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
   const showAll = !filters.q && !hasFilters(filters);
   const heading = showAll ? "全部游戏" : filters.q ? "搜索结果" : "筛选结果";
-  const resultCount = catalog.isPlaceholderData ? "更新中…" : "已显示 " + filtered.length + " 款";
+  const resultCount = catalog.isPlaceholderData
+    ? "更新中…"
+    : showAll
+      ? (first?.total ?? 0).toLocaleString("zh-CN") + " 款"
+      : "已显示 " + filtered.length + " 款";
 
   function showIdea(idea: Idea) {
     const trigger = document.activeElement;
@@ -149,24 +157,20 @@ export function Gallery() {
             <button
               type="button"
               className="key key-square"
-              title="从已显示的游戏中随机看一款"
+              title="从当前列表中随机看一款"
               aria-label="随机看一款游戏"
               disabled={!filtered.length || catalog.isPlaceholderData}
               onClick={() => showIdea(filtered[Math.floor(Math.random() * filtered.length)])}
             >
               <Dices size={21} />
             </button>
-            <a href="#games" className="key max-sm:w-10 max-sm:px-0" aria-label="浏览游戏">
-              <span className="max-sm:hidden">浏览游戏</span>
-              <ArrowDown size={19} strokeWidth={2.5} />
-            </a>
           </div>
         </nav>
 
         <div className="px-4 pt-6 text-center md:pt-8">
           <h1>
             <span className="masthead block" lang="en">
-              AI GAME IDEA
+              AI Game Idea
             </span>
             <a href="#games" className="title-stamp">
               游戏点子
@@ -185,9 +189,6 @@ export function Gallery() {
               </svg>
             </a>
           </h1>
-          <p className="mt-5 text-sm font-black text-white [text-shadow:1.5px_1.5px_0_black] md:text-base">
-            看看大家用 AI 做了什么游戏
-          </p>
           <form
             role="search"
             className="search-box mt-7 text-left md:mt-9"
@@ -205,8 +206,8 @@ export function Gallery() {
                 onChange={(event) => setQuery(event.target.value)}
                 aria-label="搜索游戏"
                 maxLength={80}
-                placeholder="搜索游戏名、作者或玩法"
-                className="h-9 min-w-0 flex-1 font-semibold outline-none placeholder:text-[#727b8c] md:text-lg"
+                placeholder="看看大家在用AI做什么游戏"
+                className="h-9 min-w-0 flex-1 font-semibold outline-none placeholder:font-medium placeholder:text-muted md:text-lg"
               />
               {query && (
                 <button type="button" aria-label="清空搜索" onClick={() => setQuery("")} className="p-2">
@@ -219,24 +220,18 @@ export function Gallery() {
               搜索
             </button>
           </form>
-          <div role="status" className="mt-6">
-            <a
-              href="#games"
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border bg-white/90 px-3 text-xs font-extrabold shadow-key hover:bg-accent"
-            >
-              <Sparkles size={14} />
-              {first ? (
-                <span>
-                  已收录 {first.total.toLocaleString("zh-CN")} 款游戏
-                  {notice ? <span> · {notice}</span> : <span className="sm:hidden"> · {resultCount}</span>}
-                </span>
-              ) : catalog.isPending ? (
-                "正在读取游戏目录…"
-              ) : (
-                "目录暂时无法加载"
-              )}
-            </a>
-          </div>
+          <div className="h-6" aria-hidden="true" />
+          {(notice || !first) && (
+            <div role="status" className="mt-6">
+              <a
+                href="#games"
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border bg-white/90 px-3 text-xs font-extrabold shadow-key hover:bg-accent"
+              >
+                <Sparkles size={14} />
+                {first ? notice : catalog.isPending ? "正在读取游戏目录…" : "目录暂时无法加载"}
+              </a>
+            </div>
+          )}
         </div>
       </header>
 
@@ -248,14 +243,20 @@ export function Gallery() {
       >
         <div className="catalog-toolbar max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3">
-            <div className="flex items-baseline gap-4">
+            <div className="flex flex-wrap items-baseline gap-3">
               <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">
                 {heading}
               </h2>
-              <span className="text-sm font-semibold text-muted max-sm:hidden" role="status">
+              <span className="text-sm font-semibold text-muted" role="status">
                 {first && resultCount}
-                {first && showAll && !catalog.isPlaceholderData && `，共 ${first.total.toLocaleString("zh-CN")} 款`}
               </span>
+              <button
+                type="button"
+                className="text-sm font-semibold text-muted underline"
+                onClick={() => setSubmitOpen(true)}
+              >
+                我要收录
+              </button>
             </div>
             <button
               type="button"
@@ -328,6 +329,20 @@ export function Gallery() {
           </p>
         )}
       </section>
+
+      {autoPaged && (
+        <button
+          type="button"
+          className="key key-square back-to-top fixed right-4 bottom-4 z-30 shadow-key"
+          aria-label="回到顶部"
+          title="回到顶部"
+          onClick={() => window.scrollTo({ top: 0 })}
+        >
+          <ArrowUp size={20} strokeWidth={2.5} />
+        </button>
+      )}
+
+      <SubmitIdeaDialog open={submitOpen} onOpenChange={setSubmitOpen} />
 
       <Dialog.Root open={!!game} onOpenChange={(open) => !open && closeIdea()}>
         <Dialog.Portal>

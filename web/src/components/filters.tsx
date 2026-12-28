@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { ChevronDown, CodeXml, Gamepad2, X } from "lucide-react";
-import { LANG_LABEL, named, PLATFORM_LABEL } from "../lib/ideas";
+import { ChevronDown, X } from "lucide-react";
+import { named, PLATFORM_LABEL } from "../lib/ideas";
 import type { Filters, Group, Page } from "../lib/filters";
 
 type FilterProps = {
@@ -13,11 +13,9 @@ const groups = [
   ["model", "模型"],
   ["tool", "工具"],
   ["platform", "平台"],
-  ["lang", "原帖语言"],
 ] as const;
 
 function label(group: Group, text: string) {
-  if (group === "lang") return named(LANG_LABEL, text);
   if (group === "platform") return named(PLATFORM_LABEL, text);
   return text;
 }
@@ -35,6 +33,12 @@ export function hasFilters(filters: Filters) {
 
 export function FilterBar({ filters, facets, update }: FilterProps) {
   const id = useId();
+  const resources = [
+    ["playable", "可试玩", !!filters.playable],
+    ["repo", "有源码", !!filters.repo],
+  ] as const;
+  const resourceCount = resources.filter(([, , selected]) => selected).length;
+  const resourceMenu = id + "resource";
   return (
     <div
       role="group"
@@ -77,22 +81,33 @@ export function FilterBar({ filters, facets, update }: FilterProps) {
           </div>
         );
       })}
-      <button
-        type="button"
-        className="key"
-        aria-pressed={!!filters.playable}
-        onClick={() => update({ ...filters, playable: filters.playable ? undefined : 1 })}
-      >
-        <Gamepad2 size={17} /> 可试玩
-      </button>
-      <button
-        type="button"
-        className="key"
-        aria-pressed={!!filters.repo}
-        onClick={() => update({ ...filters, repo: filters.repo ? undefined : 1 })}
-      >
-        <CodeXml size={17} /> 有源码
-      </button>
+      <div className="filter-group shrink-0">
+        <button
+          type="button"
+          className="key"
+          popoverTarget={resourceMenu}
+          data-active={resourceCount > 0}
+        >
+          资源{resourceCount > 0 && ` (${resourceCount})`}
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <div id={resourceMenu} popover="auto" role="group" aria-label="资源" className="filter-menu">
+          {resources.map(([name, title, selected]) => (
+            <label
+              key={name}
+              className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm font-bold hover:bg-inset has-checked:bg-accent"
+            >
+              <input
+                type="checkbox"
+                className="size-4 shrink-0 cursor-pointer accent-black"
+                checked={selected}
+                onChange={() => update({ ...filters, [name]: selected ? undefined : 1 })}
+              />
+              <span>{title}</span>
+            </label>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
