@@ -26,7 +26,7 @@ Web、Android 和 iOS 共用 `web/src`。本地安装包内置 Vite 生成的页
 | 仅 Markdown、`docs/**`、旧服务根目录 ideas 数据 | 跳过构建 |
 | 后端代码 | 发布 Worker 和 Render |
 | `web/**` 中的非文档文件、`index.html`、`vite.config.ts`、`mobile.json`、`package.json` 或锁文件 | 发布网站并热更新双端 |
-| 新建 `v1.2.3` 形式的版本标签，也兼容 `app-v1.2.3` | 构建双端并归档到 GitHub Release，不重复发布网站或覆盖线上热更新 |
+| 新建正式版本标签 | 按下表发布和归档 |
 
 日常操作在仓库根目录执行，无需创建标签。
 
@@ -40,7 +40,44 @@ gh workflow run app-build.yml --ref main -f platform=both
 
 以上命令依次为单独发布网站、单独热更新、临时打包 Android、iOS、双端。临时包由 [Mobile apps](.github/workflows/app-build.yml) 保留 14 天，默认构建双端。
 
-正式版本在已验收的提交上创建并推送版本标签。双端成功后归档调试 APK、未签名 IPA、模拟器包、热更新 ZIP 及签名清单、提交与运行记录、SHA-256 校验值和发布说明。标签用于追溯，不会自动修改 App 内的原生版本号。正式归档不代表商店签名或上架。
+## 按标签正式发布
+
+每次选一个范围，使用三段数字版本号。推送新标签后，GitHub Actions 使用标签指向的提交构建。所有成功的正式发布都在 [GitHub Releases](https://github.com/tvgh/game-ideas-store/releases) 留存对应产物、发布说明、提交和运行链接（`BUILD.txt`）以及文件校验值（`SHA256SUMS`）。
+
+| Git Tag 示例 | 触发行为 | 归档产物 |
+| --- | --- | --- |
+| `web-v1.2.0` | 部署 Cloudflare Worker 和 Render，双站通过后发布 App 热更新 | 网站静态资源 `web.zip`、热更新 ZIP 和签名清单 |
+| `server-v1.2.0` | 仅部署网站和后端，跳过热更新 | 网站静态资源 `web.zip` |
+| `ota-v1.2.0` | 仅发布 Android、iOS 共用的 App 热更新 | 热更新 ZIP 和签名清单 |
+| `android-v1.2.0` | 仅构建 Android，不申请 macOS 运行器 | 调试 APK |
+| `ios-v1.2.0` | 仅构建 iOS | 无签名 IPA、模拟器 ZIP |
+| `app-v1.2.0` | 同时构建 Android 和 iOS | APK、IPA、模拟器 ZIP、热更新 ZIP 和签名清单 |
+| `v1.2.0` | 保留原有双端发布入口，行为与 `app-v1.2.0` 相同 | 同上 |
+
+网站和热更新标签会写入生产环境。原生标签只打包和归档，双端包中附带的热更新文件不会上传 R2。标签不会改写原生版本号，也不会触发苹果签名或商店上架。
+
+### 示例与验收
+
+以下示例从远端 `main` 创建一个仅 Android 的正式版本。执行前将 `tag` 换成目标范围和未使用的版本号，核对提交后再推送。日常临时打包继续使用上面的手动命令。
+
+```bash
+git fetch origin main --tags
+sha=$(git rev-parse origin/main)
+git show --no-patch --oneline "$sha"
+tag=android-v1.2.0
+git tag "$tag" "$sha" && git push origin "refs/tags/$tag"
+```
+
+在 [Actions](https://github.com/tvgh/game-ideas-store/actions) 按标签确认运行成功。也可以执行以下命令，核对 `headBranch` 为目标标签、`headSha` 为目标提交，再查看归档文件。
+
+```bash
+gh run list --event push --commit "$sha" --json headBranch,headSha,conclusion,url
+gh release view "$tag" --json tagName,url,assets
+```
+
+- 只响应新建标签。需要重试时在 Actions 重新运行失败的任务。代码改动后使用新版本号，避免移动已发布的标签。旧提交使用该提交当时的工作流配置。
+- `web-`、`server-`、`ota-` 与主站发布共用队列。标签代码若与远端 `main` 不一致，工作流会停止，文档和旧服务 JSON 数据差异除外。标签触发与分支触发独立，同一个提交若已自动发布，再推送网站或热更新标签会重发对应内容。
+- `web-` 和 `ota-` 要求 `MOBILE_UPDATES_ENABLED=true`。若发布期间前端已变化，旧包不会覆盖当前更新清单。构建号来自提交时间，同一提交换标签不会让手机重复安装。业务回滚应撤销代码并用更新的提交发布。
 
 ## 启用线上热更新
 
@@ -49,7 +86,7 @@ gh workflow run app-build.yml --ref main -f platform=both
 1. 在相应 Cloudflare 账号创建私有 R2 存储桶 `ke-wan-ji-updates`。执行 `npm run build:updates`，然后在 `update-worker/` 内运行 `npx --yes cf@1.4.0 deploy --prebuilt --no-provision` 发布同名 Worker。确认地址与 [mobile.json](mobile.json) 的 `origin` 一致。不要在仓库根目录执行这条部署命令。
 2. `mobile.json` 的 `pin` 只存公钥指纹。当前安装包对应的签名私钥保存在构建机的 `~/.config/ke-wan-ji/mobile-signing.pem`，应单独安全保管。使用 GitHub Actions Secret `MOBILE_SIGNING_KEY` 保存该私钥。可通过 `gh secret set MOBILE_SIGNING_KEY -R tvgh/game-ideas-store < ~/.config/ke-wan-ji/mobile-signing.pem` 从文件输入。禁止提交私钥或打印内容。仅在建立新签名身份时运行 `node --experimental-strip-types scripts/mobile-key.mjs`，脚本拒绝覆盖已有文件。更换指纹后重新分发原生包。
 3. 用仅有更新桶对象写权限的 Cloudflare 用户 API 令牌设置 GitHub Secret `MOBILE_R2_TOKEN`。发布脚本校验令牌后通过 R2 的 S3 兼容接口上传，复用仓库变量 `CLOUDFLARE_ACCOUNT_ID`。保持网站部署和数据写入令牌原有权限。最后将仓库变量 `MOBILE_UPDATES_ENABLED` 设为 `true`。
-4. 从 main 手动运行 [Mobile web update](.github/workflows/hot-update.yml) 可独立发布热更新。自动和手动路径共用[发布步骤](.github/actions/mobile-update/action.yml)，开关关闭时只测试和构建。工作流先上传 ZIP 并从 Worker 下载比对。若 main 的前端内容已变化，保留当前清单，等新版本发布。仅导入数据或更新后端不会打断热更新。
+4. 从 main 手动运行 [Mobile web update](.github/workflows/hot-update.yml) 可独立发布热更新。自动、手动和标签发布共用[发布步骤](.github/actions/mobile-update/action.yml)，开关关闭时自动和手动路径只测试和构建，要求热更新的正式标签会报错。工作流先上传 ZIP 并从 Worker 下载比对。若 main 的前端内容已变化，保留当前清单，等新版本发布。仅导入数据或更新后端不会打断热更新。
 
 ## 版本和故障恢复
 

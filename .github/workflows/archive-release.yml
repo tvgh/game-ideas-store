@@ -1,0 +1,58 @@
+name: Archive tagged release
+on:
+  workflow_call:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: gameidea-*-${{ github.sha }}
+          path: packages
+          merge-multiple: true
+      - name: Verify only the assets expected for this tag
+        working-directory: packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          android=(gameidea-debug.apk)
+          ios=(gameidea-unsigned.ipa gameidea-simulator.zip)
+          case "$GITHUB_REF_NAME" in
+            web-v*|ota-v*|app-v*|v*)
+              checksum=$(jq -er '.checksum | select(test("^[0-9a-f]{64}$"))' latest.json)
+              echo "$checksum  $checksum.zip" | sha256sum -c -
+              bundle=("$checksum.zip")
+              ;;
+          esac
+          case "$GITHUB_REF_NAME" in
+            server-v*) files=(web.zip) ;;
+            web-v*) files=(web.zip "${bundle[@]}") ;;
+            ota-v*) files=("${bundle[@]}") ;;
+            android-v*) files=("${android[@]}") ;;
+            ios-v*) files=("${ios[@]}") ;;
+            app-v*|v*) files=("${android[@]}" "${ios[@]}" "${bundle[@]}") ;;
+            *) exit 1 ;;
+          esac
+          for file in "${files[@]}"; do
+            unzip -tq "$file"
+          done
+          if [[ -n "${checksum:-}" ]]; then files+=(latest.json); fi
+          mkdir ../verified
+          cp -- "${files[@]}" ../verified/
+          cd ../verified
+          printf 'Tag %s\nCommit %s\nBuild %s/%s/actions/runs/%s\n' \
+            "$GITHUB_REF_NAME" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > BUILD.txt
+          sha256sum BUILD.txt "${files[@]}" > SHA256SUMS
+      - name: Create release for the original tag
+        working-directory: verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes --title "$GITHUB_REF_NAME" \
+            --notes "提交 ${GITHUB_SHA}。构建记录和文件校验值见 BUILD.txt 和 SHA256SUMS。"
