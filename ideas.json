@@ -23,6 +23,29 @@
       "_generated_at": "2026-12-28T13:05:00Z"
     },
     {
+      "postid": 2137534113095840000,
+      "title": "Beyblade 风格浏览器游戏：Opus 5.6 用代码生成并可在浏览器游玩",
+      "game_type": "竞技",
+      "who": "@Jarrad_sol",
+      "llm": "请 Opus 5.6 做了一个 Beyblade 风格的浏览器游戏；5 个子代理，4 小时；完全用代码生成，没有使用外部模型",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称用了 5 个子代理、约 4 小时，并且完全用代码生成，没有使用外部模型；作者回复给出游玩地址，并提醒悉尼的低预算服务器可能有延迟。",
+      "hype_note": null,
+      "post_url": "https://x.com/Jarrad_sol/status/2137534113095839926",
+      "play_url": "https://d3fksuk6ay8toc.cloudfront.net",
+      "media_url": "https://video.twimg.com/amplify_video/2137533491407634432/vid/avc1/1920x1080/0HWxZw-VJML-BSNQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T13:00:20.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
       "postid": 2137533775915725279,
       "title": "霍格沃茨城堡重建：Three.js程序化3D几何浏览器模拟",
       "who": "@diegocabezas01",
@@ -94,6 +117,56 @@
       "_generated_at": "2026-12-28T13:02:00Z"
     },
     {
+      "postid": 2137530715269148700,
+      "title": "忍者寻找游戏：在找到 20 人就结束的玩法之后，继续挑战更多忍者",
+      "game_type": "休闲",
+      "who": "@frog_tadano",
+      "llm": "作ったのは Claude Opus 5.6。リンクは返信に",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "mobile",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "第 30 人时背景全部变成忍者；作者称自动游玩 300 次里到达第 100 人的次数为 0。作者回复说该链接从第 21 人开始，无需注册，可用手机游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/frog_tadano/status/2137530715269148716",
+      "play_url": "https://apps.junno.dev/x/ninja/?x=34-abc",
+      "media_url": "https://video.twimg.com/ext_tw_video/2137530667819061248/pu/vid/avc1/1080x1350/neHlc2E1nP-GltUU.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:46:50.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137530715269148716,
+      "title": "忍者寻找游戏：在找到 20 人就结束的玩法之后，继续挑战更多忍者",
+      "game_type": "休闲",
+      "who": "@frog_tadano",
+      "llm": "作ったのは Claude Opus 5.6。リンクは返信に",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "mobile",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "第 30 人时背景全部变成忍者；作者称自动游玩 300 次里到达第 100 人的次数为 0。作者回复说该链接从第 21 人开始，无需注册，可用手机游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/frog_tadano/status/2137530715269148716",
+      "play_url": "https://apps.junno.dev/x/ninja/?x=34-abc",
+      "media_url": "https://video.twimg.com/ext_tw_video/2137530667819061248/pu/vid/avc1/1080x1350/neHlc2E1nP-GltUU.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:46:50.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
       "postid": 2137530127059951829,
       "title": "3D房屋导览：带可玩桌上足球的互动作品",
       "who": "@_anovius",
@@ -114,6 +187,98 @@
       "posted_at": "2026-12-28T12:44:30Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137529448505258200,
+      "title": "命运占卜小游戏：一次挥杆后小球弹跳并选出 2027 年运势",
+      "game_type": "休闲",
+      "who": "@Alisina_ai",
+      "llm": "用 GPT 6.3 Astra 在 @gmi_cloud 上做了这个小占卜游戏",
+      "models": [
+        "GPT 6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "一次挥杆，真实物理；球会弹跳直到选出 Love、Rich、Hospital、Injured、Baby、Wedding 或 RIP。作者称模型成本低于 2 美元。",
+      "hype_note": null,
+      "post_url": "https://x.com/Alisina_ai/status/2137529448505258320",
+      "play_url": "http://your-2027-will-be.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137529386207252480/vid/avc1/1080x1920/RVHpi4lumyd9CW-J.mp4",
+      "repo_url": "http://github.com/Alisina-ai/your-2027-will-be",
+      "posted_at": "2026-12-28T12:41:48.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137529448505258320,
+      "title": "命运占卜小游戏：一次挥杆后小球弹跳并选出 2027 年运势",
+      "game_type": "休闲",
+      "who": "@Alisina_ai",
+      "llm": "用 GPT 6.3 Astra 在 @gmi_cloud 上做了这个小占卜游戏",
+      "models": [
+        "GPT 6.3 Astra"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "一次挥杆，真实物理；球会弹跳直到选出 Love、Rich、Hospital、Injured、Baby、Wedding 或 RIP。作者称模型成本低于 2 美元。",
+      "hype_note": null,
+      "post_url": "https://x.com/Alisina_ai/status/2137529448505258320",
+      "play_url": "http://your-2027-will-be.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137529386207252480/vid/avc1/1080x1920/RVHpi4lumyd9CW-J.mp4",
+      "repo_url": "http://github.com/Alisina-ai/your-2027-will-be",
+      "posted_at": "2026-12-28T12:41:48.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137528191577449000,
+      "title": "用 ChatGPT Astra 6.3 在 24 小时内做好并上线的游戏",
+      "game_type": "",
+      "who": "@GarvinDholakiya",
+      "llm": "用 ChatGPT Astra 6.3 在 24 小时内做了一个游戏",
+      "models": [
+        "ChatGPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称用 ChatGPT Astra 6.3 花 24 小时做成游戏，并给出可玩地址，征求反馈。帖子没有描述具体玩法。",
+      "hype_note": null,
+      "post_url": "https://x.com/GarvinDholakiya/status/2137528191577448938",
+      "play_url": "https://hanuman-the-divine-leap.samuelreve.chatgpt.site",
+      "media_url": "https://hanuman-the-divine-leap.samuelreve.chatgpt.site",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:36:48.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137528191577448938,
+      "title": "用 ChatGPT Astra 6.3 在 24 小时内做好并上线的游戏",
+      "game_type": "",
+      "who": "@GarvinDholakiya",
+      "llm": "用 ChatGPT Astra 6.3 在 24 小时内做了一个游戏",
+      "models": [
+        "ChatGPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称用 ChatGPT Astra 6.3 花 24 小时做成游戏，并给出可玩地址，征求反馈。帖子没有描述具体玩法。",
+      "hype_note": null,
+      "post_url": "https://x.com/GarvinDholakiya/status/2137528191577448938",
+      "play_url": "https://hanuman-the-divine-leap.samuelreve.chatgpt.site",
+      "media_url": "https://hanuman-the-divine-leap.samuelreve.chatgpt.site",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:36:48.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
     },
     {
       "postid": 2137528044244115808,
@@ -138,6 +303,29 @@
       "_generated_at": "2026-12-28T13:05:00Z"
     },
     {
+      "postid": 2137528044244115700,
+      "title": "超级跑车从山上跃下并降落到天堂的赛车游戏",
+      "game_type": "竞技",
+      "who": "@AlfinCodes",
+      "llm": "请 Claude Opus 5.6 做了一个超级跑车赛车游戏，从山上跳下并降落到天堂",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称约 1.5 小时完成，没有使用 Blender，游戏完全在浏览器运行。可玩地址出现在作者本人回复中。",
+      "hype_note": null,
+      "post_url": "https://x.com/AlfinCodes/status/2137528044244115808",
+      "play_url": "https://heaven-drift.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137527875373010944/vid/avc1/3840x2160/Nocp7WydIkQA6893.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:36:13.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
       "postid": 2137527673740050532,
       "title": "Powdertown：快节奏FPS灵感来自Call of Duty的浏览器在线游戏",
       "who": "@Si1verAstro",
@@ -160,6 +348,29 @@
       "_generated_at": "2026-12-28T13:05:00Z"
     },
     {
+      "postid": 2137527673740050400,
+      "title": "Powdertown：受 Call of Duty 启发的快节奏 FPS",
+      "game_type": "射击",
+      "who": "@Si1verAstro",
+      "llm": "用 Opus 5.6 制作了 Powdertown，一款受 Call of Duty 启发的快节奏 FPS",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "游戏放在作者自己的分享站点 FunWorld3d，可以和朋友在线对战；作者也提到可通过 MCP 上传游戏。",
+      "hype_note": null,
+      "post_url": "https://x.com/Si1verAstro/status/2137527673740050532",
+      "play_url": "https://funworld3d.com/games/powdertown/",
+      "media_url": "https://video.twimg.com/amplify_video/2137526013894488064/vid/avc1/1920x1080/f2D1Y1YDrEj9syLK.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:34:45.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
       "postid": 2137526871512481841,
       "title": "现实3D跑酷游戏：无游戏引擎单HTML文件浏览器作品",
       "who": "@cheaf25master",
@@ -180,6 +391,52 @@
       "posted_at": "2026-12-28T12:31:34Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137525648923173000,
+      "title": "小岛游戏：建造小屋、扩展岛屿、放入猫咪，再用手指走进去走动",
+      "game_type": "模拟",
+      "who": "@tc_lnx",
+      "llm": "用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "mobile",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称让小岛游戏在手机上运行得更好；玩法是建小屋、扩展岛屿、放入猫咪，再用手指走进去走动。作者回复给出游玩地址。",
+      "hype_note": null,
+      "post_url": "https://x.com/tc_lnx/status/2137525648923173037",
+      "play_url": "https://meshy.land/s/VSbe6n",
+      "media_url": "https://video.twimg.com/amplify_video/2137525256722186240/vid/avc1/1080x1920/oVHfl1Vpq47HDkxJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:26:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137525648923173037,
+      "title": "小岛游戏：建造小屋、扩展岛屿、放入猫咪，再用手指走进去走动",
+      "game_type": "模拟",
+      "who": "@tc_lnx",
+      "llm": "用 Claude Opus 5.6 制作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "mobile",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称让小岛游戏在手机上运行得更好；玩法是建小屋、扩展岛屿、放入猫咪，再用手指走进去走动。作者回复给出游玩地址。",
+      "hype_note": null,
+      "post_url": "https://x.com/tc_lnx/status/2137525648923173037",
+      "play_url": "https://meshy.land/s/VSbe6n",
+      "media_url": "https://video.twimg.com/amplify_video/2137525256722186240/vid/avc1/1080x1920/oVHfl1Vpq47HDkxJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:26:42.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
     },
     {
       "postid": 2137524930749079736,
@@ -229,6 +486,252 @@
       "_generated_at": "2026-12-28T13:02:00Z"
     },
     {
+      "postid": 2137524479806877700,
+      "title": "为女儿做的航海贸易游戏：在真实港口之间航行、买卖货物并认识国家（2D 版）",
+      "game_type": "模拟",
+      "who": "@latand666",
+      "llm": "先用 Claude Opus 做了 2D 版，后来用 Codex 里的 GPT-6.3 Astra 做成 3D",
+      "models": [
+        "Claude Opus"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "灵感来自 Tradewinds 2。玩法是在真实港口之间航行，买卖货物，认识不同国家，用来学习地理和基础数学。作者让新的代理在不读说明的情况下试玩，并反复修改它们卡住的地方。",
+      "hype_note": null,
+      "post_url": "https://x.com/latand666/status/2137524479806877806",
+      "play_url": "https://latand.github.io/rumb/",
+      "media_url": "https://pbs.twimg.com/media/HaoDJhdXcAAPi0c.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:22:03.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137524479806877807,
+      "title": "为女儿做的航海贸易游戏：在真实港口之间航行、买卖货物并认识国家（3D 版）",
+      "game_type": "模拟",
+      "who": "@latand666",
+      "llm": "先用 Claude Opus 做了 2D 版，后来用 Codex 里的 GPT-6.3 Astra 做成 3D",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "同一帖给出 3D 版浏览器地址。作者称先做 2D，再改成 3D，并反复让未读说明的新代理试玩后修改卡住的部分。",
+      "hype_note": null,
+      "post_url": "https://x.com/latand666/status/2137524479806877806",
+      "play_url": "https://rumb-junior-latand.latand666.chatgpt.site/",
+      "media_url": "https://pbs.twimg.com/media/HaoDJhjWAAA5xJz.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:22:03.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137520793881878800,
+      "title": "Monsoon Riot：用 three.js 制作、带有夸张能力的怀旧赛车游戏",
+      "game_type": "竞技",
+      "who": "@chirovisuals",
+      "llm": "用 three.js 做了一款赛车游戏，制作使用 Opus 5.6",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者以赛车游戏 Blur 为参照，称 Monsoon Riot 有很多夸张能力，并提到可以从引擎盖上弹射出去。作者回复给出 Live link。",
+      "hype_note": null,
+      "post_url": "https://x.com/chirovisuals/status/2137520793881878851",
+      "play_url": "https://blur.chirostudio.xyz/",
+      "media_url": "https://video.twimg.com/amplify_video/2137519094899396608/vid/avc1/1920x1080/3OHWqCXCHkArfqPQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:07:25.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137520793881878851,
+      "title": "Monsoon Riot：用 three.js 制作、带有夸张能力的怀旧赛车游戏",
+      "game_type": "竞技",
+      "who": "@chirovisuals",
+      "llm": "用 three.js 做了一款赛车游戏，制作使用 Opus 5.6",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者以赛车游戏 Blur 为参照，称 Monsoon Riot 有很多夸张能力，并提到可以从引擎盖上弹射出去。作者回复给出 Live link。",
+      "hype_note": null,
+      "post_url": "https://x.com/chirovisuals/status/2137520793881878851",
+      "play_url": "https://blur.chirostudio.xyz/",
+      "media_url": "https://video.twimg.com/amplify_video/2137519094899396608/vid/avc1/1920x1080/3OHWqCXCHkArfqPQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:07:25.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137520558539706600,
+      "title": "雪景球里的迷你 3D 游戏：驾驶唯一的除雪车，只在清出的路上让家人走到树旁",
+      "game_type": "模拟",
+      "who": "@t0m3r",
+      "llm": "Made with Claude Code",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家驾驶唯一的除雪车，家人只能走已经清出来的路去树旁；之后巨大的手套会把雪景球摇乱。这是作者参加 @MeshyAI 的 Z-Axis Awards 的作品，帖子带 #ad。",
+      "hype_note": null,
+      "post_url": "https://x.com/t0m3r/status/2137520558539706537",
+      "play_url": "https://midnight-plow.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2137520397310439424/vid/avc1/720x1280/Mi0Jg8W474OS77Vf.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:06:29.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137520558539706537,
+      "title": "雪景球里的迷你 3D 游戏：驾驶唯一的除雪车，只在清出的路上让家人走到树旁",
+      "game_type": "模拟",
+      "who": "@t0m3r",
+      "llm": "Made with Claude Code",
+      "models": [],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家驾驶唯一的除雪车，家人只能走已经清出来的路去树旁；之后巨大的手套会把雪景球摇乱。这是作者参加 @MeshyAI 的 Z-Axis Awards 的作品，帖子带 #ad。",
+      "hype_note": null,
+      "post_url": "https://x.com/t0m3r/status/2137520558539706537",
+      "play_url": "https://midnight-plow.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2137520397310439424/vid/avc1/720x1280/Mi0Jg8W474OS77Vf.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:06:29.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137517926785704200,
+      "title": "SPACE CASE：包含机器人、互动任务和多个目的地的 3D 游戏",
+      "game_type": "冒险",
+      "who": "@openstatelabx",
+      "llm": "Built with @OpenAI Codex in the terminal",
+      "models": [],
+      "tools": [
+        "Codex",
+        "Three.js",
+        "WebGL"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Iteration 2 列出 3 个机器人、9 个互动任务、28 个目的地，以及工程模拟、分形探索、Internet Identity 和链上存档。作者称整个 3D 应用由 ICP asset canister 直接提供，后端 canister 保存与 Internet Identity 绑定的游戏状态。",
+      "hype_note": null,
+      "post_url": "https://x.com/openstatelabx/status/2137517926785704276",
+      "play_url": "https://openstatelabs.com/space-case",
+      "media_url": "https://video.twimg.com/amplify_video/2137516334980255744/vid/avc1/1920x1080/q-_-TZi5ybjwkyJj.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:56:01.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137517926785704276,
+      "title": "SPACE CASE：包含机器人、互动任务和多个目的地的 3D 游戏",
+      "game_type": "冒险",
+      "who": "@openstatelabx",
+      "llm": "Built with @OpenAI Codex in the terminal",
+      "models": [],
+      "tools": [
+        "Codex",
+        "Three.js",
+        "WebGL"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Iteration 2 列出 3 个机器人、9 个互动任务、28 个目的地，以及工程模拟、分形探索、Internet Identity 和链上存档。作者称整个 3D 应用由 ICP asset canister 直接提供，后端 canister 保存与 Internet Identity 绑定的游戏状态。",
+      "hype_note": null,
+      "post_url": "https://x.com/openstatelabx/status/2137517926785704276",
+      "play_url": "https://openstatelabs.com/space-case",
+      "media_url": "https://video.twimg.com/amplify_video/2137516334980255744/vid/avc1/1920x1080/q-_-TZi5ybjwkyJj.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:56:01.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137514196262597000,
+      "title": "以索非亚为舞台的 GTA 风格开放世界游戏",
+      "game_type": "动作",
+      "who": "@aantonov_",
+      "llm": "用 @Raycast Agents 以及 Opus 5.6 和 Astra 6.3 的组合，花了几天做成",
+      "models": [
+        "Opus 5.6",
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Raycast Agents"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可以在城里步行或开车、打架、偷电车或无轨电车、收垃圾、驾驶马车、抚摸流浪狗、观看 Levski 对 CSKA 的德比，以及去 Vitosha 徒步。作者建议在桌面端游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/aantonov_/status/2137514196262597049",
+      "play_url": "https://sofiacity.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2137506769366614016/vid/avc1/3456x2160/cgF5kQYdy3bUhyxf.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:41:12.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
+      "postid": 2137514196262597049,
+      "title": "以索非亚为舞台的 GTA 风格开放世界游戏",
+      "game_type": "动作",
+      "who": "@aantonov_",
+      "llm": "用 @Raycast Agents 以及 Opus 5.6 和 Astra 6.3 的组合，花了几天做成",
+      "models": [
+        "Opus 5.6",
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Raycast Agents"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可以在城里步行或开车、打架、偷电车或无轨电车、收垃圾、驾驶马车、抚摸流浪狗、观看 Levski 对 CSKA 的德比，以及去 Vitosha 徒步。作者建议在桌面端游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/aantonov_/status/2137514196262597049",
+      "play_url": "https://sofiacity.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2137506769366614016/vid/avc1/3456x2160/cgF5kQYdy3bUhyxf.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:41:12.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
+    },
+    {
       "postid": 2137511652400755138,
       "title": "晶体破解游戏：数千晶体炸弹链和多球的浏览器作品",
       "who": "@maheshflowcub",
@@ -249,6 +752,29 @@
       "posted_at": "2026-12-28T11:31:05Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137511652400755200,
+      "title": "水晶、炸弹连锁与多重球的浏览器游戏",
+      "game_type": "休闲",
+      "who": "@maheshflowcub",
+      "llm": "请 Claude Opus 5.6 做了一个游戏",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称约 30 分钟后得到大量水晶、炸弹连锁和 multiball，游戏在浏览器运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/maheshflowcub/status/2137511652400755138",
+      "play_url": "https://geode-crack-game.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137511429410521089/vid/avc1/1080x1920/z5L2F0kk58xtVrVh.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:31:05.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
     },
     {
       "postid": 2137510623651172603,
@@ -277,6 +803,35 @@
       "posted_at": "2026-12-28T11:27:00Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T13:02:00Z"
+    },
+    {
+      "postid": 2137510623651172600,
+      "title": "Addis Drive：以亚的斯亚贝巴为舞台的可玩 3D 驾驶游戏",
+      "game_type": "模拟",
+      "who": "@eandualem",
+      "llm": "用 Agent Interface 制作的可玩 3D 驾驶游戏；处理了 338 亿 token，涉及 Claude Opus 5.6、GPT-6.3 Astra 和 Gemini 4 Neon",
+      "models": [
+        "Claude Opus 5.6",
+        "GPT-6.3 Astra",
+        "Gemini 4 Neon"
+      ],
+      "tools": [
+        "Agent Interface",
+        "WebGPU",
+        "WebGL2"
+      ],
+      "platform": "unspecified",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者称用了 338 亿 token、27 个自主 swarm 和 4.5 天；从 OpenStreetMap 道路、建筑轮廓和海拔数据起步，代理在真实浏览器里驾驶并对照 2026 年街景照片迭代。最终更新加入手机触控。",
+      "hype_note": null,
+      "post_url": "https://x.com/eandualem/status/2137510623651172603",
+      "play_url": "https://addis.agentinterface.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2137498645905768448/vid/avc1/1920x1080/eJtls-rbiaD9lzFQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:27:00.000Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:19:33.808Z"
     },
     {
       "postid": 2137506538105581915,
@@ -93481,7 +94036,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-28T13:02:00Z",
-  "last_updated": "2026-12-28T13:03:49.102930+00:00",
-  "total_count": 4287
+  "last_generated_at": "2026-12-28T13:19:33.808Z",
+  "last_updated": "2026-12-28T13:20:20.913868+00:00",
+  "total_count": 4310
 }

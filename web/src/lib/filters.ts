@@ -1,7 +1,13 @@
 import { catalogFetch } from "../platform/catalog.ts";
 import type { Idea } from "./ideas";
 
-export type Group = "model" | "tool" | "platform";
+export const groups = [
+  ["game_type", "游戏类型"],
+  ["model", "模型"],
+  ["tool", "工具"],
+  ["platform", "平台"],
+] as const;
+export type Group = (typeof groups)[number][0];
 export type Filters = Partial<Record<Group, string[]>> & {
   q?: string;
   playable?: number;
@@ -17,7 +23,7 @@ export type Page = {
 
 export function parseFilters(source: Record<string, unknown>): Filters {
   const filters: Filters = {};
-  for (const name of ["model", "tool", "platform"] as const) {
+  for (const [name] of groups) {
     const value = source[name];
     const selected = (Array.isArray(value) ? value : [value])
       .filter((x): x is string => typeof x === "string" && !!x)

@@ -1,6 +1,6 @@
 # 游戏点子双平台部署手册
 
-**默认发布方式**　向 [tvgh/game-ideas-store](https://github.com/tvgh/game-ideas-store) 的 `main` 推送一次。已有 [CI 工作流](.github/workflows/ci.yml) 负责测试、发布和初步验收。推送文档也会触发生产发布。已有成功部署且线上版本正确时，无需重复发布。
+**默认发布方式**　向 [tvgh/game-ideas-store](https://github.com/tvgh/game-ideas-store) 的 `main` 推送一次。已有 [CI 工作流](.github/workflows/ci.yml) 负责测试、发布和初步验收。仅改动 Markdown、`docs/**`、根目录的 `ideas.json` 和 `ideas-*.json` 时跳过构建，包括这些文件的混合提交。已有成功部署且线上版本正确时，无需重复发布。
 
 | 目标 | 地址 | 用途 |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ sha=$(git rev-parse HEAD)
 git merge-base --is-ancestor origin/main "$sha" && git push origin "$sha:refs/heads/main"
 ```
 
+- **仅文档或旧服务数据**　推送后无需等待 CI 或手动补发。
 - **已在 main**　使用 `sha=$(git rev-parse origin/main)`，先查询该提交的运行记录。已有排队或运行中的任务时等它结束。只有需要重发当前远端版本时才执行 `gh workflow run ci.yml --ref main -R "$repo"`。这条命令不会发布本地未推送的代码。
 - **只做本地检查**　在干净工作副本中使用 Node.js 24，依次运行 `npm ci`、`npm test`、`npm run build:cloudflare`、`npm run build:render`、`diff -qr dist .cloudflare/output/v1/workers/default/assets`。本地开发见 [CLOUDFLARE.md](CLOUDFLARE.md)。
 
@@ -58,9 +59,10 @@ gh run watch "$run" -R "$repo" --exit-status
 gh run view "$run" -R "$repo" --json headSha,conclusion,url
 ```
 
-1. CI 安装锁定依赖、测试并比对两个构建目录。PR 和非 `main` 分支只做检查。
+1. CI 安装锁定依赖、测试并比对两个构建目录。PR 只检查，普通开发分支推送不触发发布。手动运行 `ci.yml` 重发网站不会触发热更新。
 2. CI 用 `cf deploy --prebuilt --no-provision` 发布已有 Worker，随后通过新静态站的 Deploy Hook 传入 `ref=<完整 SHA>`。Render 自己执行 `npm ci --include=dev && npm test && npm run build:render` 并发布 `dist`。`autoDeployTrigger: 'off'` 是预期设置，避免重复触发。
 3. CI 最多等待 8 分钟，检查 Worker 域名和 Render 首页是否出现目标 SHA，以及两站 `/stats` 是否返回 D1 数据。Hook 请求成功仅代表 Render 收到了任务。
+4. 推送到 `main` 的变更涉及 [前端构建输入](scripts/build-scope.mjs) 时，同一任务复用依赖和测试结果，在双站通过验收后发布 [App 热更新](MOBILE.md)。若仅此步骤失败，修复后可单独重试 `gh workflow run hot-update.yml --ref main`。
 
 ## 3. 验收三个入口
 

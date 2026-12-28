@@ -1,3 +1,4 @@
+import { changedPaths, mobileChanged } from "./build-scope.mjs";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -39,8 +40,10 @@ async function publish(key, type) {
 }
 
 await publish(manifest.checksum + ".zip", "application/zip");
-execFileSync("git", ["fetch", "--no-tags", "origin", "main"]);
-if (execFileSync("git", ["rev-parse", "FETCH_HEAD"], { encoding: "utf8" }).trim() !== sha) {
-  throw new Error("main advanced during the build, leaving the current manifest in place");
+execFileSync("git", ["fetch", "--no-tags", "--depth=1", "origin", "main"]);
+// A data import or backend-only push does not schedule another mobile release.
+if (mobileChanged(changedPaths(sha, "FETCH_HEAD"))) {
+  console.log("A newer frontend is queued. Leaving the current manifest in place.");
+} else {
+  await publish("latest.json", "application/json");
 }
-await publish("latest.json", "application/json");

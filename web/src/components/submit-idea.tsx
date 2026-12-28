@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 
 const fields = [
   { name: "title", label: "游戏名称", placeholder: "游戏标题" },
+  { name: "game_type", label: "游戏类型", placeholder: "例如 动作、策略或模拟" },
   { name: "who", label: "作者", placeholder: "作者名或账号" },
   { name: "post_url", label: "原帖链接", placeholder: "https://" },
   { name: "play_url", label: "试玩链接", placeholder: "https://" },
@@ -53,7 +54,7 @@ export function SubmitIdeaDialog({
                 ) : (
                   <input
                     name={field.name}
-                    maxLength={200}
+                    maxLength={field.name === "game_type" ? 80 : 200}
                     placeholder={field.placeholder}
                     className="mt-1 h-11 w-full border-2 bg-inset px-3 font-semibold outline-none placeholder:font-medium placeholder:text-muted"
                   />

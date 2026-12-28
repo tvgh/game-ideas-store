@@ -1,19 +1,24 @@
 name: CI
 on:
   push:
+    branches: [main]
     paths-ignore:
       - ideas.json
       - ideas-*.json
+      - "**/*.md"
+      - "docs/**"
   pull_request:
     paths-ignore:
       - ideas.json
       - ideas-*.json
+      - "**/*.md"
+      - "docs/**"
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: catalog-${{ github.ref }}
-  cancel-in-progress: false
+  queue: max
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,6 +28,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Check all paths in this push
+        id: scope
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/build-scope.mjs >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm test
       - run: npm run build:media
@@ -52,3 +63,11 @@ jobs:
             done
             curl -fsS --max-time 15 "$site/stats" | jq -e '.store_path == "d1:ideas" and (.total | type == "number")'
           done
+      - name: Publish mobile update from the verified web revision
+        if: steps.scope.outputs.mobile == 'true'
+        uses: ./.github/actions/mobile-update
+        with:
+          enabled: ${{ vars.MOBILE_UPDATES_ENABLED }}
+          signing-key: ${{ secrets.MOBILE_SIGNING_KEY }}
+          account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          token: ${{ secrets.MOBILE_R2_TOKEN }}

@@ -1,6 +1,7 @@
 export type Idea = {
   postid: string;
   title: string;
+  game_type?: string | null;
   who: string;
   llm: string;
   models: string[];
@@ -18,6 +19,11 @@ export type Idea = {
   _window?: string | null;
   _generated_at?: string | null;
 };
+
+export function gameType(idea: Idea): string {
+  // Older payloads passed this field through without validation.
+  return typeof idea.game_type === "string" ? idea.game_type.trim() : "";
+}
 
 export function canonModel(raw: string): string {
   const s = raw.toLowerCase().replace(/[\s._-]+/g, "");

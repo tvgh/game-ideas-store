@@ -124,7 +124,7 @@
     const EVIDENCE = { playable: "可玩" };
     const state = {
       ideas: [], total: 0, status: "loading", error: "",
-      query: "", models: new Set(), tools: new Set(), platforms: new Set(), langs: new Set(),
+      query: "", gameTypes: new Set(), models: new Set(), tools: new Set(), platforms: new Set(), langs: new Set(),
       playableOnly: false, repoOnly: false, newestFirst: true, filtersOpen: false,
     };
 
@@ -158,7 +158,7 @@
       return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
     function esc(value) {
-      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[ch]));
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     }
     function facets(pick) {
       const map = new Map();
@@ -181,6 +181,7 @@
           const hay = [idea.title, idea.highlight, idea.llm, idea.who, idea.hype_note || ""].join("\n").toLowerCase();
           if (!hay.includes(q)) return false;
         }
+        if (state.gameTypes.size && !state.gameTypes.has(idea.game_type.toLowerCase())) return false;
         if (state.models.size && !(idea.models || []).some((model) => state.models.has(canonModel(model).toLowerCase()))) return false;
         if (state.tools.size && !(idea.tools || []).some((tool) => state.tools.has(String(tool).trim().toLowerCase()))) return false;
         if (state.platforms.size && !state.platforms.has(String(idea.platform || "").toLowerCase())) return false;
@@ -215,10 +216,11 @@
           items.map((item) => chip(item.label + " " + item.count, state[kind].has(item.key), 'data-kind="' + kind + '" data-key="' + esc(item.key) + '"')).join("") +
           "</div></div>";
       };
-      const active = state.models.size + state.tools.size + state.platforms.size + state.langs.size + (state.playableOnly ? 1 : 0) + (state.repoOnly ? 1 : 0);
+      const active = state.gameTypes.size + state.models.size + state.tools.size + state.platforms.size + state.langs.size + (state.playableOnly ? 1 : 0) + (state.repoOnly ? 1 : 0);
       document.getElementById("toggle-filters").textContent = "筛选" + (active ? " " + active : "");
       document.getElementById("filters").classList.toggle("is-closed", !state.filtersOpen && matchMedia("(max-width: 719px)").matches);
       document.getElementById("filters").innerHTML =
+        row("游戏类型", facets((idea) => [idea.game_type]), "gameTypes") +
         row("模型", modelItems, "models") +
         row("工具", toolItems, "tools") +
         '<div class="scroller">' +
@@ -232,7 +234,7 @@
     function render() {
       const list = filtered();
       document.getElementById("lede").textContent = state.status === "ready"
-        ? "收录 " + state.total + " 条，当前显示 " + list.length + " 条。点开卡片看演示，用模型和工具缩小范围。"
+        ? "收录 " + state.total + " 条，当前显示 " + list.length + " 条。点开卡片看演示，用游戏类型、模型和工具缩小范围。"
         : state.status === "error"
           ? "目录暂时读不到。"
           : "正在读取目录。";
@@ -256,6 +258,7 @@
         mediaHtml(idea.media_url, idea.title, false) +
         '<div class="body"><h2>' + esc(idea.title) + '</h2><p class="meta">' + esc(idea.who) + " · " + esc(when(idea.posted_at)) + '</p>' +
         '<p class="clamp">' + esc(idea.highlight) + '</p><div class="tags">' +
+        (idea.game_type ? '<span class="tag">' + esc(idea.game_type) + "</span>" : "") +
         (idea.models || []).map((model) => '<span class="tag">' + esc(canonModel(model)) + "</span>").join("") +
         '<span class="tag">' + esc(named(PLATFORM, idea.platform)) + "</span></div></div></button></article>"
       )).join("") + "</div>";
@@ -282,6 +285,7 @@
         '<p class="muted">' + esc(idea.llm) + "</p>" +
         (idea.hype_note ? '<p class="note">夸大说明：' + esc(idea.hype_note) + "</p>" : "") +
         '<dl class="facts">' +
+        fact("游戏类型", idea.game_type || "未注明") +
         fact("模型", (idea.models || []).map(canonModel).join("、") || "未注明") +
         fact("工具", (idea.tools || []).join("、") || "未注明") +
         fact("平台", named(PLATFORM, idea.platform)) +
@@ -308,6 +312,7 @@
         state.ideas = (data.ideas || []).map((idea) => ({
           ...idea,
           postid: String(idea.postid),
+          game_type: typeof idea.game_type === "string" ? idea.game_type.trim() : "",
           models: idea.models || [],
           tools: idea.tools || [],
           media_url: idea.media_url || null,
@@ -330,7 +335,7 @@
       if (target.id === "sort") { state.newestFirst = !state.newestFirst; render(); return; }
       if (target.id === "toggle-filters") { state.filtersOpen = !state.filtersOpen; render(); return; }
       if (target.dataset.clear) {
-        state.models.clear(); state.tools.clear(); state.platforms.clear(); state.langs.clear();
+        state.gameTypes.clear(); state.models.clear(); state.tools.clear(); state.platforms.clear(); state.langs.clear();
         state.playableOnly = false; state.repoOnly = false; state.query = "";
         document.getElementById("q").value = "";
         render();

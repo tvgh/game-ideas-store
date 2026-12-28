@@ -69,6 +69,48 @@ test("multi-row insert, duplicate in batch and stable cursor at matching timesta
   }
 });
 
+test("game types are optional, counted once and filterable across pages", () => {
+  const { db, save, list } = fixture();
+  const ideas = ["  RPG ", "rpg", "模拟", "竞技", "", "  ", null, undefined].map((game_type, i) => ({
+    postid: String(i + 1), title: "赛车", game_type, posted_at: "2026-01-01T00:00:00Z",
+    platform: i === 0 ? "browser" : "mobile",
+  }));
+  save(JSON.stringify({ ideas }));
+  save(JSON.stringify({ ideas: [{ ...ideas[0], game_type: "竞技" }] }));
+  assert.equal(list("").length, 8);
+  assert.deepEqual(
+    db.prepare("SELECT value,label,count FROM facets WHERE kind='game_type' ORDER BY value").all()
+      .map(({ value, label, count }) => [value, label, count]),
+    [["rpg", "RPG", 2], ["模拟", "模拟", 1], ["竞技", "竞技", 1]],
+  );
+  const query = "game_type=RPG&game_type=模拟";
+  const [first] = list(query + "&limit=1");
+  assert.equal(first.game_type, "模拟");
+  assert.deepEqual(list(query + "&cursor=" + first.cursor).map(i => i.game_type), ["rpg", "RPG"]);
+  assert.deepEqual(list(query + "&q=赛车&platform=browser").map(i => i.postid), ["1"]);
+  for (const game_type of [["模拟"], 42, "a".repeat(81)]) {
+    assert.throws(() => save(JSON.stringify({ ideas: [{ ...ideas[0], game_type }] })), /Invalid game_type/);
+  }
+});
+
+test("game type migration indexes existing payloads without rewriting or double-counting them", () => {
+  const { db, save, list } = fixture();
+  const migration = readFileSync("migrations/0002_game_type.sql", "utf8");
+  const idea = { title: "Game", posted_at: "2026-01-01T00:00:00Z" };
+  const { rows } = parseBatch(JSON.stringify({ ideas: [1, 2, 3, 4, 5].map(postid => ({ ...idea, postid })) }));
+  for (const [i, value] of [" RPG ", "\t", undefined, null, ["动作"]].entries()) {
+    rows[i].payload.game_type = value;
+  }
+  db.prepare(insertSQL).run(JSON.stringify(rows));
+  save(JSON.stringify({ ideas: [{ ...idea, postid: 6, game_type: "rpg" }] }));
+  const before = list("");
+  db.exec(migration);
+  db.exec(migration);
+  assert.deepEqual(list(""), before);
+  assert.deepEqual(list("game_type=rpg").map(i => i.postid), ["6", "1"]);
+  assert.deepEqual(db.prepare("SELECT count FROM facets WHERE kind='game_type'").all().map(f => f.count), [2]);
+});
+
 test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
   const { db, save, list } = fixture();
   // The legacy catalog grows independently of the API's 1,000-row batch limit.
@@ -92,7 +134,7 @@ test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
   );
   assert.ok(list("playable=1&repo=1").every((i) => i.play_url && i.repo_url));
   assert.ok(list("sort=oldest")[0].posted_at < list("")[0].posted_at);
-  for (const q of ["q=游戏", "tool=blender", "tool=blender&tool=three.js", "platform=browser&lang=en"]) {
+  for (const q of ["q=游戏", "game_type=竞技", "tool=blender", "tool=blender&tool=three.js", "platform=browser&lang=en"]) {
     const { sql, args } = listQuery(new URLSearchParams(q));
     const plan = db
       .prepare("EXPLAIN QUERY PLAN " + sql)

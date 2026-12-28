@@ -19,6 +19,7 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 
 - 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 1000 条，请求体不超过 512 KiB。
 - 每条至少提供 `postid`、`title`、`posted_at`。日期使用带时区的 ISO 8601 格式。链接仅允许 HTTP 或 HTTPS。整批校验通过后才写入，记录内容会公开展示。
+- `game_type` 可选，填写单个游戏类型，如 `"模拟"` 或 `"竞技"`，最多 80 个字符。保存时去除首尾空白，缺失、`null` 或空白按未注明处理，不计入类型筛选项。
 - 建议把 `postid` 作为十进制字符串发送，例如 `"2136465732909281480"`。接口也接受未丢失精度的整数原文。JavaScript 调用方应在读取源数据时就保留字符串。
 - 按 `postid` 只新增，重复提交不会覆盖已有内容。返回 `added`、`skipped`、`total`、`added_postids` 等字段。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
 - 可用 `GET /ideas/<postid>` 立即验证写入。列表 API 默认缓存首屏一分钟，网页请求首屏时用 `fresh=1` 绕过缓存。页面在前台每 30 秒及切回标签页时检查 `/stats`，总数变化后自动更新已加载的列表和筛选计数。也可点击刷新按钮立即更新。每页加载 20 款，“已收录”表示全库总数，“已显示”表示当前已加载的款数。
@@ -39,6 +40,7 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 | `GET /ideas?limit=20&cursor=...` | 使用上页的字符串游标继续，保留原筛选和排序条件 |
 | `GET /ideas?sort=oldest&facets=1` | 最早在前，首屏附带全库标签计数 |
 | `GET /ideas?q=滑板&platform=browser` | 按标题、作者、玩法等全文检索，结合筛选 |
+| `GET /ideas?game_type=动作&game_type=策略&playable=1` | 查询可试玩的动作或策略游戏，类型可多选，英文大小写不敏感 |
 | `GET /ideas?tool=blender&tool=three.js&lang=en&playable=1` | 同类标签取并集，不同类别取交集 |
 | `GET /ideas/2136672703889482144` | 单条详情，未收录时返回 404 |
 
@@ -48,6 +50,6 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 
 Web、Android 和 iOS 共用 `web/src/`。本地打包、签名热更新与 GitHub Actions 见 [移动端维护说明](MOBILE.md)。
 
-推送到 `main` 后，GitHub Actions 自动测试并向 Cloudflare 和 Render 发布同一个提交。操作命令、重新部署、验收和回滚见 [双平台部署手册](DEPLOY.md)。Agent 从 [AGENTS.md](AGENTS.md) 开始，本地启动和数据恢复见 [Cloudflare 运维说明](CLOUDFLARE.md)。
+推送代码到 `main` 后，GitHub Actions 自动测试并向 Cloudflare 和 Render 发布同一个提交。前端变更还会自动发布 App 热更新。仅改动文档和旧服务 JSON 数据时跳过构建。操作命令、重新部署、验收和回滚见 [双平台部署手册](DEPLOY.md)。Agent 从 [AGENTS.md](AGENTS.md) 开始，本地启动和数据恢复见 [Cloudflare 运维说明](CLOUDFLARE.md)。
 
 两站使用同一套前端代码。Render 静态站把读取请求转发到 Cloudflare Worker，共用同一个 D1。外部系统只向上面的 Cloudflare 地址写入。旧版 Render Python 服务保留给原有调用方，它写入的 `ideas.json` 不会自动同步到 D1。

@@ -1,19 +1,13 @@
 import { useId } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { named, PLATFORM_LABEL } from "../lib/ideas";
-import type { Filters, Group, Page } from "../lib/filters";
+import { groups, type Filters, type Group, type Page } from "../lib/filters";
 
 type FilterProps = {
   filters: Filters;
   facets: Page["facets"];
   update: (next: Filters) => void;
 };
-
-const groups = [
-  ["model", "模型"],
-  ["tool", "工具"],
-  ["platform", "平台"],
-] as const;
 
 function label(group: Group, text: string) {
   if (group === "platform") return named(PLATFORM_LABEL, text);
@@ -43,7 +37,7 @@ export function FilterBar({ filters, facets, update }: FilterProps) {
     <div
       role="group"
       aria-label="筛选游戏"
-      className="-mx-2 flex items-center gap-3 overflow-x-auto px-2 py-2"
+      className="-mx-2 flex items-center gap-2 overflow-x-auto px-2 py-2 sm:gap-3"
     >
       {groups.map(([name, title]) => {
         const items = facets?.filter((item) => item.kind === name);

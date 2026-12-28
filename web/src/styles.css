@@ -308,6 +308,18 @@
       gap: 0.25rem;
     }
   }
+
+  @media (width < 30rem) {
+    .filter-group .key {
+      padding-inline: 0.25rem;
+      gap: 0.125rem;
+      font-size: 0.8125rem;
+    }
+
+    .filter-group .key svg {
+      width: 0.75rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

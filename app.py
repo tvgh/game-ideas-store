@@ -3,11 +3,11 @@ Service interface for incrementally saving game ideas JSON to local file.
 Run with: uvicorn app:app --reload --host 0.0.0.0 --port 8000
 """
 
-from fastapi import FastAPI, HTTPException, Body, Request
+from fastapi import FastAPI, HTTPException, Body, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict, Any
+from typing import Annotated, List, Optional, Dict, Any
 from pathlib import Path
 from urllib.parse import urlparse
 import urllib.error
@@ -35,6 +35,7 @@ app.add_middleware(
 class Idea(BaseModel):
     postid: int
     title: str
+    game_type: Optional[str] = None
     who: str
     llm: str
     models: List[str]
@@ -128,14 +129,22 @@ async def get_stats():
     }
 
 @app.get("/ideas", summary="Get all stored ideas")
-async def get_ideas(limit: int = 50, offset: int = 0):
+async def get_ideas(
+    limit: int = 50, offset: int = 0, game_type: Annotated[Optional[List[str]], Query()] = None
+):
     store = load_store(refresh=True)
-    ideas = store["ideas"][offset:offset + limit]
+    ideas = store["ideas"]
+    types = {value.strip().lower() for value in game_type or [] if value.strip()}
+    if types:
+        ideas = [
+            idea for idea in ideas
+            if isinstance(idea.get("game_type"), str) and idea["game_type"].strip().lower() in types
+        ]
     return {
         "total": store["total_count"],
         "offset": offset,
         "limit": limit,
-        "ideas": ideas
+        "ideas": ideas[offset:offset + limit]
     }
 
 if __name__ == "__main__":

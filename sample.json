@@ -5,6 +5,7 @@
     {
       "postid": 2136465732909281480,
       "title": "悬崖自行车：按住旋转，松手时机不对就坠毁",
+      "game_type": "休闲",
       "who": "@HosamAPK",
       "llm": "作者把一段 AI 视频交给 Claude Opus 5.6，做成可玩的游戏。不用游戏引擎，不用下载，点按就能骑。",
       "models": ["Claude Opus 5.6"],

@@ -1,3 +1,4 @@
+import { skipBuild } from "./build-scope.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
@@ -21,10 +22,6 @@ const git = (...args) => run("git", args).trimEnd();
 const gh = (...args) => run("gh", [...args, "-R", repo]).trim();
 const files = (...args) => git(...args, "-z").split("\0").filter(Boolean);
 const remoteHead = () => git("ls-remote", "--exit-code", "origin", "refs/heads/main").split("\t")[0];
-
-export function dataOnly(paths) {
-  return paths.length > 0 && paths.every((path) => /^ideas(?:-[^/]*)?\.json$/.test(path));
-}
 
 function checkPaths(paths, configReady) {
   for (const path of paths) {
@@ -149,7 +146,7 @@ async function release() {
   }
 
   if (pending.length) {
-    if (!dataOnly(paths)) run("npm", ["test"], true);
+    if (!skipBuild(paths)) run("npm", ["test"], true);
     git("add", "-A");
     const staged = files("diff", "--cached", "--name-only", "--no-renames");
     checkPaths(staged, values["config-ready"]);
@@ -160,8 +157,8 @@ async function release() {
   const changes = files("diff", "--name-only", "--no-renames", pushed ? base : "HEAD^", sha);
   console.log("目标提交", sha);
   if (pushed) run("git", ["push", "origin", sha + ":refs/heads/main"], true);
-  if (dataOnly(changes)) {
-    console.log("仅旧服务 JSON 数据变更，跳过双站发布。");
+  if (skipBuild(changes)) {
+    console.log("仅文档或旧服务 JSON 数据变更，跳过构建和发布。");
     return;
   }
   await waitForCI(sha, pushed);

@@ -1,11 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { checkSite, dataOnly } from "../scripts/release.mjs";
+import { mobileChanged, skipBuild } from "../scripts/build-scope.mjs";
+import { checkSite } from "../scripts/release.mjs";
 
-test("only legacy JSON changes at the repository root skip deployment", () => {
-  assert.equal(dataOnly(["ideas.json", "ideas-0002.json"]), true);
-  for (const paths of [[], ["web/ideas.json"], ["ideas.json", "README.md"], ["ideas.json.bak"]]) {
-    assert.equal(dataOnly(paths), false);
+test("documentation and legacy data together skip CI, code still builds", () => {
+  assert.equal(skipBuild(["ideas.json", "ideas-0002.json", "README.md", "web/README.md", "docs/image.png"]), true);
+  for (const paths of [[], ["web/ideas.json"], ["ideas.json", "worker/index.ts"], ["ideas.json.bak"]]) {
+    assert.equal(skipBuild(paths), false);
+  }
+});
+
+test("only shared frontend changes trigger automatic mobile publishing", () => {
+  const backend = ["worker/index.ts", "migrations/change.sql", "web/README.md", "ideas.json", "android/app/build.gradle"];
+  assert.equal(mobileChanged(backend), false);
+  for (const file of ["web/src/main.tsx", "web/public/icon.svg", "index.html", "package.json",
+    "package-lock.json", "mobile.json", "vite.config.ts"]) {
+    assert.equal(mobileChanged([...backend, file]), true, file);
   }
 });
 
