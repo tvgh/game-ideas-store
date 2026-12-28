@@ -15,7 +15,8 @@ Web、Android 和 iOS 共用 `web/src`。本地安装包内置 Vite 生成的页
 | `npm run mobile:bundle` | 在 `mobile-out/` 生成按 SHA-256 命名的 ZIP 和已签名的 `latest.json` |
 
 - Android 使用 JDK 21、SDK Platform 37.0 和 Build Tools 36.0.0。设置 `JAVA_HOME` 和 `ANDROID_HOME`，或使用脚本支持的独立工具目录。需要 Android 8 及以上，建议更新系统 WebView 以支持网页使用的弹出菜单。APK 使用调试签名。不同机器和临时 CI 运行器的调试证书可能不同，覆盖安装需要相同证书。
-- iOS 使用 macOS、Xcode 27 及以上、Swift Package Manager，CI 使用 GitHub 的 `xcode-27` 运行器，目标为 iOS 17 及以上。解压模拟器包后，可用 `xcrun simctl install booted App.app` 安装。真机需要在 Xcode 打开 `ios/App/App.xcodeproj`、选择开发团队并签名。未签名的 IPA 无法直接安装。
+- iOS 目标为 iOS 17 及以上，使用 macOS 和 Swift Package Manager。Capacitor 9 官方要求 Xcode 27 及以上。为缩短排队时间，CI 使用 `macos-latest` 的默认 Xcode，实际版本见构建日志。若出现 Xcode 兼容性问题或 Xcode 27 运行器供应恢复，可将 [app-build.yml](.github/workflows/app-build.yml) 中 iOS 的 `runner` 改回 `xcode-27`，推送后重新触发 Mobile apps。
+  解压模拟器包后，可用 `xcrun simctl install booted App.app` 安装。真机需要在 Xcode 打开 `ios/App/App.xcodeproj`、选择开发团队并签名。未签名的 IPA 无法直接安装。
 - 网站构建流程仍由 [ci.yml](.github/workflows/ci.yml) 管理。手动运行 [Mobile apps](.github/workflows/app-build.yml) 或推送 `app-v*` 标签可构建双端测试包。工作流只上传 GitHub Actions 构件，保留 14 天。
 
 ## 启用线上热更新

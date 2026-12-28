@@ -14,7 +14,8 @@ jobs:
           - platform: android
             runner: ubuntu-latest
           - platform: ios
-            runner: xcode-27
+            # 如遇 Xcode 兼容性问题，或 Xcode 27 运行器供应恢复，将下一行改为 runner: xcode-27 后重试。
+            runner: macos-latest
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     steps:
