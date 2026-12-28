@@ -70,6 +70,30 @@
       "_generated_at": "2026-12-28T13:05:00Z"
     },
     {
+      "postid": 2137531315792809999,
+      "title": "千人人群中找宇航员：Claude模型视觉搜索竞速游戏",
+      "who": "@amitmuflis",
+      "llm": "用Claude构建游戏，测试Sonnet 5.6、Opus 5.5、Opus 5.6视觉搜索",
+      "models": [
+        "Sonnet 5.6",
+        "Opus 5.5",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在约1000人卡通人群中隐藏目标，让三个Claude模型竞速定位，最便宜Sonnet胜出最多",
+      "hype_note": null,
+      "post_url": "https://x.com/amitmuflis/status/2137531315792809999",
+      "play_url": "https://swiftverse.github.io/lost-in-the-crowd-ai/",
+      "media_url": "https://video.twimg.com/amplify_video/2137530683748974592/vid/avc1/1080x1080/SrwQnNKfbz57MGPw.mp4",
+      "repo_url": "https://github.com/swiftverse/lost-in-the-crowd-ai",
+      "posted_at": "2026-12-28T12:49:13Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:02:00Z"
+    },
+    {
       "postid": 2137530127059951829,
       "title": "3D房屋导览：带可玩桌上足球的互动作品",
       "who": "@_anovius",
@@ -180,6 +204,31 @@
       "_generated_at": "2026-12-28T13:05:00Z"
     },
     {
+      "postid": 2137524479806877806,
+      "title": "女儿地理贸易航行游戏：2D Claude Opus与3D GPT Astra版本",
+      "who": "@latand666",
+      "llm": "2D版本用Claude Opus，3D版本用GPT-6.3 Astra in Codex",
+      "models": [
+        "Claude Opus",
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "通过真实港口买卖商品学习地理与基础数学，持续用新鲜agent试玩迭代",
+      "hype_note": null,
+      "post_url": "https://x.com/latand666/status/2137524479806877806",
+      "play_url": "https://latand.github.io/rumb/",
+      "media_url": "https://pbs.twimg.com/media/HaoDJhdXcAAPi0c.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:22:03Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:02:00Z"
+    },
+    {
       "postid": 2137511652400755138,
       "title": "晶体破解游戏：数千晶体炸弹链和多球的浏览器作品",
       "who": "@maheshflowcub",
@@ -200,6 +249,80 @@
       "posted_at": "2026-12-28T11:31:05Z",
       "_window": "过去约16小时",
       "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137510623651172603,
+      "title": "Addis Drive：亚的斯亚贝巴3D驾驶游戏多智能体协作",
+      "who": "@eandualem",
+      "llm": "Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 Neon跨提供商构建与审查，33.8B tokens，27个自主swarm",
+      "models": [
+        "Claude Opus 5.6",
+        "GPT-6.3 Astra",
+        "Gemini 4 Neon"
+      ],
+      "tools": [
+        "Agent Interface",
+        "WebGPU",
+        "WebGL2"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "33.8B tokens、27个swarm、真实OpenStreetMap数据构建亚的斯亚贝巴可驾驶城市，支持手机触控",
+      "hype_note": null,
+      "post_url": "https://x.com/eandualem/status/2137510623651172603",
+      "play_url": "https://addis.agentinterface.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2137498645905768448/vid/avc1/1920x1080/eJtls-rbiaD9lzFQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:27:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:02:00Z"
+    },
+    {
+      "postid": 2137506538105581915,
+      "title": "Claude Opus 5.6与ImagineArt API合作可玩竞速游戏",
+      "who": "@ImagineArt_X",
+      "llm": "Claude Opus 5.6处理游戏逻辑与驾驶物理，ImagineArt API生成音乐、音效、纹理与环境资产",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "ImagineArt API"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Opus负责逻辑物理，ImagineArt API负责音乐音效纹理，分工生成可玩竞速",
+      "hype_note": null,
+      "post_url": "https://x.com/ImagineArt_X/status/2137506538105581915",
+      "play_url": "https://neon-lap.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137506071640223744/vid/avc1/1920x1080/RDbh9QU6-KhfvWWX.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:10:46Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:02:00Z"
+    },
+    {
+      "postid": 2137498450426032341,
+      "title": "Opus 5.6一键生成完整可玩射击游戏",
+      "who": "@atlastwts",
+      "llm": "OPUS 5.6 ONE SHOTTED THIS ENTIRE GAME",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "Opus 5.6一次性生成完整可玩射击游戏，附带精确prompt可复现",
+      "hype_note": null,
+      "post_url": "https://x.com/atlastwts/status/2137498450426032341",
+      "play_url": "https://atlasscales.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137493328845299712/vid/avc1/1280x720/L0jNo-NkZs6M6dHq.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T10:38:38Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:02:00Z"
     },
     {
       "postid": 2137354024479342823,
@@ -93358,7 +93481,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-28T13:05:00Z",
-  "last_updated": "2026-12-28T13:02:22.869784+00:00",
-  "total_count": 4282
+  "last_generated_at": "2026-12-28T13:02:00Z",
+  "last_updated": "2026-12-28T13:03:49.102930+00:00",
+  "total_count": 4287
 }
