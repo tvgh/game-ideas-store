@@ -43,6 +43,9 @@ await publish(manifest.checksum + ".zip", "application/zip");
 execFileSync("git", ["fetch", "--no-tags", "--depth=1", "origin", "main"]);
 // A data import or backend-only push does not schedule another mobile release.
 if (mobileChanged(changedPaths(sha, "FETCH_HEAD"))) {
+  if (process.env.GITHUB_REF_TYPE === "tag") {
+    throw new Error("The frontend advanced during this tagged release. The live manifest was not replaced.");
+  }
   console.log("A newer frontend is queued. Leaving the current manifest in place.");
 } else {
   await publish("latest.json", "application/json");

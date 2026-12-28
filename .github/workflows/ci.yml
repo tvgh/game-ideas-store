@@ -2,6 +2,9 @@ name: CI
 on:
   push:
     branches: [main]
+    tags:
+      - 'web-v[0-9]+.[0-9]+.[0-9]+'
+      - 'server-v[0-9]+.[0-9]+.[0-9]+'
     paths-ignore:
       - ideas.json
       - ideas-*.json
@@ -17,10 +20,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: catalog-${{ github.ref }}
+  group: ${{ github.event_name == 'pull_request' && format('catalog-{0}', github.ref) || 'catalog-refs/heads/main' }}
   queue: max
 jobs:
   test:
+    if: >-
+      github.event.deleted != true && (github.ref_type != 'tag' || (github.event_name == 'push' && github.event.created))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -41,19 +46,24 @@ jobs:
       - run: npm run build:render
       - name: Check both sites serve identical assets
         run: diff -qr dist .cloudflare/output/v1/workers/default/assets
+      - name: Check the production tag before deployment
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          MOBILE_UPDATES_ENABLED: ${{ vars.MOBILE_UPDATES_ENABLED }}
+        run: node scripts/check-release-tag.mjs
       - name: Publish the existing Cloudflare Worker
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.KE_WAN_JI_CF_API_TOKEN }}
-        run: npx --yes cf@1.4.0 deploy --prebuilt --no-provision --message "main@$GITHUB_SHA"
+        run: npx --yes cf@1.4.0 deploy --prebuilt --no-provision --message "$GITHUB_REF_NAME@$GITHUB_SHA"
       - name: Deploy the same revision to Render
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         env:
           RENDER_HOOK: ${{ secrets.KE_WAN_JI_RENDER_DEPLOY_HOOK }}
         run: curl -fsS --max-time 30 -X POST -o /dev/null "${RENDER_HOOK}&ref=${GITHUB_SHA}"
       - name: Wait for both public sites to serve this revision
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         timeout-minutes: 8
         run: |
           for site in https://ke-wan-ji.yiche.workers.dev https://ke-wan-ji.onrender.com; do
@@ -64,10 +74,33 @@ jobs:
             curl -fsS --max-time 15 "$site/stats" | jq -e '.store_path == "d1:ideas" and (.total | type == "number")'
           done
       - name: Publish mobile update from the verified web revision
-        if: steps.scope.outputs.mobile == 'true'
+        if: steps.scope.outputs.mobile == 'true' || startsWith(github.ref, 'refs/tags/web-v')
         uses: ./.github/actions/mobile-update
         with:
           enabled: ${{ vars.MOBILE_UPDATES_ENABLED }}
           signing-key: ${{ secrets.MOBILE_SIGNING_KEY }}
           account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           token: ${{ secrets.MOBILE_R2_TOKEN }}
+      - name: Collect tagged site and optional mobile assets
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        run: |
+          mkdir -p packages
+          (cd dist && zip -qr ../packages/web.zip .)
+          if [[ "$GITHUB_REF_NAME" == web-v* ]]; then
+            cp mobile-out/*.zip mobile-out/latest.json packages/
+          fi
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        with:
+          name: gameidea-release-${{ github.sha }}
+          path: packages/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/archive-release.yml

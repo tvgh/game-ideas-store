@@ -10,6 +10,8 @@ on:
         required: true
   push:
     tags:
+      - 'android-v[0-9]+.[0-9]+.[0-9]+'
+      - 'ios-v[0-9]+.[0-9]+.[0-9]+'
       - 'v[0-9]+.[0-9]+.[0-9]+'
       - 'app-v[0-9]+.[0-9]+.[0-9]+'
 permissions:
@@ -20,7 +22,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: ${{ fromJSON(inputs.platform == 'android' && '["android"]' || inputs.platform == 'ios' && '["ios"]' || '["android","ios"]') }}
+        platform: >-
+          ${{ fromJSON(
+            (inputs.platform == 'android' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/android-v'))) && '["android"]' ||
+            (inputs.platform == 'ios' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/ios-v'))) && '["ios"]' ||
+            '["android","ios"]') }}
     # 如遇 Xcode 兼容性问题或 Xcode 27 运行器供应恢复，把下行 macos-latest 换回 xcode-27 后重试。
     runs-on: ${{ matrix.platform == 'ios' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 35
@@ -53,7 +59,7 @@ jobs:
           xcodebuild -version
           bash scripts/mobile-ios.sh
       - name: Archive the signed web bundle without publishing to R2
-        if: github.event_name == 'push' && matrix.platform == 'android'
+        if: github.event_name == 'push' && matrix.platform == 'android' && !startsWith(github.ref, 'refs/tags/android-v')
         env:
           MOBILE_SIGNING_KEY: ${{ secrets.MOBILE_SIGNING_KEY }}
         run: |
@@ -68,32 +74,8 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
     permissions:
       actions: read
       contents: write
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: gameidea-*-${{ github.sha }}
-          path: packages
-          merge-multiple: true
-      - name: Verify and archive both platforms on the existing tag
-        working-directory: packages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for file in gameidea-debug.apk gameidea-unsigned.ipa gameidea-simulator.zip; do
-            unzip -tq "$file"
-          done
-          checksum=$(jq -er '.checksum | select(test("^[0-9a-f]{64}$"))' latest.json)
-          echo "$checksum  $checksum.zip" | sha256sum -c -
-          unzip -tq "$checksum.zip"
-          printf 'Tag %s\nCommit %s\nBuild %s/%s/actions/runs/%s\n' \
-            "$GITHUB_REF_NAME" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > BUILD.txt
-          sha256sum * > ../SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" ./* ../SHA256SUMS --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --generate-notes --title "$GITHUB_REF_NAME" \
-            --notes "Android 调试包、iOS 无签名包和模拟器包。对应提交 ${GITHUB_SHA}。"
+    uses: ./.github/workflows/archive-release.yml
