@@ -1,6 +1,207 @@
 {
   "ideas": [
     {
+      "postid": 2137534113095839926,
+      "title": "Beyblade风格浏览器陀螺游戏：纯代码生成无外部模型",
+      "who": "@Jarrad_sol",
+      "llm": "I asked Opus 5.6 to build me a Beyblade style browser game",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "5个子代理，4小时工作，纯代码生成无外部模型",
+      "hype_note": "标题称任何人都能建AAA游戏，但正文是4小时原型",
+      "post_url": "https://x.com/Jarrad_sol/status/2137534113095839926",
+      "play_url": "https://d3fksuk6ay8toc.cloudfront.net",
+      "media_url": "https://video.twimg.com/amplify_video/2137533491407634432/vid/avc1/1920x1080/0HWxZw-VJML-BSNQ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T13:00:20Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137533775915725279,
+      "title": "霍格沃茨城堡重建：Three.js程序化3D几何浏览器模拟",
+      "who": "@diegocabezas01",
+      "llm": "Used GPT-6.3 Astra persistent to rebuild Hogwarts from Harry Potter, drag 360 with the mouse and zoom in and out. Stack: Three.js + WebGL 2 + custom GLSL shaders.",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Three.js",
+        "WebGL 2"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "程序化生成2,661,118个三角形，自定义GLSL着色器",
+      "hype_note": null,
+      "post_url": "https://x.com/diegocabezas01/status/2137533775915725279",
+      "play_url": "https://gptaiacademy.com/experiments/hogwarts-castle/",
+      "media_url": "https://video.twimg.com/amplify_video/2137366967610748929/vid/avc1/1290x720/LxkWhEWSdW8NgfEP.mp4",
+      "repo_url": "https://github.com/diegocp01/experiments_and_benchmarks/tree/main/hogwarts-gpt-6.3-astra-persistent",
+      "posted_at": "2026-12-28T12:59:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137531761160597775,
+      "title": "FEVER DREAM：恐怖解谜游戏，最佳配合耳机体验",
+      "who": "@insidethekumo",
+      "llm": "This is mine, made with Opus 5.6. FEVER DREAM, a horror / puzzle game.",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "恐怖解谜类型，建议佩戴耳机",
+      "hype_note": null,
+      "post_url": "https://x.com/insidethekumo/status/2137531761160597775",
+      "play_url": "https://www.insidethekumo.com",
+      "media_url": "https://video.twimg.com/amplify_video/2137531500421640192/vid/avc1/1280x720/6m551ZRNvG0g3HjL.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:50:59Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137530127059951829,
+      "title": "3D房屋导览：带可玩桌上足球的互动作品",
+      "who": "@_anovius",
+      "llm": "Tried GPT Astra 6.3 this weekend to make my portfolio a little more playful. Now it’s a 3D tour of my house with a working foosball table upstairs",
+      "models": [
+        "GPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "3D房屋导览，楼上有可玩的桌上足球",
+      "hype_note": null,
+      "post_url": "https://x.com/_anovius/status/2137530127059951829",
+      "play_url": "https://usmandev.com",
+      "media_url": "https://video.twimg.com/amplify_video/2137529848323325952/vid/avc1/1920x964/aFFp4tMXNl0oZQF2.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:44:30Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137528044244115808,
+      "title": "超跑赛车游戏：从山上跳下坠入天堂的浏览器可玩作品",
+      "who": "@AlfinCodes",
+      "llm": "I asked Claude Opus 5.6 to build me a supercar racing game where you jump off a mountain and land in heaven",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "1.5小时完成，无Blender使用，纯浏览器运行",
+      "hype_note": null,
+      "post_url": "https://x.com/AlfinCodes/status/2137528044244115808",
+      "play_url": "https://heaven-drift.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2137527875373010944/vid/avc1/3840x2160/Nocp7WydIkQA6893.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:36:13Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137527673740050532,
+      "title": "Powdertown：快节奏FPS灵感来自Call of Duty的浏览器在线游戏",
+      "who": "@Si1verAstro",
+      "llm": "I used Opus 5.6 to make Powdertown, a fast-paced FPS inspired by Call of Duty.",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可在线与朋友对战，支持MCP上传游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/Si1verAstro/status/2137527673740050532",
+      "play_url": "https://funworld3d.com/games/powdertown/",
+      "media_url": "https://video.twimg.com/amplify_video/2137526013894488064/vid/avc1/1920x1080/f2D1Y1YDrEj9syLK.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:34:45Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137526871512481841,
+      "title": "现实3D跑酷游戏：无游戏引擎单HTML文件浏览器作品",
+      "who": "@cheaf25master",
+      "llm": "I asked Claude Opus 5.6 to build a realistic 3D runner. it took 3 hours to built this shit... No game engine, one HTML file, runs in your browser.",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "3小时完成，无游戏引擎，单HTML文件，浏览器运行",
+      "hype_note": null,
+      "post_url": "https://x.com/cheaf25master/status/2137526871512481841",
+      "play_url": "https://claude.ai/artifact/H8m3ip6exXwgPQ42m1wQBp",
+      "media_url": "https://video.twimg.com/amplify_video/2136844746488479745/vid/avc1/1920x1080/JxsfFmJ7yU4k5yNO.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:31:34Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137524930749079736,
+      "title": "Hands Off My Pig：可在线与朋友对战的浏览器游戏",
+      "who": "@Si1verAstro",
+      "llm": "I made this game in about 3 days using Opus 5.6.",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "约3天完成，支持在线对战和MCP上传",
+      "hype_note": null,
+      "post_url": "https://x.com/Si1verAstro/status/2137524930749079736",
+      "play_url": "https://funworld3d.com/games/hands-off-my-pig/",
+      "media_url": "https://video.twimg.com/amplify_video/2137524420365197312/vid/avc1/1920x1080/2I4PdUiKeXdlu0xw.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T12:23:51Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
+      "postid": 2137511652400755138,
+      "title": "晶体破解游戏：数千晶体炸弹链和多球的浏览器作品",
+      "who": "@maheshflowcub",
+      "llm": "asked Claude Opus 5.6 to build me a game. 30 minutes later: thousands of crystals, bomb chains, multiball runs in the browser",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "30分钟完成，包含数千晶体、炸弹链和多球机制",
+      "hype_note": null,
+      "post_url": "https://x.com/maheshflowcub/status/2137511652400755138",
+      "play_url": "https://geode-crack-game.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137511429410521089/vid/avc1/1080x1920/z5L2F0kk58xtVrVh.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T11:31:05Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-28T13:05:00Z"
+    },
+    {
       "postid": 2137354024479342823,
       "title": "Aufguss：以桑拿 Aufguss 仪式为目标让所有人热到昏倒的游戏",
       "game_type": "模拟",
@@ -93157,7 +93358,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-28T01:12:00Z",
-  "last_updated": "2026-12-28T01:14:32.292985+00:00",
-  "total_count": 4273
+  "last_generated_at": "2026-12-28T13:05:00Z",
+  "last_updated": "2026-12-28T13:02:22.869784+00:00",
+  "total_count": 4282
 }
