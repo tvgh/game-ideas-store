@@ -243,6 +243,10 @@
       box-shadow 150ms;
   }
 
+  .trend-bar-fill {
+    width: var(--bar-width, 0%);
+  }
+
   .modal {
     position: fixed;
     z-index: 50;

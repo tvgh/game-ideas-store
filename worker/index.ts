@@ -1,4 +1,5 @@
 import { insertSQL, Invalid, listQuery, parseBatch, statsSQL } from "./catalog.ts";
+import { queryTrends } from "./trends.ts";
 
 type Env = { DB: D1Database; SAVE_API_KEY: string };
 type Stats = { total: number; last_generated_at: string | null; last_updated: string | null };
@@ -44,6 +45,9 @@ async function save(request: Request, env: Env) {
 }
 
 async function read(url: URL, db: D1Database) {
+  if (url.pathname === "/ideas/trends") {
+    return json(await queryTrends(db, url.searchParams));
+  }
   const detail = /^\/ideas\/(\d{1,30})$/.exec(url.pathname);
   if (detail) {
     const data = await db
@@ -92,10 +96,13 @@ export default {
         return request.method === "POST" ? await save(request, env) : json({ detail: "POST required" }, 405);
       }
       if (request.method !== "GET") return json({ detail: "GET required" }, 405);
-      if (url.pathname !== "/ideas" || url.searchParams.has("fresh") || url.searchParams.has("cursor")) {
+      const isTrends = url.pathname === "/ideas/trends";
+      const cacheable =
+        (url.pathname === "/ideas" && !url.searchParams.has("cursor")) || isTrends;
+      if (!cacheable || url.searchParams.has("fresh")) {
         return await read(url, env.DB);
       }
-      // Cache public first pages for one minute. Manual refresh bypasses edge cache.
+      // Cache public first pages for 1 min and trend rollups for 5 min. Manual refresh bypasses edge cache.
       url.searchParams.sort();
       const key = new Request(url);
       const cache = caches.default;
@@ -103,7 +110,7 @@ export default {
       if (hit) return hit;
       const response = await read(url, env.DB);
       if (response.ok) {
-        response.headers.set("Cache-Control", "public, max-age=0, s-maxage=60");
+        response.headers.set("Cache-Control", `public, max-age=0, s-maxage=${isTrends ? 300 : 60}`);
         ctx.waitUntil(cache.put(key, response.clone()).catch(() => {}));
       }
       return response;

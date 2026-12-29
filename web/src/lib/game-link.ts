@@ -2,8 +2,13 @@ import { defaultParseSearch, defaultStringifySearch } from "@tanstack/react-rout
 import { catalogFetch } from "../platform/catalog.ts";
 import { parseFilters, type Filters } from "./filters.ts";
 import type { Idea } from "./ideas";
+import { parseTrendDaysParam, type TrendDays } from "./trends.ts";
 
-type GallerySearch = Filters & { game?: string };
+export type GallerySearch = Filters & {
+  game?: string;
+  view?: "trends";
+  days?: TrendDays;
+};
 
 // The router normally parses decimal strings as JSON numbers. Post IDs can be 30 digits.
 export function parseSearch(search: string) {
@@ -18,12 +23,18 @@ export function parseSearch(search: string) {
 
 export function validateSearch(source: Record<string, unknown>): GallerySearch {
   const filters = parseFilters(source);
-  const game = source.game;
-  return typeof game === "string" ? { ...filters, game } : filters;
+  const next: GallerySearch = { ...filters };
+  if (typeof source.game === "string") next.game = source.game;
+  if (source.view === "trends") {
+    next.view = "trends";
+    const days = parseTrendDaysParam(source.days);
+    if (days) next.days = days;
+  }
+  return next;
 }
 
-export function stringifySearch({ game, ...filters }: GallerySearch) {
-  const search = defaultStringifySearch(filters);
+export function stringifySearch({ game, ...rest }: GallerySearch) {
+  const search = defaultStringifySearch(rest);
   return game ? search + (search ? "&" : "?") + "game=" + encodeURIComponent(game) : search;
 }
 

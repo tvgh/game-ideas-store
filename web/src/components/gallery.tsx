@@ -11,15 +11,18 @@ import {
   RefreshCw,
   Search,
   Sparkles,
+  TrendingUp,
   X,
 } from "lucide-react";
 import { fetchPage, fetchTotal, refreshNotice, type Filters } from "../lib/filters";
 import { adjustBlur, DEFAULT_BLUR } from "../lib/header-cover";
 import type { Idea } from "../lib/ideas";
+import { fetchTrends, type TrendDays, type TrendKind } from "../lib/trends";
 import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
 import { SubmitIdeaDialog } from "./submit-idea";
+import { TrendsView } from "./trends";
 
 export function Gallery() {
   useEffect(() => {
@@ -27,11 +30,20 @@ export function Gallery() {
       void import("../platform/mobile").then(({ startMobile }) => startMobile());
     }
   }, []);
-  const { game, ...filters } = useSearch({ from: "__root__" });
+  const { game, view, days, ...filters } = useSearch({ from: "__root__" });
+  const isTrends = view === "trends";
+  const trendDays: TrendDays = days ?? 7;
   const router = useRouter();
   const navigate = useNavigate();
   const update = (next: Filters, replace = false) => {
     void navigate({ to: "/", search: next, replace, resetScroll: false });
+  };
+  const openTrends = (nextDays: TrendDays = trendDays) => {
+    void navigate({
+      to: "/",
+      search: { ...filters, view: "trends", days: nextDays },
+      resetScroll: false,
+    });
   };
   const [query, setQuery] = useState(filters.q ?? "");
   const ideaTrigger = useRef<HTMLElement | null>(null);
@@ -46,7 +58,7 @@ export function Gallery() {
     setQuery(filters.q ?? "");
   }, [filters.q]);
   useEffect(() => {
-    if (game || query.trim() === (filters.q ?? "")) return;
+    if (game || isTrends || query.trim() === (filters.q ?? "")) return;
     const timer = setTimeout(() => {
       void navigate({
         to: "/",
@@ -56,7 +68,7 @@ export function Gallery() {
       });
     }, 350);
     return () => clearTimeout(timer);
-  }, [game, query, filters.q, navigate]);
+  }, [game, isTrends, query, filters.q, navigate]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 3000);
@@ -70,6 +82,16 @@ export function Gallery() {
     queryFn: ({ pageParam, signal }) => fetchPage(filters, pageParam, signal),
     getNextPageParam: (page) => page.next_cursor,
     refetchOnWindowFocus: false,
+    enabled: !isTrends || Boolean(game),
+  });
+  const freshTrends = useRef(false);
+  const trends = useQuery({
+    queryKey: ["trends", trendDays],
+    placeholderData: keepPreviousData,
+    queryFn: ({ signal }) => fetchTrends(trendDays, freshTrends.current, signal),
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+    enabled: isTrends,
   });
   const first = catalog.data?.pages[0];
   const { data: total, dataUpdatedAt: checkedAt } = useQuery({
@@ -86,14 +108,14 @@ export function Gallery() {
   }, [checkedAt, dataUpdatedAt, first, total, refetch]);
 
   const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
-  const autoPaged = (catalog.data?.pages.length ?? 0) > 1 && !catalog.isPlaceholderData;
-  const refreshing = catalog.isFetching;
+  const autoPaged = !isTrends && (catalog.data?.pages.length ?? 0) > 1 && !catalog.isPlaceholderData;
+  const refreshing = isTrends ? trends.isFetching : catalog.isFetching;
   const error = catalog.error?.message;
   const { hasNextPage, isFetching, isFetchingNextPage, isPlaceholderData, fetchNextPage } = catalog;
   // Keep the sentinel in view after each page so short screens continue loading.
   useEffect(() => {
     const node = loadMore.current;
-    if (!node || !hasNextPage || isFetching || isPlaceholderData || error) return;
+    if (isTrends || !node || !hasNextPage || isFetching || isPlaceholderData || error) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage();
@@ -102,7 +124,7 @@ export function Gallery() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
+  }, [isTrends, hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
   const filterProps = { filters, facets: first?.facets, update };
   const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
   const showAll = !filters.q && !hasFilters(filters);
@@ -127,11 +149,34 @@ export function Gallery() {
   function closeIdea() {
     // Only pop a history entry that we pushed ourselves. Shared links may be the first visit.
     if (router.state.location.state.fromGallery) router.history.back();
-    else update(filters, true);
+    else void navigate({ to: "/", search: { ...filters, ...(isTrends ? { view: "trends" as const, days: trendDays } : {}) }, replace: true, resetScroll: false });
+  }
+
+  function selectTrendTag(kind: TrendKind, key: string) {
+    void navigate({
+      to: "/",
+      search: { sort: filters.sort, [kind]: [key] },
+      resetScroll: false,
+    });
+    const results = document.getElementById("games");
+    results?.scrollIntoView();
   }
 
   async function load() {
     setNotice("");
+    if (isTrends) {
+      freshTrends.current = true;
+      try {
+        const result = await trends.refetch();
+        if (result.isSuccess) {
+          setCoverGeneration((n) => n + 1);
+          setNotice("趋势数据已更新");
+        }
+      } finally {
+        freshTrends.current = false;
+      }
+      return;
+    }
     const result = await refetch();
     if (!result.isSuccess) return;
     setCoverGeneration((n) => n + 1);
@@ -153,24 +198,35 @@ export function Gallery() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={() => (isTrends ? update(filters) : openTrends())}
+              aria-pressed={isTrends}
+              className="key max-sm:px-2.5 max-sm:text-xs"
+            >
+              <TrendingUp size={18} aria-hidden="true" />
+              趋势
+            </button>
+            <button
+              type="button"
               onClick={load}
               disabled={refreshing}
               className="key key-square"
               aria-label="重新加载"
-              title="刷新游戏目录"
+              title={isTrends ? "刷新趋势数据" : "刷新游戏目录"}
             >
               <RefreshCw size={18} className={refreshing ? "animate-spin" : ""} />
             </button>
-            <button
-              type="button"
-              className="key key-square"
-              title="从当前列表中随机看一款"
-              aria-label="随机看一款游戏"
-              disabled={!filtered.length || catalog.isPlaceholderData}
-              onClick={() => showIdea(filtered[Math.floor(Math.random() * filtered.length)])}
-            >
-              <Dices size={21} />
-            </button>
+            {!isTrends && (
+              <button
+                type="button"
+                className="key key-square"
+                title="从当前列表中随机看一款"
+                aria-label="随机看一款游戏"
+                disabled={!filtered.length || catalog.isPlaceholderData}
+                onClick={() => showIdea(filtered[Math.floor(Math.random() * filtered.length)])}
+              >
+                <Dices size={21} />
+              </button>
+            )}
           </div>
         </nav>
 
@@ -250,14 +306,14 @@ export function Gallery() {
             </button>
           </form>
           <div className="h-6" aria-hidden="true" />
-          {(notice || !first) && (
+          {(notice || (!isTrends && !first)) && (
             <div role="status" className="mt-6">
               <a
                 href="#games"
                 className="inline-flex min-h-8 items-center gap-1.5 rounded-full border bg-white/90 px-3 text-xs font-extrabold shadow-key hover:bg-accent"
               >
                 <Sparkles size={14} />
-                {first ? notice : catalog.isPending ? "正在读取游戏目录…" : "目录暂时无法加载"}
+                {notice ? notice : catalog.isPending ? "正在读取游戏目录…" : "目录暂时无法加载"}
               </a>
             </div>
           )}
@@ -270,93 +326,119 @@ export function Gallery() {
         className="mx-auto max-w-[1248px] px-4 pt-5 outline-none md:px-6 md:pt-8"
         aria-labelledby="games-title"
       >
-        <div className="catalog-toolbar max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3">
-            <div className="flex flex-wrap items-baseline gap-3">
-              <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">
-                {heading}
-              </h2>
-              <span className="text-sm font-semibold text-muted" role="status">
-                {first && resultCount}
-              </span>
-              <button
-                type="button"
-                className="text-sm font-semibold text-muted underline"
-                title="提交作品"
-                onClick={() => setSubmitOpen(true)}
-              >
-                我要上墙
-              </button>
-            </div>
-            <button
-              type="button"
-              onClick={() => update({ ...filters, sort: filters.sort ? undefined : "oldest" })}
-              className="key max-sm:px-2 max-sm:text-xs"
-            >
-              <SortIcon size={16} />
-              {filters.sort ? "最早在前" : "最新在前"}
-            </button>
-          </div>
-          <FilterBar {...filterProps} />
-        </div>
-        <SelectedFilters {...filterProps} />
-
-        {catalog.isPending || filtered.length ? (
-          <div
-            className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:mt-10"
-            aria-busy={refreshing}
-          >
-            {catalog.isPending
-              ? Array.from({ length: 3 }, (_, i) => (
-                  <div key={i} className="game-card gap-4" aria-hidden="true">
-                    <div className="h-5 bg-paper" />
-                    <div className="aspect-video bg-paper" />
-                    <div className="h-36 bg-inset" />
-                  </div>
-                ))
-              : filtered.map((idea) => (
-                  <IdeaCard
-                    key={idea.postid}
-                    idea={idea}
-                    fresh={newIds.has(idea.postid)}
-                    onOpen={() => showIdea(idea)}
-                  />
-                ))}
-          </div>
+        {isTrends ? (
+          <TrendsView
+            days={trendDays}
+            data={trends.data}
+            isPending={trends.isPending}
+            isRefreshing={trends.isFetching}
+            error={trends.error?.message}
+            onChangeDays={openTrends}
+            onBack={() => update(filters)}
+            onRetry={() => void load()}
+            onSelectTag={selectTrendTag}
+          />
         ) : (
-          <div className="mt-8 border-4 bg-white p-8 text-center shadow-card">
-            <p className="mb-4 text-lg font-bold" role="status">
-              {error || "没有符合条件的游戏"}
-            </p>
-            {error ? (
-              <button className="key key-dark" onClick={load}>
-                再试一次
-              </button>
-            ) : null}
-            {(hasFilters(filters) || filters.q) && (
-              <button className="key mx-2" onClick={() => update({ sort: filters.sort })}>
-                清除筛选
-              </button>
-            )}
-          </div>
-        )}
+          <>
+            <div className="catalog-toolbar max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">
+                    {heading}
+                  </h2>
+                  <span className="text-sm font-semibold text-muted" role="status">
+                    {first && resultCount}
+                  </span>
+                  <button
+                    type="button"
+                    className="text-sm font-semibold text-muted underline"
+                    title="提交作品"
+                    onClick={() => setSubmitOpen(true)}
+                  >
+                    我要上墙
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openTrends()}
+                    className="key max-sm:px-2 max-sm:text-xs"
+                  >
+                    <TrendingUp size={16} aria-hidden="true" />
+                    趋势分析
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => update({ ...filters, sort: filters.sort ? undefined : "oldest" })}
+                    className="key max-sm:px-2 max-sm:text-xs"
+                  >
+                    <SortIcon size={16} />
+                    {filters.sort ? "最早在前" : "最新在前"}
+                  </button>
+                </div>
+              </div>
+              <FilterBar {...filterProps} />
+            </div>
+            <SelectedFilters {...filterProps} />
 
-        {hasNextPage && (
-          <div ref={loadMore} className="mt-10 min-h-12 text-center" role="status">
-            {isFetchingNextPage ? (
-              <p className="text-sm font-semibold text-muted">正在加载更多游戏…</p>
-            ) : error ? (
-              <button className="key min-h-12 px-8 text-base" onClick={() => void fetchNextPage()}>
-                再试一次
-                <ArrowDown size={18} />
-              </button>
-            ) : null}
-          </div>
-        )}
-        {error && filtered.length > 0 && (
-          <p role="alert" className="mt-4 text-center text-muted">
-            {error}
-          </p>
+            {catalog.isPending || filtered.length ? (
+              <div
+                className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:mt-10"
+                aria-busy={refreshing}
+              >
+                {catalog.isPending
+                  ? Array.from({ length: 3 }, (_, i) => (
+                      <div key={i} className="game-card gap-4" aria-hidden="true">
+                        <div className="h-5 bg-paper" />
+                        <div className="aspect-video bg-paper" />
+                        <div className="h-36 bg-inset" />
+                      </div>
+                    ))
+                  : filtered.map((idea) => (
+                      <IdeaCard
+                        key={idea.postid}
+                        idea={idea}
+                        fresh={newIds.has(idea.postid)}
+                        onOpen={() => showIdea(idea)}
+                      />
+                    ))}
+              </div>
+            ) : (
+              <div className="mt-8 border-4 bg-white p-8 text-center shadow-card">
+                <p className="mb-4 text-lg font-bold" role="status">
+                  {error || "没有符合条件的游戏"}
+                </p>
+                {error ? (
+                  <button className="key key-dark" onClick={load}>
+                    再试一次
+                  </button>
+                ) : null}
+                {(hasFilters(filters) || filters.q) && (
+                  <button className="key mx-2" onClick={() => update({ sort: filters.sort })}>
+                    清除筛选
+                  </button>
+                )}
+              </div>
+            )}
+
+            {hasNextPage && (
+              <div ref={loadMore} className="mt-10 min-h-12 text-center" role="status">
+                {isFetchingNextPage ? (
+                  <p className="text-sm font-semibold text-muted">正在加载更多游戏…</p>
+                ) : error ? (
+                  <button className="key min-h-12 px-8 text-base" onClick={() => void fetchNextPage()}>
+                    再试一次
+                    <ArrowDown size={18} />
+                  </button>
+                ) : null}
+              </div>
+            )}
+            {error && filtered.length > 0 && (
+              <p role="alert" className="mt-4 text-center text-muted">
+                {error}
+              </p>
+            )}
+          </>
         )}
       </section>
 
