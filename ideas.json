@@ -1,6 +1,146 @@
 {
   "ideas": [
     {
+      "postid": 2137715361076462064,
+      "title": "百忍組手：用Claude Opus 5.6制作的100マス计算打印并QR跳转的忍者游戏",
+      "who": "@frog_tadano",
+      "llm": "無料で刷れる、100マス計算のプリントを作りました。1列うめたら、のっぺらぼうの忍者に、目を描けます。すみのQRを読むと、同じ盤をゲームで遊べます。作ったのは Claude Opus 5.6。",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "可免费打印的100格加减乘计算练习纸，填一列给无脸忍者画眼睛，QR码可跳转到同一盘面游戏，无注册",
+      "hype_note": null,
+      "post_url": "https://x.com/frog_tadano/status/2137715361076462064",
+      "play_url": "https://apps.junno.dev/x/hyakunin/print/",
+      "media_url": "https://pbs.twimg.com/media/HaqwynBaEAAX4Sf.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-29T01:00:33Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T01:10:00Z"
+    },
+    {
+      "postid": 2137712651857703371,
+      "title": "浏览器自行车游戏：Opus 5.6用7小时制作的全浏览器可玩自行车游戏",
+      "who": "@HosamAPK",
+      "llm": "让Opus 5.6给我做一个自行车游戏，7小时工作，完全在浏览器中运行",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Opus 5.6花7小时制作，完全在浏览器运行，无需下载的自行车游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/HosamAPK/status/2137712651857703371",
+      "play_url": "https://nonrox.com/browser-games/bike-game/?ch=ha",
+      "media_url": "https://video.twimg.com/amplify_video/2137712350400512002/vid/avc1/720x1280/OGNpEU5E0RcTMR8J.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-29T00:49:47Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T01:10:00Z"
+    },
+    {
+      "postid": 2137710995615445287,
+      "title": "Parkour Rush 2：用Opus 5.6、NanoBanana和Tripo制作的浏览器跑酷游戏",
+      "who": "@majidmanzarpour",
+      "llm": "用Opus 5.6 + NanoBanana + tripoai为我的parkour spawn游戏制作了角色和服装，play link below",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "NanoBanana",
+        "tripoai"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "为spawn平台上的跑酷游戏制作角色与服装，可立即免费在浏览器游玩，无需下载",
+      "hype_note": null,
+      "post_url": "https://x.com/majidmanzarpour/status/2137710995615445287",
+      "play_url": "https://www.spawn.co/@majid/parkour-rush-2",
+      "media_url": "https://video.twimg.com/amplify_video/2137710772352360448/vid/avc1/1106x720/FnSYlZXp81nW0Asw.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T00:43:12Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T01:10:00Z"
+    },
+    {
+      "postid": 2137707671369171080,
+      "title": "ヒビキの川下りゲーム：用Claude Code、Three.js和GPT Image 2.5制作的浏览器河流游戏",
+      "who": "@cotamaru6",
+      "llm": "ヒビキの川下りゲーム、制作中です。用了Claude Code：实现、3D、拍摄、音乐；Three.js：绘制；GPT Image 2.5：叶子和岩石的图。土台：Sierra Water by Rehan",
+      "models": [
+        "GPT Image 2.5"
+      ],
+      "tools": [
+        "Claude Code",
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "基于CC BY 4.0的Sierra Water土台改造，用Claude Code完成实现3D拍摄音乐，Three.js绘制，GPT Image生成叶子岩石图像，浏览器中可玩",
+      "hype_note": null,
+      "post_url": "https://x.com/cotamaru6/status/2137707671369171080",
+      "play_url": "https://patch.gg/rehan/sierra-water",
+      "media_url": "https://video.twimg.com/amplify_video/2135526367672594432/vid/avc1/1080x1920/rCS9m2Lsd-0bU66v.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T00:30:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T01:10:00Z"
+    },
+    {
+      "postid": 2137698457335009470,
+      "title": "Gridiron Football League：用Opus 5.6在TesanaAI上2小时制作的浏览器美式足球游戏",
+      "who": "@M__Houser",
+      "llm": "我刚用Opus 5.6在TesanaAI上2小时制作了自己的Football NFL游戏，可免费在线浏览器游玩",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "TesanaAI"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "2小时内用Opus 5.6在TesanaAI制作了NFL风格的美式足球游戏，可免费在浏览器在线游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/M__Houser/status/2137698457335009470",
+      "play_url": "https://tesana.com/game/gfl-gridiron-football-league",
+      "media_url": "https://video.twimg.com/amplify_video/2137698344377933824/vid/avc1/1920x1080/kWOJsf88ixSs-f1n.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T23:53:23Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T01:10:00Z"
+    },
+    {
+      "postid": 2137689370513854704,
+      "title": "海鸥运送棉花糖游戏：用Claude Opus 5.6一提示一提示纯代码制作的一键浏览器游戏",
+      "who": "@eliskaalpha",
+      "llm": "一只海鸥会带着你到任何地方如果你在它前面拿着棉花糖，用claude opus 5.6制作，一提示一提示，只是代码，没有视频生成器",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "一键操作的游戏，视频中的奔跑是自动驾驶，游戏本身真实可玩，纯代码无视频生成",
+      "hype_note": null,
+      "post_url": "https://x.com/eliskaalpha/status/2137689370513854704",
+      "play_url": "https://claude.ai/artifact/VqC9yjZT5dQrfHYwN3YwB8",
+      "media_url": "https://video.twimg.com/amplify_video/2137689310887350272/vid/avc1/1600x900/f-HmW8Zf9hoXmkLY.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-28T23:17:16Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T01:10:00Z"
+    },
+    {
       "postid": 2137534113095839926,
       "title": "Beyblade风格浏览器陀螺游戏：纯代码生成无外部模型",
       "who": "@Jarrad_sol",
@@ -93699,7 +93839,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-28T13:19:33.808Z",
-  "last_updated": "2026-12-28T14:13:14.070945+00:00",
-  "total_count": 4296
+  "last_generated_at": "2026-12-29T01:10:00Z",
+  "last_updated": "2026-12-29T01:11:43.874842+00:00",
+  "total_count": 4302
 }
