@@ -1,6 +1,217 @@
 {
   "ideas": [
     {
+      "postid": 2137894704624889987,
+      "title": "Astra 6.3 Persistent一键制作的完整游戏：14小时26分钟完成",
+      "who": "@dawgoncoc",
+      "llm": "astra 6.3 persistent built this entire game within 14 hrs 26 mins - one shot it",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "一键完成整个游戏，耗时14小时26分钟，提示在评论中",
+      "hype_note": null,
+      "post_url": "https://x.com/dawgoncoc/status/2137894704624889987",
+      "play_url": "https://mothwake.zippy17.chatgpt.site",
+      "media_url": "https://video.twimg.com/amplify_video/2137893888174292993/vid/avc1/1706x720/Ib0lReLlikV1hkPY.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T12:53:12Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137894152637452642,
+      "title": "イエニカエルナ：僵尸世界中可外出战斗或封门求生的浏览器3D生存游戏",
+      "who": "@fwd_blanket",
+      "llm": "用Claude Code（Opus 5.6）做3D、音、演出，Codex CLI（GPT-6.3 Astra）做游戏逻辑",
+      "models": [
+        "Claude Opus 5.6",
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Claude Code",
+        "Codex CLI",
+        "Blender CLI",
+        "Three.js",
+        "GPT-Image-2.6",
+        "Irodori-TTS",
+        "Remotion"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "圣诞夜开始制作，4天完成，浏览器直接可玩，支持用枪刀外出或用板子封门无尽生存",
+      "hype_note": null,
+      "post_url": "https://x.com/fwd_blanket/status/2137894152637452642",
+      "play_url": "https://iekae.push.tokyo/",
+      "media_url": "https://video.twimg.com/amplify_video/2137894083221934081/vid/avc1/1920x1080/bC0fk8phCZrjaFMo.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T12:51:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137892405034533089,
+      "title": "第一人称自行车游戏：Claude Opus 5.6制作的浏览器可玩Demo",
+      "who": "@HosamAPK",
+      "llm": "I asked Claude Opus 5.6 to make a first person bike game，demo playable in browser",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "计划上架Play Store，目前提供浏览器直接试玩的第一人称自行车游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/HosamAPK/status/2137892405034533089",
+      "play_url": "https://nonrox.com/browser-games/bike-game/?ch=ha",
+      "media_url": "https://video.twimg.com/amplify_video/2137891899188850688/vid/avc1/720x1280/koE6kNNPju9dWAxF.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T12:44:04Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137890763254178278,
+      "title": "蚊子生存游戏：在浏览器中找皮肤吸血并躲避拍打的Claude制作作品",
+      "who": "@abhinayguptha",
+      "llm": "made a game where you're the mosquito, find some skin, drink, dodge the slap, get out the window before they wake up, built it with claude",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "前两晚免费，在浏览器中扮演蚊子寻找皮肤吸血并躲避拍打",
+      "hype_note": null,
+      "post_url": "https://x.com/abhinayguptha/status/2137890763254178278",
+      "play_url": "https://claude.ai/artifact/GEdj3YthsF1x8Hkcwaho5g",
+      "media_url": "https://video.twimg.com/amplify_video/2137890662209269760/vid/avc1/720x1280/6S_QtqDa7YB-b-pC.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T12:37:32Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137883236172800044,
+      "title": "小星球割草游戏：GPT-6.3 Astra一键从视频生成的可玩浏览器版本",
+      "who": "@Dimillian",
+      "llm": "I one-shotted a live version with GPT-6.3 Astra. With HDR support, proper animations, and more. Astra used its video understanding capabilities to analyze the original video and produce a live version. All of that on Codex Cloud.",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Codex Cloud"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "基于原视频用Astra视频理解能力一键生成带HDR和动画的可玩版本",
+      "hype_note": null,
+      "post_url": "https://x.com/Dimillian/status/2137883236172800044",
+      "play_url": "https://little-acre-orbit.dimillian.chatgpt.site",
+      "media_url": "https://video.twimg.com/amplify_video/2137883104941314048/vid/avc1/2854x2008/d6K5CmMog7cCmeyM.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T12:07:38Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137882920601743562,
+      "title": "8360个NAND门芯片模拟玩Snake：Claude制作的浏览器可玩演示",
+      "who": "@mischamartijn",
+      "llm": "I dared Claude to shock everyone. It built a chip out of 8,360 simulated NAND gates, just to play Snake.",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用8360个模拟NAND门构建芯片来玩Snake，可逐个破坏并看到闪灯",
+      "hype_note": null,
+      "post_url": "https://x.com/mischamartijn/status/2137882920601743562",
+      "play_url": "https://claude.ai/artifact/HqfYDQDAv9BSKhcoJE2VKk",
+      "media_url": "https://video.twimg.com/amplify_video/2137882715084959744/vid/avc1/1080x1920/FvfbFpBAxc13kbRp.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T12:06:22Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137846838417862884,
+      "title": "加密货币主题Match-3浏览器游戏：用ChatGPT Astra 6.3制作的TO THE MOON",
+      "who": "@coinstronauts",
+      "llm": "I turned crypto into a match-3 browser game using ChatGPT Astra 6.3.",
+      "models": [
+        "ChatGPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "无需钱包或下载，直接在浏览器玩的加密货币主题三消游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/coinstronauts/status/2137846838417862884",
+      "play_url": "https://coinstronauts-to-the-moon.luckycabin11.chatgpt.site/",
+      "media_url": "https://video.twimg.com/amplify_video/2137726266489090048/vid/avc1/720x1280/5qn_i6gIBXtbjEwj.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T09:43:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137832951945822272,
+      "title": "第一人称猎豹模拟游戏：GPT-6.3 Astra制作的Windswept浏览器可玩",
+      "who": "@Icarusz01",
+      "llm": "I burned through my weekly Codex allowance in 2 days making a first-person cheetah sim with GPT-6.3 Astra.",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "两天用尽Codex额度制作第一人称猎豹模拟，猎物会反击，第二天需要问AI如何玩自己的游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/Icarusz01/status/2137832951945822272",
+      "play_url": "https://windswept-cheetah.reliablewave32.chatgpt.site/",
+      "media_url": "https://video.twimg.com/amplify_video/2137832448859779072/vid/avc1/1920x1080/607NxNAZm9CtYHeT.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T08:47:49Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
+      "postid": 2137775623846211871,
+      "title": "连续24公里山路驾驶模拟：Astra Persistent在48小时内制作的浏览器游戏",
+      "who": "@blaack_mambaa",
+      "llm": "A realistic mountain-driving sim on a continuous 24 km road... Built in 48 hours with Astra Persistent.",
+      "models": [
+        "Astra Persistent"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "48小时内用Astra Persistent制作的连续24公里山路驾驶模拟，支持天气变化、计时赛和AI对手",
+      "hype_note": null,
+      "post_url": "https://x.com/blaack_mambaa/status/2137775623846211871",
+      "play_url": "https://strada-passo-sera.lexn8.chatgpt.site/",
+      "media_url": "https://video.twimg.com/amplify_video/2137655926052069376/vid/avc1/1920x1080/vWtfWvEuHUlGsPaL.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-29T05:00:01Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-29T13:05:00Z"
+    },
+    {
       "postid": 2137715361076462064,
       "title": "百忍組手：用Claude Opus 5.6制作的100マス计算打印并QR跳转的忍者游戏",
       "who": "@frog_tadano",
@@ -93839,7 +94050,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-29T01:10:00Z",
-  "last_updated": "2026-12-29T01:11:43.874842+00:00",
-  "total_count": 4302
+  "last_generated_at": "2026-12-29T13:05:00Z",
+  "last_updated": "2026-12-29T13:02:32.861638+00:00",
+  "total_count": 4311
 }
