@@ -1,0 +1,72 @@
+import { defaultParseSearch, defaultStringifySearch } from "@tanstack/router-core";
+
+export const groups = [
+  ["game_type", "游戏类型"],
+  ["model", "模型"],
+  ["tool", "工具"],
+  ["platform", "平台"],
+] as const;
+export type Group = (typeof groups)[number][0];
+export type Filters = Partial<Record<Group, string[]>> & {
+  q?: string;
+  playable?: number;
+  repo?: number;
+  sort?: "oldest";
+};
+export function parseFilters(source: Record<string, unknown>): Filters {
+  const filters: Filters = {};
+  for (const [name] of groups) {
+    const value = source[name];
+    const selected = (Array.isArray(value) ? value : [value])
+      .filter((x): x is string => typeof x === "string" && !!x)
+      .map((x) => x.toLowerCase());
+    if (selected.length) filters[name] = selected;
+  }
+  if (typeof source.q === "string" || typeof source.q === "number") filters.q = String(source.q).slice(0, 80);
+  if (source.playable === 1) filters.playable = 1;
+  if (source.repo === 1) filters.repo = 1;
+  if (source.sort === "oldest") filters.sort = "oldest";
+  return filters;
+}
+
+export const TREND_WINDOWS = [7, 30, 90] as const;
+export type TrendDays = (typeof TREND_WINDOWS)[number];
+export function parseTrendDaysParam(value: unknown): TrendDays | undefined {
+  const num = typeof value === "string" ? Number(value) : value;
+  if (num === 7 || num === 30 || num === 90) return num;
+  return undefined;
+}
+
+export type GallerySearch = Filters & {
+  game?: string;
+  view?: "trends";
+  days?: TrendDays;
+};
+
+// The router normally parses decimal strings as JSON numbers. Post IDs can be 30 digits.
+export function parseSearch(search: string) {
+  const params = defaultParseSearch(search);
+  if ("game" in params) {
+    const ids = new URLSearchParams(search).getAll("game");
+    if (ids.length === 1 && /^\d{1,30}$/.test(ids[0])) params.game = ids[0];
+    else delete params.game;
+  }
+  return params;
+}
+
+export function validateSearch(source: Record<string, unknown>): GallerySearch {
+  const filters = parseFilters(source);
+  const next: GallerySearch = { ...filters };
+  if (typeof source.game === "string") next.game = source.game;
+  if (source.view === "trends") {
+    next.view = "trends";
+    const days = parseTrendDaysParam(source.days);
+    if (days) next.days = days;
+  }
+  return next;
+}
+
+export function stringifySearch({ game, ...rest }: GallerySearch) {
+  const search = defaultStringifySearch(rest);
+  return game ? search + (search ? "&" : "?") + "game=" + encodeURIComponent(game) : search;
+}

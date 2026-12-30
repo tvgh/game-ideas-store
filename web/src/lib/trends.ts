@@ -1,7 +1,7 @@
 import { catalogFetch } from "../platform/catalog.ts";
 
-export const TREND_WINDOWS = [7, 30, 90] as const;
-export type TrendDays = (typeof TREND_WINDOWS)[number];
+import { parseTrendDaysParam, type TrendDays } from "./catalog-search.ts";
+export { TREND_WINDOWS, parseTrendDaysParam, type TrendDays } from "./catalog-search.ts";
 export type TrendKind = "game_type" | "platform" | "model" | "tool";
 export type BaselineMode = "full" | "daily_avg" | "none";
 export type TrendSortMode = "popular" | "rising";
@@ -75,12 +75,6 @@ export const TREND_DIMENSIONS: readonly {
     unit: "次提及",
   },
 ];
-
-export function parseTrendDaysParam(value: unknown): TrendDays | undefined {
-  const num = typeof value === "string" ? Number(value) : value;
-  if (num === 7 || num === 30 || num === 90) return num;
-  return undefined;
-}
 
 export async function fetchTrends(
   days: TrendDays,

@@ -97,7 +97,8 @@ export function Gallery() {
   const { data: total, dataUpdatedAt: checkedAt } = useQuery({
     queryKey: ["catalog-total"],
     queryFn: ({ signal }) => fetchTotal(signal),
-    refetchInterval: 30_000,
+    staleTime: 2 * 60 * 60 * 1000,
+    refetchOnWindowFocus: true,
   });
   // Only a newer check can invalidate the list. Keep its pages and facets in sync.
   const { refetch, dataUpdatedAt } = catalog;
