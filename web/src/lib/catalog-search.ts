@@ -39,7 +39,7 @@ export function parseTrendDaysParam(value: unknown): TrendDays | undefined {
 
 export type GallerySearch = Filters & {
   game?: string;
-  view?: "trends";
+  view?: "trends" | "me";
   days?: TrendDays;
 };
 
@@ -58,6 +58,7 @@ export function validateSearch(source: Record<string, unknown>): GallerySearch {
   const filters = parseFilters(source);
   const next: GallerySearch = { ...filters };
   if (typeof source.game === "string") next.game = source.game;
+  if (source.view === "me") next.view = "me";
   if (source.view === "trends") {
     next.view = "trends";
     const days = parseTrendDaysParam(source.days);

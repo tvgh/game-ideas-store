@@ -20,3 +20,4 @@ mobile-out/
 *.pem
 *.mobileprovision
 /packages/
+/ideas.json

@@ -1,6 +1,6 @@
 # 游戏点子 Cloudflare 运维说明
 
-项目采用 Cloudflare CLI 的 Workers Static Assets 模式，同一个域名提供静态文件和 API。生产 Worker 和 D1 均名为 `ke-wan-ji`。绑定见 [cloudflare.config.ts](cloudflare.config.ts)，其中只包含数据库标识，不包含写入密钥。
+项目采用 Cloudflare CLI 的 Workers Static Assets 模式，同一个域名提供静态文件和 API。生产 Worker 和 D1 均名为 `ke-wan-ji`。[绑定配置](cloudflare.config.ts) 声明数据库、认证域名、限流、定时任务与密钥名称，不含密钥值。
 
 ## 本地启动
 
@@ -14,7 +14,7 @@ npm run db:local
 npm run dev
 ```
 
-已有本地密钥时跳过生成命令。另一个终端运行 `npm run seed:local`，再访问 [本地目录](http://127.0.0.1:8788/)。模拟器使用本地 D1，不会把测试数据写入线上。
+已有本地密钥时跳过生成命令。上面的随机密钥只供目录开发。需要登录时按[本地凭据说明](docs/google-login.md#项目内的本地凭据)准备权限为 `0600` 的 `.dev.vars`，保留 `SAVE_API_KEY` 并配置 `AUTH_ORIGIN=http://localhost:8788`、开发项目的 `GOOGLE_CLIENT_ID` 和 `GOOGLE_CLIENT_SECRET`，重启开发服务器。不要导入整份 `.env` 或使用 `VITE_` 前缀。另一个终端可运行 `npm run seed:local`。浏览器统一访问 [localhost:8788](http://localhost:8788/)，使用 IP 地址时不显示登录入口。模拟器使用本地 D1。
 
 ## 批量写入日志
 
@@ -47,10 +47,15 @@ npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
 
 只有新增迁移时才执行。先检查 [migrations](migrations) 中的待执行 SQL，在本地运行 `npm run db:local` 验证，确认备份可用、迁移兼容当前线上代码。用已有的 `cf` CLI 核对账号和 [生产数据库绑定](cloudflare.config.ts)，在依赖新结构的提交进入 `main` 前应用迁移。
 
+Google 登录与收藏发布前，用 `cf d1 migrations list 15155a61-c838-4796-b0a3-dee4bca7b798` 复查待执行文件。若仍有 `0003_trends.sql`，先确认趋势回填和触发器也在发布范围内。迁移命令会应用全部待执行文件。`0004_auth.sql` 只新增用户、身份关联、会话、授权流程及相应索引，兼容旧目录。当前 Worker 还需要 `0005_favorites.sql`，它新增收藏表、可空昵称和临时待收藏游戏编号。还需应用 `0006_session_avatar.sql`，为会话新增可空的头像地址，旧会话继续有效。确认清单止于该文件。按[首次上线说明](DEPLOY.md#google-登录首次上线)核对生产密钥、域名和目标 Worker。确认后执行以下命令并重新检查待执行清单。
+
 ```sh
 cf auth whoami
 npm run db:remote
+cf d1 migrations list 15155a61-c838-4796-b0a3-dee4bca7b798
 ```
+
+主站 Worker 每天 UTC 03:23 按过期索引清理临时流程和会话，每批最多 500 条，每表每次最多 20 批。身份校验独立检查有效期。部署后检查定时任务执行结果和积压。保持查询串脱敏，不记录 Google 响应、授权码、Cookie 或用户邮箱。
 
 ## 单独发布 Cloudflare
 
@@ -84,6 +89,17 @@ node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788 catalog.json
 第二条命令用于向本地 D1 恢复。脚本按 25 条一批调用接口，已存在的 ID 会被跳过。生产恢复前先在本地校验。大批量回填需分日安排，观察 D1 的写入行数。修改原始迁移不会更新已有数据库，请新增编号迁移。
 
 [定时导出工作流](.github/workflows/scheduled-check.yml) 每天 UTC 06:17 计划运行，从公开 API 读取数据，无需生产写入密钥。在 [导出记录](https://github.com/tvgh/game-ideas-store/actions/workflows/scheduled-check.yml) 选择成功的运行，下载保留 7 天的 `game-ideas-d1` 构件，解压后得到 `catalog.json`。媒体同步使用独立的 R2 桶，不在这份快照内。
+
+### 账号数据恢复
+
+公开快照不含账号、昵称、收藏、会话或授权流程。完整 D1 恢复权限与公开目录导出分开管理，禁止将含账号的备份放进 CI 构件、仓库或共享下载区。首次上线前在隔离库用测试数据演练恢复，确认身份关联、目录总量和详情可用。恢复整库时先暂停认证流量，核对目标库和恢复点，恢复后复核并重新应用恢复点之后的账号删除记录。在恢复库中执行以下 SQL，使所有旧凭据失效。
+
+```sql
+DELETE FROM sessions;
+DELETE FROM auth_flows;
+```
+
+确认两表为空、旧 Cookie 查询返回匿名、旧回调返回 400、新登录和退出正常后再恢复认证流量。只恢复公开目录时无需清空线上会话。
 
 ## 容量和媒体
 

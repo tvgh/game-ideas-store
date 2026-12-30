@@ -23,8 +23,13 @@ import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
 import { SubmitIdeaDialog } from "./submit-idea";
 import { TrendsView } from "./trends";
+import { Account } from "../auth/account";
+import { sameOrigin, useAuth } from "../auth/useAuth";
+import { useFavorites, FavoriteButton } from "../auth/favorites";
+import { MyPage } from "../auth/my-page";
+import type { readAuthResult } from "../auth/api";
 
-export function Gallery() {
+export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuthResult> }) {
   useEffect(() => {
     if (import.meta.env.MODE === "mobile") {
       void import("../platform/mobile").then(({ startMobile }) => startMobile());
@@ -32,6 +37,7 @@ export function Gallery() {
   }, []);
   const { game, view, days, ...filters } = useSearch({ from: "__root__" });
   const isTrends = view === "trends";
+  const isMe = sameOrigin && view === "me";
   const trendDays: TrendDays = days ?? 7;
   const router = useRouter();
   const navigate = useNavigate();
@@ -58,7 +64,7 @@ export function Gallery() {
     setQuery(filters.q ?? "");
   }, [filters.q]);
   useEffect(() => {
-    if (game || isTrends || query.trim() === (filters.q ?? "")) return;
+    if (game || isTrends || isMe || query.trim() === (filters.q ?? "")) return;
     const timer = setTimeout(() => {
       void navigate({
         to: "/",
@@ -68,7 +74,7 @@ export function Gallery() {
       });
     }, 350);
     return () => clearTimeout(timer);
-  }, [game, isTrends, query, filters.q, navigate]);
+  }, [game, isTrends, isMe, query, filters.q, navigate]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 3000);
@@ -82,7 +88,7 @@ export function Gallery() {
     queryFn: ({ pageParam, signal }) => fetchPage(filters, pageParam, signal),
     getNextPageParam: (page) => page.next_cursor,
     refetchOnWindowFocus: false,
-    enabled: !isTrends || Boolean(game),
+    enabled: !isMe && (!isTrends || Boolean(game)),
   });
   const freshTrends = useRef(false);
   const trends = useQuery({
@@ -100,13 +106,22 @@ export function Gallery() {
     staleTime: 2 * 60 * 60 * 1000,
     refetchOnWindowFocus: true,
   });
+  const auth = useAuth(authResult);
+  const favorites = useFavorites(auth);
+  const favoriteError = favorites.change.isError && favorites.change.variables.owner === auth.user?.id;
+  const feedback = (auth.notice || favoriteError) && (
+    <div role="status" className="mx-auto flex w-fit items-center gap-3 border-2 bg-accent px-3 py-2 text-sm font-bold shadow-key">
+      {favoriteError ? "收藏更新失败，请重试" : auth.notice}
+      <button aria-label="关闭提示" onClick={() => { auth.dismiss(); favorites.change.reset(); }}><X size={16} /></button>
+    </div>
+  );
   // Only a newer check can invalidate the list. Keep its pages and facets in sync.
   const { refetch, dataUpdatedAt } = catalog;
   useEffect(() => {
-    if (checkedAt > dataUpdatedAt && first && total !== undefined && total !== first.total) {
+    if (!isMe && checkedAt > dataUpdatedAt && first && total !== undefined && total !== first.total) {
       void refetch({ cancelRefetch: false });
     }
-  }, [checkedAt, dataUpdatedAt, first, total, refetch]);
+  }, [checkedAt, dataUpdatedAt, first, total, refetch, isMe]);
 
   const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
   const autoPaged = !isTrends && (catalog.data?.pages.length ?? 0) > 1 && !catalog.isPlaceholderData;
@@ -116,7 +131,7 @@ export function Gallery() {
   // Keep the sentinel in view after each page so short screens continue loading.
   useEffect(() => {
     const node = loadMore.current;
-    if (isTrends || !node || !hasNextPage || isFetching || isPlaceholderData || error) return;
+    if (isTrends || isMe || !node || !hasNextPage || isFetching || isPlaceholderData || error) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage();
@@ -125,7 +140,7 @@ export function Gallery() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [isTrends, hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
+  }, [isTrends, isMe, hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
   const filterProps = { filters, facets: first?.facets, update };
   const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
   const showAll = !filters.q && !hasFilters(filters);
@@ -141,7 +156,7 @@ export function Gallery() {
     ideaTrigger.current = trigger instanceof HTMLElement ? trigger : null;
     void navigate({
       to: "/",
-      search: { ...filters, game: idea.postid },
+      search: { ...filters, view, days, game: idea.postid },
       state: { fromGallery: true },
       resetScroll: false,
     });
@@ -150,7 +165,7 @@ export function Gallery() {
   function closeIdea() {
     // Only pop a history entry that we pushed ourselves. Shared links may be the first visit.
     if (router.state.location.state.fromGallery) router.history.back();
-    else void navigate({ to: "/", search: { ...filters, ...(isTrends ? { view: "trends" as const, days: trendDays } : {}) }, replace: true, resetScroll: false });
+    else void navigate({ to: "/", search: { ...filters, view, days }, replace: true, resetScroll: false });
   }
 
   function selectTrendTag(kind: TrendKind, key: string) {
@@ -187,25 +202,18 @@ export function Gallery() {
     setNotice(refreshNotice(first?.total, result.data.pages[0].total));
   }
 
-  return (
-    <main className="min-h-screen pb-16">
+  const content = isMe ? (
+    <MyPage auth={auth} favorites={favorites} onOpen={showIdea} />
+  ) : (
+    <>
       <header className="relative isolate border-b-4 bg-coral pb-6 md:pb-7">
         <HeaderCover generation={coverGeneration} blur={blur} />
         <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-6" aria-label="游戏导航">
           <a href="/" className="key gap-2 px-2 text-xl font-black max-[22.5rem]:text-sm sm:px-3">
             <img src="/favicon.svg" width="32" height="25" alt="" />
-            <span lang="en">gameidea.net</span>
+            <span lang="en" className={auth.login ? "max-[29rem]:sr-only" : undefined}>gameidea.net</span>
           </a>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => (isTrends ? update(filters) : openTrends())}
-              aria-pressed={isTrends}
-              className="key max-sm:px-2.5 max-sm:text-xs"
-            >
-              <TrendingUp size={18} aria-hidden="true" />
-              趋势
-            </button>
             <button
               type="button"
               onClick={load}
@@ -228,6 +236,7 @@ export function Gallery() {
                 <Dices size={21} />
               </button>
             )}
+            {!game && <Account auth={auth} />}
           </div>
         </nav>
 
@@ -306,7 +315,13 @@ export function Gallery() {
               搜索
             </button>
           </form>
-          <div className="h-6" aria-hidden="true" />
+          {import.meta.env.MODE !== "mobile" && (
+            <div className="mx-auto mt-5 flex w-fit flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-white/95 px-3 py-1.5 text-xs font-semibold">
+              <span>发现、筛选和试玩用 AI 制作的游戏，无需登录。</span>
+              <a className="underline underline-offset-2" href="/privacy">隐私政策</a>
+              <a className="underline underline-offset-2" href="/terms">服务条款</a>
+            </div>
+          )}
           {(notice || (!isTrends && !first)) && (
             <div role="status" className="mt-6">
               <a
@@ -363,18 +378,20 @@ export function Gallery() {
                   <button
                     type="button"
                     onClick={() => openTrends()}
-                    className="key max-sm:px-2 max-sm:text-xs"
+                    className="key key-square"
+                    aria-label="趋势分析"
+                    title="趋势分析"
                   >
                     <TrendingUp size={16} aria-hidden="true" />
-                    趋势分析
                   </button>
                   <button
                     type="button"
                     onClick={() => update({ ...filters, sort: filters.sort ? undefined : "oldest" })}
-                    className="key max-sm:px-2 max-sm:text-xs"
+                    className="key key-square"
+                    aria-label={filters.sort ? "最早在前" : "最新在前"}
+                    title={filters.sort ? "最早在前" : "最新在前"}
                   >
-                    <SortIcon size={16} />
-                    {filters.sort ? "最早在前" : "最新在前"}
+                    <SortIcon size={16} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -400,6 +417,7 @@ export function Gallery() {
                         key={idea.postid}
                         idea={idea}
                         fresh={newIds.has(idea.postid)}
+                        favorites={favorites}
                         onOpen={() => showIdea(idea)}
                       />
                     ))}
@@ -456,6 +474,13 @@ export function Gallery() {
       )}
 
       <SubmitIdeaDialog open={submitOpen} onOpenChange={setSubmitOpen} />
+    </>
+  );
+
+  return (
+    <main className="min-h-screen pb-16">
+      {content}
+      {!game && feedback && <div className="fixed inset-x-0 bottom-6 z-40 mx-auto w-fit">{feedback}</div>}
 
       <Dialog.Root open={!!game} onOpenChange={(open) => !open && closeIdea()}>
         <Dialog.Portal>
@@ -467,7 +492,20 @@ export function Gallery() {
               ideaTrigger.current?.focus({ preventScroll: true });
             }}
           >
-            {game && <IdeaDetail key={game} postid={game} initialIdea={filtered.find((i) => i.postid === game)} />}
+            {feedback && <div className="border-b-2 bg-white p-3">{feedback}</div>}
+            {game && (
+              <IdeaDetail
+                key={game}
+                postid={game}
+                initialIdea={filtered.find((i) => i.postid === game)}
+                actions={
+                  <>
+                    <FavoriteButton favorites={favorites} id={game} />
+                    {!isMe && <Account auth={auth} />}
+                  </>
+                }
+              />
+            )}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

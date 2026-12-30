@@ -18,6 +18,7 @@ import {
 } from "../lib/ideas";
 import { mediaLinks } from "../lib/media";
 import { mediaLimits } from "../lib/media-limits";
+import { FavoriteButton, type Favorites } from "../auth/favorites";
 
 function when(iso: string | null | undefined, dateOnly = false): string {
   if (!iso) return "";
@@ -41,7 +42,9 @@ function PlayLink({ href }: { href: string }) {
   );
 }
 
-export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => void; fresh: boolean }) {
+export function IdeaCard({ idea, onOpen, fresh, favorites }: {
+  idea: Idea; onOpen: () => void; fresh: boolean; favorites: Favorites;
+}) {
   const type = gameType(idea);
   const models = [...new Set(idea.models.map(canonModel))];
   const detailLink = {
@@ -114,7 +117,7 @@ export function IdeaCard({ idea, onOpen, fresh }: { idea: Idea; onOpen: () => vo
             查看详情 <ArrowRight size={18} />
           </a>
         )}
-        {idea.post_url && (
+        {favorites.login ? <FavoriteButton favorites={favorites} id={idea.postid} /> : idea.post_url && (
           <a
             className="key key-square shadow-key"
             href={idea.post_url}
@@ -229,7 +232,11 @@ function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] })
   );
 }
 
-export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIdea?: Idea }) {
+export function IdeaDetail({ postid, initialIdea, actions }: {
+  postid: string;
+  initialIdea?: Idea;
+  actions: React.ReactNode;
+}) {
   const { data: idea, isPending, isError, refetch } = useQuery({
     queryKey: ["idea", postid],
     queryFn: ({ signal }) => fetchIdea(postid, signal),
@@ -291,6 +298,7 @@ export function IdeaDetail({ postid, initialIdea }: { postid: string; initialIde
         <div className="flex flex-wrap gap-2.5">
           {idea.play_url && <PlayLink href={idea.play_url} />}
           <CopyLink postid={idea.postid} extras={extras} />
+          {actions}
         </div>
         {idea.highlight && <p className="leading-relaxed">{idea.highlight}</p>}
         {idea.llm && <p className="text-sm text-muted">{idea.llm}</p>}

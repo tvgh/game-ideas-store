@@ -1,7 +1,8 @@
+import { auth, cleanupAuth, type AuthEnv } from "./auth.ts";
 import { insertSQL, Invalid, listQuery, parseBatch, statsSQL } from "./catalog.ts";
 import { queryTrends } from "./trends.ts";
 
-type Env = { DB: D1Database; SAVE_API_KEY: string };
+type Env = AuthEnv & { SAVE_API_KEY: string };
 type Stats = { total: number; last_generated_at: string | null; last_updated: string | null };
 const json = (data: unknown, status = 200) =>
   Response.json(data, {
@@ -89,9 +90,13 @@ async function read(url: URL, db: D1Database) {
 }
 
 export default {
+  async scheduled(_event: ScheduledController, env: Env) {
+    await cleanupAuth(env.DB);
+  },
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     try {
       const url = new URL(request.url);
+      if (url.pathname.startsWith("/api/")) return auth(request, url, env);
       if (url.pathname === "/save") {
         return request.method === "POST" ? await save(request, env) : json({ detail: "POST required" }, 405);
       }

@@ -44,6 +44,15 @@ git merge-base --is-ancestor origin/main "$sha" && git push origin "$sha:refs/he
 - **已在 main**　使用 `sha=$(git rev-parse origin/main)`，先查询该提交的运行记录。已有排队或运行中的任务时等它结束。只有需要重发当前远端版本时才执行 `gh workflow run ci.yml --ref main -R "$repo"`。这条命令不会发布本地未推送的代码。
 - **只做本地检查**　在干净工作副本中使用 Node.js 24，依次运行 `npm ci`、`npm test`、`npm run build:cloudflare`、`npm run build:render`、`diff -qr dist .cloudflare/output/v1/workers/default/assets`。本地开发见 [CLOUDFLARE.md](CLOUDFLARE.md)。
 
+### Google 登录首次上线
+
+仅在获准发布后执行，先完成以下准备再推送。普通发布复用已有绑定和表。
+
+1. 按 [生产迁移](CLOUDFLARE.md#生产迁移) 核对趋势功能、认证表、收藏迁移 `0005_favorites.sql`、头像迁移 `0006_session_avatar.sql` 和备份恢复演练。核对 Google 生产项目的数据访问范围包含 `openid`、`userinfo.email` 和 `userinfo.profile`。确认生产构建中 `AUTH_ORIGIN` 固定为 `https://www.gameidea.net`，Google 生产客户端仅登记 `https://www.gameidea.net/api/auth/google/callback`。核对公开的[隐私政策](web/public/privacy.html)、[服务条款](web/public/terms.html)、支持邮箱和删除申请流程。
+2. 首次配置或轮换时，按[登录方案](docs/google-login.md#16-一期发布与验收)在仓库外创建权限为 `0600` 的临时 JSON 文件。根据当前 CLI 的 secret 对象格式只写生产 `GOOGLE_CLIENT_ID` 和 `GOOGLE_CLIENT_SECRET`，不要包含 `SAVE_API_KEY`、开发值或整份环境文件。关闭命令跟踪，执行 `cf workers secrets bulk-edit --worker ke-wan-ji --secrets @"$secret_file"`，用后立即清理临时文件。用 `cf workers secrets list --worker ke-wan-ji` 确认三个名称。不在 Render、GitHub 构建变量或移动端配置 Google 凭据。
+3. 在依赖新表的提交进入 main 前应用已核对的迁移。按常规流程发布双站，无需同步 Blueprint。回滚代码时保留新增表。若旧版本不执行清理任务，恢复新版后复查过期记录。
+4. 三站验收后检查主站 `/privacy` 和 `/terms` 匿名直达，填入[生产品牌信息](https://console.cloud.google.com/auth/branding?project=gameidea-prod)，按[验证中心](https://console.cloud.google.com/auth/verification?project=gameidea-prod)要求完成审核与发布。开发项目继续使用 Testing。Testing 的测试用户列表不能充当本站访问控制。
+
 ## 2. 跟踪自动发布
 
 按完整 SHA 查询 [CI 运行记录](https://github.com/tvgh/game-ideas-store/actions/workflows/ci.yml)。刚推送时可能需等待几秒。选择对应触发事件的运行 ID，手动重发时优先使用命令返回的运行链接。不要将较早的成功记录当作本次结果。
@@ -85,6 +94,8 @@ gh run view "$run" -R "$repo" --json headSha,conclusion,url
 
 对照三站总量、更新时间和首批 ID。若恰逢新增记录，重新读取确认。涉及 UI 变更时再验证搜索、筛选、加载更多和详情。向用户报告目标提交、CI 链接、实际通过的入口及任何未解决的问题。
 
+登录变更还需从三站各取一个首批 ID 检查 `/ideas/<ID>`。无 Cookie 请求主站 `GET /api/auth/me` 应返回两个空字段和 `Cache-Control: no-store`。用专用测试账号从卡片发起登录，验证收藏、刷新、Google 头像显示和悬停提示、昵称设置、取消收藏和退出，再分别从 Worker 备用站筛选页和 Render 详情页发起登录，确认返回主站原视图。备用站不读写会话，App 仍可匿名浏览和试玩。验证取消和失败不影响目录。不要记录浏览器 Cookie、授权链接或回调参数，线上不使用 `/save` 做验收。
+
 ## 4. 配置变更与故障处理
 
 | 场景 | 操作 |
@@ -106,6 +117,7 @@ gh run view "$run" -R "$repo" --json headSha,conclusion,url
 | `KE_WAN_JI_CF_API_TOKEN` | GitHub Actions Secret，仅允许发布 `ke-wan-ji`，以 `CLOUDFLARE_API_TOKEN` 传给发布步骤 |
 | `KE_WAN_JI_RENDER_DEPLOY_HOOK` | GitHub Actions Secret，仅对应新静态站 `srv-dcnlllu8bjmc73fsd12g` |
 | `SAVE_API_KEY` | Worker Secret 和外部写入方的服务端密钥，日常 CI 不读取、不上传 |
+| `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET` | 仅供主站 Worker 登录使用，日常 CI 不读取、不上传 |
 
 [定时导出](https://github.com/tvgh/game-ideas-store/actions/workflows/scheduled-check.yml) 每天 UTC 06:17 计划运行，公开目录快照 `catalog.json` 放在 `game-ideas-d1` 构件中，保留 7 天。[备份与恢复](CLOUDFLARE.md#数据备份和恢复) 包含导出和本地恢复命令。
 

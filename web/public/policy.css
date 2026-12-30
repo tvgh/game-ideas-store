@@ -1,0 +1,23 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f0f0f0;
+  color: #111;
+  font: 1rem/1.85 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main {
+  max-width: 44rem;
+  margin: clamp(1rem, 6vw, 4rem) auto;
+  width: calc(100% - 2.5rem);
+  border: 3px solid black;
+  box-shadow: 6px 6px black;
+  background: white;
+}
+header { padding: 1.25rem 6%; background: #ff6b6b; border-bottom: 3px solid black }
+nav { display: flex; justify-content: space-between; gap: 1rem }
+a { color: inherit; font-weight: 700; text-underline-offset: .22em; overflow-wrap: anywhere }
+a:hover { background: #ffe66d }
+h1 { margin: 1rem 0 0; font-size: 2rem }
+article { padding: 0 6% 1.5rem }
+h2 { margin: 1.5rem 0 .25rem; font-size: 1.125rem }
+p { margin: .5rem 0 }

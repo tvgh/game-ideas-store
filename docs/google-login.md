@@ -1,6 +1,6 @@
 # Google 账号登录方案
 
-> **状态 · 2026-12-30**　一期本地开发所需的 Google 项目、域名和客户端凭据已就绪。等待项目负责人确认后继续本地开发和验证。登录功能尚未完成，生产环境未发布。首期只实现第 1 节。
+> **状态**　一期和第 2.6 节的 Web 收藏、昵称设置和 Google 头像已在本地实现，未发布。已在 Chrome 使用开发项目的 Google 测试账号完成真实登录、刷新和退出，确认本地 D1 撤销了测试会话。另已验证取消授权和 Cookie 回传。旧版 App 真机尚待验收。生产迁移、密钥配置、品牌审核与三站验收仍待发布时处理。
 
 | 阶段 | 用户能做什么 | 发布范围 |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 浏览器通过 OpenID Connect 授权码流程和 PKCE（S256）登录。Worker `ke-wan-ji` 负责向 Google 换码、验签、关联用户并签发本站 Cookie。D1 保存可撤销的会话，Google 客户端密钥只在服务端使用。
 
-**交付边界**　上线准备与登录一起完成。只新增四个认证接口，沿用目录根路由和现有双站构建。无需改动 `render.yaml`、同步 Blueprint、增加原生插件或打包 App。删除账号、重新认证、滑动续期、个人资料扩展、收藏和原生登录的代码及配置全部留到二期。
+**交付边界**　上线准备与登录一起完成。一期新增四个认证接口，沿用目录根路由和现有双站构建。无需改动 `render.yaml`、同步 Blueprint、增加原生插件或打包 App。删除账号、重新认证、滑动续期、Google 资料扩展和原生登录留到后续批次。Web 收藏和昵称已按第 2.6 节提前接入。
 
 ### 1.1 入口与 Google 配置
 
@@ -48,10 +48,10 @@ Worker 从受信任的部署配置读取当前环境唯一的认证 Origin，校
 - 两个项目均已接受 [Google API 服务用户数据政策](https://developers.google.com/terms/api-services-user-data-policy)。公开支持邮箱、开发者联系邮箱及各项目已登记的测试用户均为 `tianken12345@gmail.com`。
 - 两个应用首页均为 [游戏点子](https://www.gameidea.net/)，已授权根域 `gameidea.net`。[Search Console 网域资源](https://search.google.com/search-console?resource_id=sc-domain%3Agameidea.net) 已通过 Cloudflare DNS TXT 验证。保留根域的 Google 验证记录，维持所有权。
 - 两个客户端均未配置 JavaScript 来源。授权码由 Worker 兑换。使用上表的完整 URI，不添加尾斜杠，也不使用 `127.0.0.1`、备用站或 App 的地址。
-- [开发权限](https://console.cloud.google.com/auth/scopes?project=gameidea-dev)和[生产权限](https://console.cloud.google.com/auth/scopes?project=gameidea-prod)均只配置 `openid` 和 `https://www.googleapis.com/auth/userinfo.email`。请求参数为 `scope=openid email`。用 `sub` 识别用户，已验证邮箱只用于显示账号。邮箱不可用时显示“已登录”。不请求 `profile`、离线访问或刷新令牌。
+- [开发权限](https://console.cloud.google.com/auth/scopes?project=gameidea-dev)和[生产权限](https://console.cloud.google.com/auth/scopes?project=gameidea-prod)应包含 `openid`、`https://www.googleapis.com/auth/userinfo.email` 和 `https://www.googleapis.com/auth/userinfo.profile`。请求参数为 `scope=openid email profile`。用 `sub` 识别用户，仅使用已验证邮箱和头像地址显示账号，不保存 Google 姓名，不请求离线访问或刷新令牌。开发环境已实测返回头像，发布前核对生产项目的数据访问范围。
 - [Google 的 Testing 规则](https://support.google.com/cloud/answer/15549945)对仅请求基础身份信息的应用有例外。测试用户列表不能限制本站登录。若以后需要限定用户，在服务端另做访问控制。
 
-**接口核对**　按 [Google OIDC 元数据](https://accounts.google.com/.well-known/openid-configuration) 固定授权端点 `https://accounts.google.com/o/oauth2/v2/auth`、换码端点 `https://oauth2.googleapis.com/token` 和 JWKS `https://www.googleapis.com/oauth2/v3/certs`，使用 PKCE S256 和 RS256。已用两套客户端 ID 做无登录预检。使用各自的回调时，授权端点均返回 302 到 Google 登录页。交换回调后，两次请求均进入 Google OAuth 错误页。未使用用户授权码，实际换码、验签、Cookie 和退出按第 1.6 节验收。
+**接口核对**　按 [Google OIDC 元数据](https://accounts.google.com/.well-known/openid-configuration) 固定授权端点 `https://accounts.google.com/o/oauth2/v2/auth`、换码端点 `https://oauth2.googleapis.com/token` 和 JWKS `https://www.googleapis.com/oauth2/v3/certs`，使用 PKCE S256 和 RS256。已用两套客户端 ID 做无登录预检。使用各自的回调时，授权端点均返回 302 到 Google 登录页。交换回调后，两次请求均进入 Google OAuth 错误页。上述预检未使用用户授权码。开发环境另已完成实际换码和验签，生产验收见第 1.6 节。
 
 #### 项目内的本地凭据
 
@@ -88,10 +88,10 @@ JS
 
 #### 开发与上线的分界
 
-- **本地已准备**　Node.js 24.1.0、npm 11.3.0、Cloudflare CLI 1.0.0-rc.7。当前本地 D1 已应用到 `0004_auth.sql`。本机模拟器的 `.cloudflare/state` 使用已有的外部数据目录，迁移和种子数据均在项目内。新环境运行 `npm ci`、`npm run db:local` 和 `npm run dev`，再在另一终端运行 `npm run seed:local` 即可重建本地目录。已准备的依赖、参数解析、Worker 配置和迁移改动仍待联调。
-- **开发中完成**　实现四个接口、共享 Web 界面和自动化验收。首页应公开介绍应用并链接隐私政策和服务条款。计划使用 `https://www.gameidea.net/privacy` 和 `https://www.gameidea.net/terms`，目前两者均返回 404，尚未填入 Google。明确资料范围、用途、保留期限、删除方式和联系邮箱，页面应匿名可读。
+- **本地已准备**　Node.js 24.1.0、npm 11.3.0、Cloudflare CLI 1.0.0-rc.7。当前本地 D1 已应用到 `0006_session_avatar.sql`。本机模拟器的 `.cloudflare/state` 使用已有的外部数据目录，迁移和种子数据均在项目内。新环境运行 `npm ci`、`npm run db:local` 和 `npm run dev`，再在另一终端运行 `npm run seed:local` 即可重建本地目录。依赖、参数解析、Worker 绑定和迁移已在本地联调。
+- **本地已实现**　[四个认证接口](../worker/auth.ts)、[Google 验签](../worker/google.ts)、[共享前端](../web/src/auth/)和自动化验收。首页链接到可匿名直达的[隐私政策](../web/public/privacy.html)和[服务条款](../web/public/terms.html)。上线时核对 `https://www.gameidea.net/privacy` 和 `https://www.gameidea.net/terms`。
 - **公开上线前完成**　确认页面已部署、可访问后填写[生产品牌信息](https://console.cloud.google.com/auth/branding?project=gameidea-prod)，根据[品牌验证说明](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification)和[验证中心](https://console.cloud.google.com/auth/verification?project=gameidea-prod)完成所需审核与发布。当前验证中心提示 Testing 状态无需审核，尚未通过生产品牌验证。保持开发项目为 Testing。
-- **生产 Worker 和 D1 尚未改动**　主站 Worker `ke-wan-ji` 目前只绑定了 `SAVE_API_KEY` 这个 Secret。生产 D1 `15155a61-c838-4796-b0a3-dee4bca7b798` 尚待应用 `0003_trends.sql` 和 `0004_auth.sql`。发布前复查迁移清单、确认趋势功能的发布范围并按第 1.6 节操作。
+- **生产 Worker 和 D1 尚未改动**　按前期核对记录，主站 Worker `ke-wan-ji` 目前只绑定了 `SAVE_API_KEY` 这个 Secret。生产 D1 `15155a61-c838-4796-b0a3-dee4bca7b798` 尚待应用 `0003_trends.sql`、`0004_auth.sql`、`0005_favorites.sql` 和 `0006_session_avatar.sql`。发布前复查迁移清单、确认趋势功能的发布范围并按第 1.6 节操作。
 
 ### 1.2 D1 数据与迁移
 
@@ -153,7 +153,7 @@ CREATE INDEX idx_auth_flows_expiry ON auth_flows(expires_at);
 | `bindings.rateLimit()` | 声明下表两个绑定，使用独立的 namespace 和 60 秒计数周期 |
 
 - 在 [worker/index.ts](../worker/index.ts) 的通用 GET 限制和目录缓存之前分发认证路由。认证响应统一设置 `Cache-Control: no-store`，认证跳转同时设置 `Referrer-Policy: no-referrer`。
-- `/save` 只接受现有服务端写入密钥。用户会话只供 `/api/auth/*` 和未来的 `/api/me/*` 使用。公开目录的响应不混入个人收藏状态，保持现有缓存策略。
+- `/save` 只接受现有服务端写入密钥。用户会话只供 `/api/auth/*` 和 `/api/me/*` 使用。公开目录的响应不混入个人收藏状态，保持现有缓存策略。
 - 保持 `worker.observability.redactQueryString: true`。认证失败只记录受控错误类别和请求标识，避免通用异常日志输出完整 URL、Cookie、请求体、授权头、提供方响应或凭据。
 
 采用 [Workers Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)。下表为初始值，按实际流量和误限情况调整。计数键包含操作名，共用绑定的不同操作分别计数。
@@ -250,14 +250,14 @@ sequenceDiagram
 ### 1.5 Web 会话、退出与界面
 
 - 一期使用固定 30 天的第一方会话，`expires_at = created_at + 30 天`。浏览器 Cookie 为 `__Host-kwj_session`，设置 `HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`，不设 Domain。只接受 Cookie，按 Token 哈希查询 `sessions JOIN users` 并校验到期时间。普通查询不写入 D1。
-- `GET /api/auth/me` 返回 `{ user: { id, email }, expires_at }`，邮箱可为空。匿名或会话失效时返回 `{ "user": null, "expires_at": null }`。请求故障与匿名状态分开处理。
+- `GET /api/auth/me` 返回 `{ user: { id, email, name?, avatar_url? }, expires_at }`，邮箱可为空。仅在有昵称或本次登录取得头像地址时返回对应字段。匿名或会话失效时返回 `{ "user": null, "expires_at": null }`。请求故障与匿名状态分开处理。
 - `POST /api/auth/logout` 要求 `Origin` 与当前环境的认证 Origin 完全一致，缺失、`null` 或不匹配时拒绝。退出时撤销当前会话，用相同 Cookie 属性和 `Max-Age=0` 清除凭据，清理前端个人缓存。其他设备保持登录。
 - 在 `web/src/auth/api.ts` 封装请求，`auth/useAuth.ts` 使用 React Query 管理登录、当前用户和退出。先挂载目录，再查询会话。界面只提供登录入口、当前账号标识和退出操作。认证故障不影响目录加载和 App 热更新确认。
 - 备用站点击登录时，用 `URL` 和 `searchParams.set` 把当前目录相对地址传给主站。例如从 Render 的 `/?game=123` 登录成功后回到 `https://www.gameidea.net/?game=123`。不转发来源域名。
 
 ### 1.6 一期发布与验收
 
-实现时同步更新 [部署手册](../DEPLOY.md) 和 [D1 生产迁移说明](../CLOUDFLARE.md#生产迁移)。一期只提交本期迁移，避免执行迁移命令时提前应用二期结构。
+实现时同步更新 [部署手册](../DEPLOY.md) 和 [D1 生产迁移说明](../CLOUDFLARE.md#生产迁移)。当前版本依赖第 2.6 节的收藏与头像迁移，核对清单止于 `0006_session_avatar.sql`。
 
 1. 使用 Node.js 24，按 [AGENTS.md](../AGENTS.md) 在引入依赖前检查维护状态、弃用标记和运行环境要求。在 `.dev.vars` 配置开发凭据和本地 `AUTH_ORIGIN`。执行 `npm run db:local` 和 `npm run dev`。浏览器统一使用 `http://localhost:8788`，不要混用 `127.0.0.1`。用 Chrome 实测浏览器能设置和回传 Secure 的 `__Host-` Cookie。若开发环境需要 HTTPS，单独调整开发 Origin 和已登记的开发回调，不降低生产 Cookie 安全要求。
 2. 运行 `npm test`、`npm run build:cloudflare`、`npm run build:render`，再执行 `diff -qr dist .cloudflare/output/v1/workers/default/assets`。有共享前端改动时验证 mobile 构建和旧包匿名浏览。
@@ -267,15 +267,17 @@ sequenceDiagram
 
 **本地与自动化验收**
 
-- [ ] 生产仅接受主站认证 Origin，开发和生产凭据、回调互不通用。备用站不发起 `/api/auth/me`，未知来源不启用认证。
-- [ ] 验证四个接口各自的方法和鉴权。原生登录及重新认证参数被拒绝，未开放的接口均不可用。未知页面保持 404。
-- [ ] `return_to` 拒绝 `//evil.com`、`/\evil.com`、外部绝对地址、控制字符和所有非根路径。30 位游戏 ID、搜索、筛选及趋势参数往返一致。
-- [ ] 成功、取消和失败回调均验证 Cookie、state、有效期与回调地址。无效流程返回 400，限流返回 429，两者均无 Location。并发回调只有一个成功消费，旧标签页不能清除新流程。
-- [ ] 模拟限流、存储故障和重复回调。限流不写入或消费流程，不请求 Google。未取得有效流程时不执行回跳。
-- [ ] 验证登录成功、取消和失败三种片段，确认换码超时、验签或会话写入失败均有提示，原会话保留。清除片段后刷新不重复提示，伪造成功片段无法登录。
-- [ ] PKCE 通过 RFC 7636 附录 B 向量。伪造签名、错误算法、无效签发方或受众、过期、nonce 不符、缺失 sub 均拒绝。覆盖 JWKS 轮换和获取失败。
-- [ ] 首次并发登录只创建一个账号。相同邮箱的不同身份不自动合并。仅保存验证过的邮箱。
-- [ ] 登录后刷新可识别用户，30 天到期和退出后旧 Cookie 立即失效。验证匿名响应、跨来源退出拒绝、过期清理、恢复后旧凭据失效及敏感日志脱敏。
+运行 `npm test`，其中 [Worker 测试](../tests/auth.test.mjs) 用 SQLite 运行真实迁移，用临时签名密钥模拟 Google，覆盖换码、验签、限流、会话和恢复后失效。[workerd 集成测试](../tests/auth-worker.test.mjs) 在 Miniflare 中运行真实 Worker 和本地 D1，仅模拟 Google 端点，验证换码、公钥请求、拒绝重定向及会话读取。[Web 测试](../tests/auth-web.test.mjs) 核对入口、回跳和请求策略。以下勾选仅代表本地或模拟验证。Chrome 已验证临时 Cookie、详情页取消回跳、隔离测试账号登录和退出，以及模拟备用站和移动构建的请求范围。
+
+- [x] 生产仅接受主站认证 Origin，开发和生产凭据、回调互不通用。备用站不发起 `/api/auth/me`，未知来源不启用认证。
+- [x] 验证四个接口各自的方法和鉴权。原生登录及重新认证参数被拒绝，未开放的接口均不可用。未知页面保持 404。
+- [x] `return_to` 拒绝 `//evil.com`、`/\evil.com`、外部绝对地址、控制字符和所有非根路径。30 位游戏 ID、搜索、筛选及趋势参数往返一致。
+- [x] 成功、取消和失败回调均验证 Cookie、state、有效期与回调地址。无效流程返回 400，限流返回 429，两者均无 Location。并发回调只有一个成功消费，旧标签页不能清除新流程。
+- [x] 模拟限流、存储故障和重复回调。限流不写入或消费流程，不请求 Google。未取得有效流程时不执行回跳。
+- [x] 验证登录成功、取消和失败三种片段，确认换码超时、验签或会话写入失败均有提示，原会话保留。清除片段后刷新不重复提示，伪造成功片段无法登录。
+- [x] PKCE 通过 RFC 7636 附录 B 向量。伪造签名、错误算法、无效签发方或受众、过期、nonce 不符、缺失 sub 均拒绝。覆盖 JWKS 轮换和获取失败。
+- [x] 首次并发登录只创建一个账号。相同邮箱的不同身份不自动合并。仅保存验证过的邮箱。
+- [x] 登录后刷新可识别用户，30 天到期和退出后旧 Cookie 立即失效。验证匿名响应、跨来源退出拒绝、过期清理、恢复后旧凭据失效及敏感日志脱敏。
 
 **上线验收**
 
@@ -290,7 +292,7 @@ sequenceDiagram
 
 ### 2.1 账号管理与会话扩展
 
-**迁移 `0005_account_management.sql`**　用已有会话的创建时间作为最近登录时间，不能用升级时间给旧会话重新授予删除权限。保留原有过期时间，过期会话不能通过续期恢复。
+**迁移 `0007_account_management.sql`**　用已有会话的创建时间作为最近登录时间，不能用升级时间给旧会话重新授予删除权限。保留原有过期时间，过期会话不能通过续期恢复。
 
 ```sql
 ALTER TABLE sessions ADD COLUMN authenticated_at INTEGER;
@@ -402,7 +404,7 @@ Render 的 Redirect 使用 301。[HTTP 缓存规则](https://www.rfc-editor.org/
 
 Android 和 iOS 分别按平台核对 Google 客户端类型、Android 包名和签名证书、iOS Bundle ID 及允许的受众。为各平台配置相应的客户端。下文的 App 时序描述由 Worker 完成 Google Web 授权、App 只兑换本站短码的方案。上线前验证这种方式与各平台的配置和政策相符，若需原生 SDK，先补充原生凭据验证和受众测试。Google 回调和本站返回 App 的深链接是两条独立路径。
 
-**迁移 `0006_app_auth.sql`**　旧会话和未完成的流程默认属于 Web。每次发起和消费流程都要求 Web 的 challenge 为空，App 的 challenge 非空。
+**迁移 `0008_app_auth.sql`**　旧会话和未完成的流程默认属于 Web。每次发起和消费流程都要求 Web 的 challenge 为空，App 的 challenge 非空。
 
 ```sql
 ALTER TABLE sessions ADD COLUMN client TEXT NOT NULL DEFAULT 'web'
@@ -538,8 +540,14 @@ RETURNING user_id, reauth_session_hash;
 
 ### 2.6 收藏与个人资料
 
-- 用户主动开启云端收藏后，按本站用户 ID 和游戏 ID 关联收藏，另建迁移，按用户隔离读写和前端缓存。账号删除时级联清理。公开目录响应不包含个人收藏状态。匿名用户取消登录后留在原浏览位置。
-- 确定需要展示名称和头像时再申请 `profile`，按需增加可空字段。缺少资料或用户拒绝额外权限时继续使用一期的账号标识。
+**当前 Web 实现**　[0005_favorites.sql](../migrations/0005_favorites.sql) 通过用户 ID 和游戏编号关联收藏，账号删除时级联清理。公开目录不返回个人状态。未登录时右上角显示方形 Google 登录按钮，登录后显示圆形 Google 头像。悬停显示昵称、已验证邮箱或“已登录”。点击头像进入 `/?view=me`，可查看收藏、设置昵称和退出。
+
+- [0006_session_avatar.sql](../migrations/0006_session_avatar.sql) 为会话新增可空的 `avatar_url`。Worker 只取验签通过的 ID Token 中的 `picture`，仅接受 Google 头像域名的 HTTPS 地址。退出或清理会话时一并删除。浏览器请求图片时不发送来源信息。旧会话、没有头像或图片加载失败时显示默认图标，重新登录后更新头像。
+- 访客点击收藏会提交表单到 `POST /api/me/favorites/<游戏编号>/login`。主站只接受主站和两个指定备用站的表单来源，本地只接受开发来源。首页使用 `strict-origin`，以便浏览器提交可验证的 Origin，不传路径与搜索词。Worker 通过 303 跳转 Google，继续使用 `no-referrer`。待收藏编号仅存于本次授权流程。成功时一批写入会话和收藏，取消、失败或重复回调不添加收藏。
+- 登录后通过 `GET /api/me/favorites` 获取编号列表，附带 `?offset=0` 等偏移量时按收藏时间倒序返回每页最多 12 款游戏。使用 `PUT` 或 `DELETE /api/me/favorites/<游戏编号>` 添加或移除，重复操作不会产生重复记录。
+- `PUT /api/me/name` 接收可清空的昵称，最长 30 个 UTF-16 代码单元。设置后 `/api/auth/me` 的用户对象包含可选的 `name`。昵称不改变 Google 身份映射。个人数据按用户隔离缓存，写操作要求同源和匹配的 `X-Expected-User-Id`，避免旧标签页误改已切换的账号。
+
+**后续计划**
 - 设备管理、主动绑定多个身份和已验证的 HTTPS 深链接按需安排。任何新增身份都不得仅凭相同邮箱自动绑定。
 
 ### 2.7 二期验收
