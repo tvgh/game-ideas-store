@@ -1,6 +1,187 @@
 {
   "ideas": [
     {
+      "postid": 2138258808506114052,
+      "title": "Opus 5.6创建的超现实外星世界浏览器体验：反转重力天空悬挂海洋",
+      "who": "@Reena_Lin",
+      "llm": "I asked Opus 5.6 for a surreal alien world. It reversed gravity and hung an ocean in the sky. Modelled in Python, rendered in Blender on 4 CPU cores. No GPU.",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Python",
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "反转重力并将海洋悬挂在天空，使用Python建模，在仅4个CPU核心的Blender中渲染，无GPU，23秒一镜到底",
+      "hype_note": null,
+      "post_url": "https://x.com/Reena_Lin/status/2138258808506114052",
+      "play_url": "https://claude.ai/artifact/4AoabtoP8Z8vXGLGPqTTst",
+      "media_url": "https://video.twimg.com/amplify_video/2138249290455900160/vid/avc1/1920x1080/Q86c9TU8odQ7k9fE.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-30T13:00:01Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138257481809940867,
+      "title": "GPT Astra 6.3制作的1v1在线猜秘密答案游戏：支持虚张声势和全押",
+      "who": "@HASSAN45666",
+      "llm": "Made this 1v1 online game using GPT Astra 6.3 where one player asks a question and the other guesses their secret answer. You can bluff, send emoji reactions and go all in if you're confident",
+      "models": [
+        "GPT Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "1v1在线，一方提问另一方猜秘密答案，可虚张声势、发emoji反应并全押",
+      "hype_note": null,
+      "post_url": "https://x.com/HASSAN45666/status/2138257481809940867",
+      "play_url": "https://themindseat.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2138257441083002880/vid/avc1/1280x720/FgAWLJ0mdVClNr4n.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-30T12:54:45Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138254487420883031,
+      "title": "用Claude Opus 5.6构建的第一个浏览器游戏：作者一直想象但从未玩过的酷游戏",
+      "who": "@isarangbhirad",
+      "llm": "All I wanna do with Claude Opus 5.6 now is just build cool games I always imagined but never played. For starters, play my first browser game",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者用Claude Opus 5.6开始制作一直想象却从未玩过的游戏，这是其第一个浏览器游戏",
+      "hype_note": null,
+      "post_url": "https://x.com/isarangbhirad/status/2138254487420883031",
+      "play_url": "https://riftrungame.com",
+      "media_url": "https://riftrungame.com",
+      "repo_url": null,
+      "posted_at": "2026-12-30T12:42:51Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138254346290905280,
+      "title": "Cold Orbit：用Astra 6.3在Codex构建的轨道数据中心温度管理浏览器游戏",
+      "who": "@kmsum",
+      "llm": "Cold Orbit, built with Astra 6.3 in Codex",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "轨道数据中心需保持0-60°C，太空无空气只能辐射散热，指向太阳会过热",
+      "hype_note": null,
+      "post_url": "https://x.com/kmsum/status/2138254346290905280",
+      "play_url": "https://cold-orbit-dawnline.sandy-candy-8630.chatgpt.site/",
+      "media_url": "https://video.twimg.com/amplify_video/2138252333318553601/vid/avc1/720x1280/ArYkafe2klojyiCi.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-30T12:42:17Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138247400833929622,
+      "title": "用Claude Opus 5.6制作的4D浏览器游戏：只看到世界的一个3D切片",
+      "who": "@aura_uniiiii",
+      "llm": "i made a 4D game with Claude Opus 5.6, and you can play it in your browser you only ever see one 3D slice of the world. even the map is 3D, because a flat one isn't enough here",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家只看到世界的一个3D切片，地图本身也是3D的，因为平面地图不够用",
+      "hype_note": null,
+      "post_url": "https://x.com/aura_uniiiii/status/2138247400833929622",
+      "play_url": "https://claude.ai/artifact/6ZAepRsPDD464UEGPcxRo7",
+      "media_url": "https://video.twimg.com/amplify_video/2138247055713906688/vid/avc1/1920x1080/R6cjYB-S2E_tOXXJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-30T12:14:41Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138245207397425191,
+      "title": "Opus 5.6构建的东京漂移赛车浏览器游戏：只有保持第二名才能看到路",
+      "who": "@ektelligence",
+      "llm": "opus 5.6 built a Tokyo Drift racing game where the only way to see the road is to stay in second place",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "赛车机制独特，只有保持在第二名才能看到道路",
+      "hype_note": null,
+      "post_url": "https://x.com/ektelligence/status/2138245207397425191",
+      "play_url": "https://rainshift-tokyo-pi.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2137540534663278592/vid/avc1/1920x1080/bIGplTLgAnB3A5VM.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-30T12:05:58Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138245182856233201,
+      "title": "用Claude Opus 5.6制作的受The Incredible Machine启发的2D智能浏览器游戏",
+      "who": "@RealityMirror3",
+      "llm": "making a FUN game with Claude Opus 5.6 . its a smart type of game, 2d perspective, inspired after The Incredible Machine game",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "受The Incredible Machine启发的智能类型2D游戏，目前有3个简单关卡但已更先进",
+      "hype_note": null,
+      "post_url": "https://x.com/RealityMirror3/status/2138245182856233201",
+      "play_url": "https://claude.ai/artifact/AbYYvKtLBgvsNDmwJeDiD9",
+      "media_url": "https://pbs.twimg.com/media/HaySqDvXsAA3zPZ.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-30T12:05:52Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "postid": 2138237330733646112,
+      "title": "用Opus 5.6构建的浏览器可玩猫咪互动体验",
+      "who": "@offxaii",
+      "llm": "Messed around with the skill and built this with Opus 5.6 You can play with the cat right in your browser",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在浏览器中直接与猫进行互动游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/offxaii/status/2138237330733646112",
+      "play_url": "https://claude.ai/artifact/UKjDRP31e789e6Qkn5zbn1",
+      "media_url": "https://video.twimg.com/amplify_video/2138237270004273152/vid/avc1/1080x1080/87gYJpyCZTFR-704.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-30T11:34:40Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-30T13:00:00Z"
+    },
+    {
       "postid": 2138080099371041111,
       "title": "Rhode Island体验：丢轮毂的游戏，躲避坑洞拿咖啡牛奶",
       "who": "@wjdennen",
@@ -94301,7 +94482,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-30T01:10:00Z",
-  "last_updated": "2026-12-30T01:12:30.988385+00:00",
-  "total_count": 4323
+  "last_generated_at": "2026-12-30T13:00:00Z",
+  "last_updated": "2026-12-30T13:01:44.796371+00:00",
+  "total_count": 4331
 }
