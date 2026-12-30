@@ -224,3 +224,102 @@ test("POST /save logs one count summary per committed batch, including duplicate
   }
   assert.equal(log.mock.callCount(), 3);
 });
+
+test("sort=favorites, favorites_7d, favorites_30d and searches order and paginate correctly", async () => {
+  const { db, save, list } = fixture();
+  db.exec(readFileSync("migrations/0004_auth.sql", "utf8"));
+  db.exec(readFileSync("migrations/0005_favorites.sql", "utf8"));
+  db.exec(readFileSync("migrations/0008_search_clicks.sql", "utf8"));
+  save(
+    JSON.stringify({
+      ideas: [
+        { postid: "1", title: "Alpha", posted_at: "2026-01-01T00:00:00Z", tools: ["godot"] },
+        { postid: "2", title: "Beta", posted_at: "2026-01-02T00:00:00Z", tools: ["godot", "blender"] },
+        { postid: "3", title: "Gamma", posted_at: "2026-01-03T00:00:00Z", tools: ["blender"] },
+        { postid: "4", title: "Delta", posted_at: "2026-01-04T00:00:00Z", tools: ["godot"] },
+      ],
+    }),
+  );
+  for (const id of ["u1", "u2", "u3"]) {
+    db.prepare("INSERT INTO users (id, created_at, updated_at) VALUES (?, 1, 1)").run(id);
+  }
+  const now = 1_800_000_000_000;
+  const day = 86_400_000;
+  // postid 2: 3 favorites (all > 30d old)
+  // postid 1: 2 favorites (1 within 20d, 1 within 2d)
+  // postid 4: 1 favorite (within 1d)
+  // postid 3: 0 favorites
+  for (const [uid, postid, createdAt] of [
+    ["u1", "2", now - 40 * day],
+    ["u2", "2", now - 35 * day],
+    ["u3", "2", now - 31 * day],
+    ["u1", "1", now - 20 * day],
+    ["u2", "1", now - 2 * day],
+    ["u1", "4", now - 1 * day],
+  ]) {
+    db.prepare("INSERT INTO favorites (user_id, postid, created_at) VALUES (?, ?, ?)").run(uid, postid, createdAt);
+  }
+
+  const listAt = (query) => {
+    const { sql, args, limit } = listQuery(new URLSearchParams(query), now);
+    return db
+      .prepare(sql)
+      .all(bindings(args))
+      .slice(0, limit)
+      .map((row) => ({ ...JSON.parse(row.payload), cursor: row.cursor }));
+  };
+
+  assert.deepEqual(
+    listAt("sort=favorites").map((i) => i.postid),
+    ["2", "1", "4", "3"],
+  );
+  // 30d: postid 1 has 2, postid 4 has 1, postid 2 & 3 have 0 (tie-broken by newest id: 3 before 2)
+  assert.deepEqual(
+    listAt("sort=favorites_30d").map((i) => i.postid),
+    ["1", "4", "3", "2"],
+  );
+  // 7d: postid 1 has 1, postid 4 has 1 (tie-broken by newest id: 4 before 1), postid 3 & 2 have 0
+  assert.deepEqual(
+    listAt("sort=favorites_7d").map((i) => i.postid),
+    ["4", "1", "3", "2"],
+  );
+
+  const page1 = listAt("sort=favorites&limit=2");
+  assert.deepEqual(
+    page1.map((i) => i.postid),
+    ["2", "1"],
+  );
+  const page2 = listAt("sort=favorites&limit=2&cursor=" + encodeURIComponent(page1[1].cursor));
+  assert.deepEqual(
+    page2.map((i) => i.postid),
+    ["4", "3"],
+  );
+  assert.deepEqual(
+    listAt("sort=favorites&tool=godot&tool=blender").map((i) => i.postid),
+    ["2", "1", "4", "3"],
+  );
+  assert.throws(() => listQuery(new URLSearchParams("sort=favorites&cursor=12345")), Invalid);
+  assert.throws(() => listQuery(new URLSearchParams("cursor=1:12345")), Invalid);
+
+  // Search clicks endpoint & sort=searches
+  const DB = {
+    prepare: (sql) => ({
+      bind: (...args) => ({
+        run: () => db.prepare(sql).run(...args),
+        all: () => ({ results: db.prepare(sql).all(...args) }),
+      }),
+    }),
+  };
+  const click = (postid, method = "POST") =>
+    worker.fetch(new Request(`https://example.org/ideas/${postid}/search-click`, { method }), { DB }, {});
+  assert.equal((await click("3", "GET")).status, 405);
+  assert.equal((await click("3")).status, 204);
+  assert.equal((await click("3")).status, 204);
+  assert.equal((await click("1")).status, 204);
+  assert.equal((await click("999999")).status, 204);
+  assert.equal(db.prepare("SELECT count FROM search_clicks WHERE postid='999999'").get(), undefined);
+  assert.deepEqual(
+    list("sort=searches").map((i) => i.postid),
+    ["3", "1", "4", "2"],
+  );
+});

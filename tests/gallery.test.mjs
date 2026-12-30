@@ -37,12 +37,14 @@ test("refresh reports catalog growth even when the visible 20 games do not chang
 
 test("game links preserve decimal IDs without changing the gallery filters", () => {
   for (const game of ["1", "2136990964694782423", "000123456789012345678901234567"]) {
-    const filters = { q: "双人 + 合作", game_type: ["策略", "动作"], tool: ["blender", "godot"], playable: 1, sort: "oldest" };
-    assert.equal(gameLink(game), "/?game=" + game);
-    const search = stringifySearch({ ...filters, game });
-    assert.equal(new URLSearchParams(search).get("game"), game);
-    assert.deepEqual(validateSearch(parseSearch(search)), { ...filters, game });
-    assert.deepEqual(validateSearch(parseSearch(stringifySearch(filters))), filters);
+    for (const sort of ["oldest", "favorites", "favorites_7d", "favorites_30d", "searches"]) {
+      const filters = { q: "双人 + 合作", game_type: ["策略", "动作"], tool: ["blender", "godot"], playable: 1, sort };
+      assert.equal(gameLink(game), "/?game=" + game);
+      const search = stringifySearch({ ...filters, game });
+      assert.equal(new URLSearchParams(search).get("game"), game);
+      assert.deepEqual(validateSearch(parseSearch(search)), { ...filters, game });
+      assert.deepEqual(validateSearch(parseSearch(stringifySearch(filters))), filters);
+    }
   }
 });
 

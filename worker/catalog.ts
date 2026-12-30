@@ -214,11 +214,12 @@ function numberParam(value: string | null, fallback: number, min: number, max: n
   return +value;
 }
 
-export function listQuery(params: URLSearchParams) {
+export function listQuery(params: URLSearchParams, now = Date.now()) {
   const limit = numberParam(params.get("limit"), 50, 1, 100);
   const offset = numberParam(params.get("offset"), 0, 0, 100000);
   const after = params.get("cursor");
-  const asc = params.get("sort") === "oldest";
+  const sort = params.get("sort");
+  const asc = sort === "oldest";
   const dir = asc ? "ASC" : "DESC";
   const args: (string | number)[] = [];
   const where: string[] = [];
@@ -259,6 +260,35 @@ export function listQuery(params: URLSearchParams) {
       where.push(`EXISTS (SELECT 1 FROM tags f WHERE f.kind=${kindParam}
         AND f.value IN (${values.map(bind).join(",")}) AND f.idea_id=i.id)`);
     }
+  }
+  const metricExpr =
+    sort === "favorites"
+      ? "(SELECT count(*) FROM favorites f WHERE f.postid = i.postid)"
+      : sort === "favorites_7d"
+        ? `(SELECT count(*) FROM favorites f WHERE f.postid = i.postid AND f.created_at >= ${bind(now - 7 * 86_400_000)})`
+        : sort === "favorites_30d"
+          ? `(SELECT count(*) FROM favorites f WHERE f.postid = i.postid AND f.created_at >= ${bind(now - 30 * 86_400_000)})`
+          : sort === "searches"
+            ? "coalesce((SELECT count FROM search_clicks sc WHERE sc.postid = i.postid), 0)"
+            : null;
+  if (metricExpr) {
+    let afterClause = "";
+    if (after) {
+      const match = /^(\d{1,10}):(\d{1,19})$/.exec(after);
+      if (!match || offset) throw new Invalid("Invalid cursor");
+      const countParam = bind(match[1]);
+      const idParam = bind(match[2]);
+      afterClause = `WHERE (metric_count < CAST(${countParam} AS INTEGER) OR (metric_count = CAST(${countParam} AS INTEGER) AND sort_id < CAST(${idParam} AS INTEGER)))`;
+    }
+    const parts = (branches.length ? branches : [""]).map((predicate) => {
+      const clauses = [...where, predicate].filter(Boolean);
+      return `SELECT i.payload, i.id AS sort_id, ${metricExpr} AS metric_count
+        FROM ${from} ${clauses.length ? "WHERE " + clauses.join(" AND ") : ""}`;
+    });
+    const sql = `SELECT payload, CAST(metric_count AS TEXT) || ':' || CAST(sort_id AS TEXT) AS cursor FROM (
+      ${parts.join(" UNION ")}
+    ) ${afterClause} ORDER BY metric_count DESC, sort_id DESC LIMIT ${bind(limit + 1)} OFFSET ${bind(offset)}`;
+    return { sql, args, limit, offset };
   }
   if (after) {
     if (!/^\d{1,19}$/.test(after) || offset) throw new Invalid("Invalid cursor");

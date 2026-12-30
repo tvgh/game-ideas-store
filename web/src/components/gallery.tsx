@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
@@ -6,11 +6,12 @@ import {
   ArrowDown,
   ArrowDownWideNarrow,
   ArrowUp,
-  ArrowUpNarrowWide,
+  Check,
   Dices,
   RefreshCw,
   Search,
   Sparkles,
+  Star,
   TrendingUp,
   X,
 } from "lucide-react";
@@ -18,6 +19,7 @@ import { fetchPage, fetchTotal, refreshNotice, type Filters } from "../lib/filte
 import { adjustBlur, DEFAULT_BLUR } from "../lib/header-cover";
 import type { Idea } from "../lib/ideas";
 import { fetchTrends, type TrendDays, type TrendKind } from "../lib/trends";
+import { recordSearchClick } from "../lib/game-link";
 import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
@@ -25,9 +27,17 @@ import { SubmitIdeaDialog } from "./submit-idea";
 import { TrendsView } from "./trends";
 import { Account, ConsoleButton } from "../auth/account";
 import { sameOrigin, useAuth } from "../auth/useAuth";
-import { useFavorites, FavoriteButton } from "../auth/favorites";
+import { useFavorites } from "../auth/favorites";
 import { MyPage } from "../auth/my-page";
 import type { readAuthResult } from "../auth/api";
+
+const SORT_OPTIONS = [
+  { value: undefined, label: "最新在前", Icon: ArrowDownWideNarrow },
+  { value: "searches", label: "搜索最多", Icon: Search },
+  { value: "favorites_7d", label: "7 天收藏最多", Icon: Star },
+  { value: "favorites_30d", label: "1 个月收藏最多", Icon: Star },
+  { value: "favorites", label: "全部收藏最多", Icon: Star },
+] as const;
 
 const ConsolePage = lazy(() =>
   import("../admin/console-page").then((mod) => ({ default: mod.ConsolePage })),
@@ -71,6 +81,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   const [blur, setBlur] = useState(DEFAULT_BLUR);
   const stepBlur = (direction: -1 | 1) => setBlur((value) => adjustBlur(value, direction));
   const loadMore = useRef<HTMLDivElement>(null);
+  const recordedSearchClicks = useRef<Set<string>>(new Set());
   useLayoutEffect(() => {
     setQuery(filters.q ?? "");
   }, [filters.q]);
@@ -153,7 +164,10 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
     return () => observer.disconnect();
   }, [isTrends, isSubpage, hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
   const filterProps = { filters, facets: first?.facets, update };
-  const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
+  const sortMenuId = useId() + "sort";
+  const sortMenuRef = useRef<HTMLDivElement>(null);
+  const currentSort = SORT_OPTIONS.find((opt) => opt.value === filters.sort) ?? SORT_OPTIONS[0];
+  const SortIcon = currentSort.Icon;
   const showAll = !filters.q && !hasFilters(filters);
   const heading = showAll ? "全部游戏" : filters.q ? "搜索结果" : "筛选结果";
   const resultCount = catalog.isPlaceholderData
@@ -174,6 +188,13 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   }
 
   function showIdea(idea: Idea) {
+    if (filters.q && !isTrends && !isSubpage) {
+      const key = `${filters.q}:${idea.postid}`;
+      if (!recordedSearchClicks.current.has(key)) {
+        recordedSearchClicks.current.add(key);
+        recordSearchClick(idea.postid);
+      }
+    }
     queryClient.setQueryData(["idea", idea.postid], idea);
     showIdeaById(idea.postid);
   }
@@ -435,15 +456,46 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                   >
                     <TrendingUp size={16} aria-hidden="true" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => update({ ...filters, sort: filters.sort ? undefined : "oldest" })}
-                    className="key key-square"
-                    aria-label={filters.sort ? "最早在前" : "最新在前"}
-                    title={filters.sort ? "最早在前" : "最新在前"}
-                  >
-                    <SortIcon size={16} aria-hidden="true" />
-                  </button>
+                  <div className="sort-group">
+                    <button
+                      type="button"
+                      popoverTarget={sortMenuId}
+                      className="key key-square"
+                      data-active={Boolean(filters.sort)}
+                      aria-label={`排序：${currentSort.label}`}
+                      title={`排序：${currentSort.label}`}
+                    >
+                      <SortIcon size={16} aria-hidden="true" />
+                    </button>
+                    <div
+                      ref={sortMenuRef}
+                      id={sortMenuId}
+                      popover="auto"
+                      role="group"
+                      aria-label="排序方式"
+                      className="action-menu"
+                    >
+                      {SORT_OPTIONS.map(({ value, label, Icon }) => {
+                        const active = filters.sort === value;
+                        return (
+                          <button
+                            key={label}
+                            type="button"
+                            className="action-menu-item w-full text-left whitespace-nowrap"
+                            aria-pressed={active}
+                            onClick={() => {
+                              sortMenuRef.current?.hidePopover();
+                              if (!active) update({ ...filters, sort: value });
+                            }}
+                          >
+                            <Icon size={16} aria-hidden="true" />
+                            <span>{label}</span>
+                            {active && <Check size={15} className="ml-auto shrink-0" aria-hidden="true" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
               <FilterBar {...filterProps} />
@@ -551,17 +603,6 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                 postid={game}
                 initialIdea={filtered.find((i) => i.postid === game)}
                 onSelectIdea={selectRelatedIdea}
-                actions={
-                  <>
-                    <FavoriteButton favorites={favorites} id={game} />
-                    {!isSubpage && (
-                      <>
-                        <ConsoleButton auth={auth} />
-                        <Account auth={auth} />
-                      </>
-                    )}
-                  </>
-                }
               />
             )}
           </Dialog.Content>

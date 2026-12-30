@@ -7,11 +7,12 @@ export const groups = [
   ["platform", "平台"],
 ] as const;
 export type Group = (typeof groups)[number][0];
+export type Sort = "oldest" | "favorites" | "favorites_7d" | "favorites_30d" | "searches";
 export type Filters = Partial<Record<Group, string[]>> & {
   q?: string;
   playable?: number;
   repo?: number;
-  sort?: "oldest";
+  sort?: Sort;
 };
 export function parseFilters(source: Record<string, unknown>): Filters {
   const filters: Filters = {};
@@ -25,7 +26,15 @@ export function parseFilters(source: Record<string, unknown>): Filters {
   if (typeof source.q === "string" || typeof source.q === "number") filters.q = String(source.q).slice(0, 80);
   if (source.playable === 1) filters.playable = 1;
   if (source.repo === 1) filters.repo = 1;
-  if (source.sort === "oldest") filters.sort = "oldest";
+  if (
+    source.sort === "oldest" ||
+    source.sort === "favorites" ||
+    source.sort === "favorites_7d" ||
+    source.sort === "favorites_30d" ||
+    source.sort === "searches"
+  ) {
+    filters.sort = source.sort;
+  }
   return filters;
 }
 

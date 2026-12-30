@@ -95,6 +95,17 @@ async function read(url: URL, db: D1Database) {
   });
 }
 
+async function recordSearchClick(postid: string, db: D1Database) {
+  await db
+    .prepare(
+      `INSERT INTO search_clicks (postid, count, updated_at)
+       SELECT postid, 1, ? FROM ideas WHERE postid = ?
+       ON CONFLICT(postid) DO UPDATE SET count = count + 1, updated_at = excluded.updated_at`,
+    )
+    .bind(Date.now(), postid)
+    .run();
+}
+
 export default {
   async scheduled(_event: ScheduledController, env: Env) {
     await cleanupAuth(env.DB);
@@ -105,6 +116,15 @@ export default {
       if (url.pathname.startsWith("/api/")) return auth(request, url, env);
       if (url.pathname === "/save") {
         return request.method === "POST" ? await save(request, env) : json({ detail: "POST required" }, 405);
+      }
+      const searchClick = /^\/ideas\/(\d{1,30})\/search-click$/.exec(url.pathname);
+      if (searchClick) {
+        if (request.method !== "POST") return json({ detail: "POST required" }, 405);
+        await recordSearchClick(searchClick[1], env.DB);
+        return new Response(null, {
+          status: 204,
+          headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+        });
       }
       if (request.method !== "GET") return json({ detail: "GET required" }, 405);
       const isTrends = url.pathname === "/ideas/trends";

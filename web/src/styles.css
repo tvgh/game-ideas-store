@@ -141,6 +141,10 @@
     background: var(--color-inset);
   }
 
+  .action-menu-item[aria-pressed="true"] {
+    background: var(--color-accent);
+  }
+
   @supports (top: anchor(bottom)) {
     .action-menu {
       position-anchor: auto;
@@ -197,7 +201,9 @@
   }
 
   .filter-group .key[data-active="true"],
-  .filter-group:has(:popover-open) .key {
+  .filter-group:has(:popover-open) .key,
+  .sort-group .key[data-active="true"],
+  .sort-group:has(:popover-open) .key {
     background: var(--color-accent);
   }
 

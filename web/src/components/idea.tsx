@@ -235,12 +235,10 @@ function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] })
 export function IdeaDetail({
   postid,
   initialIdea,
-  actions,
   onSelectIdea,
 }: {
   postid: string;
   initialIdea?: Idea;
-  actions?: React.ReactNode;
   onSelectIdea?: (idea: Idea) => void;
 }) {
   const { data: idea, isPending, isError, refetch } = useQuery({
@@ -304,7 +302,6 @@ export function IdeaDetail({
         <div className="flex flex-wrap gap-2.5">
           {idea.play_url && <PlayLink href={idea.play_url} />}
           <CopyLink postid={idea.postid} extras={extras} />
-          {actions}
         </div>
         {idea.highlight && <p className="leading-relaxed">{idea.highlight}</p>}
         {idea.llm && <p className="text-sm text-muted">{idea.llm}</p>}
