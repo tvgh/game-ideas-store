@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
@@ -23,11 +23,15 @@ import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
 import { SubmitIdeaDialog } from "./submit-idea";
 import { TrendsView } from "./trends";
-import { Account } from "../auth/account";
+import { Account, ConsoleButton } from "../auth/account";
 import { sameOrigin, useAuth } from "../auth/useAuth";
 import { useFavorites, FavoriteButton } from "../auth/favorites";
 import { MyPage } from "../auth/my-page";
 import type { readAuthResult } from "../auth/api";
+
+const ConsolePage = lazy(() =>
+  import("../admin/console-page").then((mod) => ({ default: mod.ConsolePage })),
+);
 
 export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuthResult> }) {
   useEffect(() => {
@@ -38,6 +42,8 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   const { game, view, days, ...filters } = useSearch({ from: "__root__" });
   const isTrends = view === "trends";
   const isMe = sameOrigin && view === "me";
+  const isConsole = sameOrigin && view === "console";
+  const isSubpage = isMe || isConsole;
   const trendDays: TrendDays = days ?? 7;
   const router = useRouter();
   const navigate = useNavigate();
@@ -69,7 +75,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
     setQuery(filters.q ?? "");
   }, [filters.q]);
   useEffect(() => {
-    if (game || isTrends || isMe || query.trim() === (filters.q ?? "")) return;
+    if (game || isTrends || isSubpage || query.trim() === (filters.q ?? "")) return;
     const timer = setTimeout(() => {
       void navigate({
         to: "/",
@@ -79,7 +85,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
       });
     }, 350);
     return () => clearTimeout(timer);
-  }, [game, isTrends, isMe, query, filters.q, navigate]);
+  }, [game, isTrends, isSubpage, query, filters.q, navigate]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 3000);
@@ -93,7 +99,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
     queryFn: ({ pageParam, signal }) => fetchPage(filters, pageParam, signal),
     getNextPageParam: (page) => page.next_cursor,
     refetchOnWindowFocus: false,
-    enabled: !isMe && (!isTrends || Boolean(game)),
+    enabled: !isSubpage && (!isTrends || Boolean(game)),
   });
   const freshTrends = useRef(false);
   const trends = useQuery({
@@ -123,10 +129,10 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   // Only a newer check can invalidate the list. Keep its pages and facets in sync.
   const { refetch, dataUpdatedAt } = catalog;
   useEffect(() => {
-    if (!isMe && checkedAt > dataUpdatedAt && first && total !== undefined && total !== first.total) {
+    if (!isSubpage && checkedAt > dataUpdatedAt && first && total !== undefined && total !== first.total) {
       void refetch({ cancelRefetch: false });
     }
-  }, [checkedAt, dataUpdatedAt, first, total, refetch, isMe]);
+  }, [checkedAt, dataUpdatedAt, first, total, refetch, isSubpage]);
 
   const filtered = catalog.data?.pages.flatMap((page) => page.ideas) ?? [];
   const autoPaged = !isTrends && (catalog.data?.pages.length ?? 0) > 1 && !catalog.isPlaceholderData;
@@ -136,7 +142,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   // Keep the sentinel in view after each page so short screens continue loading.
   useEffect(() => {
     const node = loadMore.current;
-    if (isTrends || isMe || !node || !hasNextPage || isFetching || isPlaceholderData || error) return;
+    if (isTrends || isSubpage || !node || !hasNextPage || isFetching || isPlaceholderData || error) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage();
@@ -145,7 +151,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [isTrends, isMe, hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
+  }, [isTrends, isSubpage, hasNextPage, isFetching, isPlaceholderData, error, fetchNextPage, filtered.length]);
   const filterProps = { filters, facets: first?.facets, update };
   const SortIcon = filters.sort ? ArrowUpNarrowWide : ArrowDownWideNarrow;
   const showAll = !filters.q && !hasFilters(filters);
@@ -156,16 +162,20 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
       ? (first?.total ?? 0).toLocaleString("zh-CN") + " 款"
       : "已显示 " + filtered.length + " 款";
 
-  function showIdea(idea: Idea) {
+  function showIdeaById(postid: string) {
     const trigger = document.activeElement;
     ideaTrigger.current = trigger instanceof HTMLElement ? trigger : null;
-    queryClient.setQueryData(["idea", idea.postid], idea);
     void navigate({
       to: "/",
-      search: { ...filters, view, days, game: idea.postid },
+      search: { ...filters, view, days, game: postid },
       state: { fromGallery: true, gameDepth: 1 },
       resetScroll: false,
     });
+  }
+
+  function showIdea(idea: Idea) {
+    queryClient.setQueryData(["idea", idea.postid], idea);
+    showIdeaById(idea.postid);
   }
 
   function selectRelatedIdea(idea: Idea) {
@@ -228,7 +238,17 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
     setNotice(refreshNotice(first?.total, result.data.pages[0].total));
   }
 
-  const content = isMe ? (
+  const content = isConsole ? (
+    <Suspense
+      fallback={
+        <p role="status" className="py-16 text-center font-bold">
+          正在加载后台控制台…
+        </p>
+      }
+    >
+      <ConsolePage auth={auth} onOpen={showIdea} onOpenPostId={showIdeaById} />
+    </Suspense>
+  ) : isMe ? (
     <MyPage auth={auth} favorites={favorites} onOpen={showIdea} />
   ) : (
     <>
@@ -262,7 +282,12 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                 <Dices size={21} />
               </button>
             )}
-            {!game && <Account auth={auth} />}
+            {!game && (
+              <>
+                <ConsoleButton auth={auth} />
+                <Account auth={auth} />
+              </>
+            )}
           </div>
         </nav>
 
@@ -341,7 +366,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
               搜索
             </button>
           </form>
-          {import.meta.env.MODE !== "mobile" && (
+          {import.meta.env.MODE !== "mobile" && !auth.loading && !auth.user && (
             <div className="mx-auto mt-5 flex w-fit flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-white/95 px-3 py-1.5 text-xs font-semibold">
               <span>发现、筛选和试玩用 AI 制作的游戏，无需登录。</span>
               <a className="underline underline-offset-2" href="/privacy">隐私政策</a>
@@ -529,7 +554,12 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                 actions={
                   <>
                     <FavoriteButton favorites={favorites} id={game} />
-                    {!isMe && <Account auth={auth} />}
+                    {!isSubpage && (
+                      <>
+                        <ConsoleButton auth={auth} />
+                        <Account auth={auth} />
+                      </>
+                    )}
                   </>
                 }
               />

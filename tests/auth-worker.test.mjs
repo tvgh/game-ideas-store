@@ -51,7 +51,7 @@ test("workerd exchanges the code, fetches JWKS and persists a D1 session without
   });
   t.after(() => runtime.dispose());
   const db = await runtime.getD1Database("DB");
-  const schema = ["0004_auth", "0005_favorites", "0006_session_avatar"]
+  const schema = ["0004_auth", "0005_favorites", "0006_session_avatar", "0007_user_roles"]
     .map(name => readFileSync(`migrations/${name}.sql`, "utf8")).join("\n");
   await db.exec(schema.replace(/--.*/g, "").replace(/\s+/g, " ").replaceAll(";", ";\n").trim());
   async function login() {
@@ -70,6 +70,7 @@ test("workerd exchanges the code, fetches JWKS and persists a D1 session without
   const me = await runtime.dispatchFetch(origin + "/api/auth/me", { headers: { cookie } });
   const { user } = await me.json();
   assert.ok(user.id);
+  assert.equal(user.role, "free_user");
   assert.equal(user.avatar_url, picture);
   for (redirect of [tokenUrl, jwksUrl]) {
     calls.length = 0;

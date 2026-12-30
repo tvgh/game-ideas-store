@@ -33,6 +33,142 @@ export function tokenize(text: string) {
   return text.normalize("NFKC").replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, " $& ");
 }
 
+export type NormalizedIdea = {
+  payload: Record<string, unknown> & {
+    postid: string;
+    title: string;
+    game_type: string;
+    posted_at: string;
+    who: string;
+    llm: string;
+    highlight: string;
+    hype_note: string | null;
+    models: string[];
+    tools: string[];
+    platform: string;
+    source_lang: string;
+    evidence: string;
+    media_url: string | null;
+    post_url: string | null;
+    repo_url: string | null;
+    play_url: string | null;
+    _window: string | null;
+    _generated_at: string | null;
+  };
+  tags: { kind: string; value: string; label: string }[];
+  stamp: number;
+  search: string;
+};
+
+function buildIdeaProjection(payload: NormalizedIdea["payload"], stamp: number): NormalizedIdea {
+  const groups = {
+    game_type: payload.game_type ? [payload.game_type] : [],
+    model: payload.models.map(canonModel),
+    tool: payload.tools,
+    platform: [payload.platform],
+    lang: [payload.source_lang],
+    has: [payload.play_url ? "play" : "", payload.repo_url ? "repo" : ""].filter(Boolean),
+  };
+  const tags = Object.entries(groups).flatMap(([kind, items]) =>
+    Array.from(new Map(items.map((label) => [label.toLowerCase(), label])), ([value, label]) => ({
+      kind,
+      value,
+      label,
+    })),
+  );
+  const search = tokenize(
+    [
+      payload.title,
+      payload.who,
+      payload.highlight,
+      payload.llm,
+      payload.hype_note,
+      ...payload.models,
+      ...payload.tools,
+    ].join(" "),
+  );
+  return { payload, tags, stamp, search };
+}
+
+export function normalizeIdea(
+  raw: unknown,
+  defaults: { window?: string | null; generated?: string | null } = {},
+): NormalizedIdea {
+  if (!record(raw) || typeof raw.postid !== "string" || !/^\d{1,30}$/.test(raw.postid)) {
+    throw new Invalid("Expected a decimal postid");
+  }
+  const title = string(raw.title, "title", 512);
+  const posted_at = string(raw.posted_at, "posted_at", 64);
+  const stamp = Date.parse(posted_at);
+  if (!title || !Number.isFinite(stamp) || stamp < 0 || stamp > 9000000000000)
+    throw new Invalid("Missing title or invalid posted_at");
+  const payload: NormalizedIdea["payload"] = {
+    ...raw,
+    postid: raw.postid,
+    title,
+    game_type: string(raw.game_type, "game_type", 80),
+    posted_at,
+    who: string(raw.who, "who", 200),
+    llm: string(raw.llm, "llm"),
+    highlight: string(raw.highlight, "highlight"),
+    hype_note: string(raw.hype_note, "hype_note") || null,
+    models: labels(raw.models),
+    tools: labels(raw.tools),
+    platform: string(raw.platform, "platform", 80) || "unspecified",
+    source_lang: string(raw.source_lang, "source_lang", 80) || "unspecified",
+    evidence: string(raw.evidence, "evidence", 80),
+    media_url: link(raw.media_url),
+    post_url: link(raw.post_url),
+    repo_url: link(raw.repo_url),
+    play_url: link(raw.play_url),
+    _window: defaults.window ?? (string(raw._window, "_window", 200) || null),
+    _generated_at: string(raw._generated_at, "_generated_at", 64) || (defaults.generated ?? null),
+  };
+  return buildIdeaProjection(payload, stamp);
+}
+
+export function projectStoredPayload(payloadText: string, fallbackStamp: number): NormalizedIdea {
+  const parsed = JSON.parse(payloadText, (key, value, context?: { source?: string }) => {
+    if (key === "postid" && typeof value === "number") {
+      return context?.source ?? (Number.isSafeInteger(value) ? String(value) : null);
+    }
+    return value;
+  }) as Record<string, unknown>;
+  const safeStr = (val: unknown) => (typeof val === "string" ? val.trim() : "");
+  const safeArr = (val: unknown) =>
+    Array.isArray(val)
+      ? [...new Set(val.filter((x): x is string => typeof x === "string").map((x) => x.trim()).filter(Boolean))]
+      : [];
+  const posted_at = safeStr(parsed.posted_at);
+  const parsedStamp = Date.parse(posted_at);
+  const stamp = Number.isFinite(parsedStamp) ? parsedStamp : fallbackStamp;
+  return buildIdeaProjection(
+    {
+      ...parsed,
+      postid: safeStr(parsed.postid),
+      title: safeStr(parsed.title),
+      game_type: safeStr(parsed.game_type),
+      posted_at,
+      who: safeStr(parsed.who),
+      llm: safeStr(parsed.llm),
+      highlight: safeStr(parsed.highlight),
+      hype_note: safeStr(parsed.hype_note) || null,
+      models: safeArr(parsed.models),
+      tools: safeArr(parsed.tools),
+      platform: safeStr(parsed.platform) || "unspecified",
+      source_lang: safeStr(parsed.source_lang) || "unspecified",
+      evidence: safeStr(parsed.evidence),
+      media_url: safeStr(parsed.media_url) || null,
+      post_url: safeStr(parsed.post_url) || null,
+      repo_url: safeStr(parsed.repo_url) || null,
+      play_url: safeStr(parsed.play_url) || null,
+      _window: safeStr(parsed._window) || null,
+      _generated_at: safeStr(parsed._generated_at) || null,
+    },
+    stamp,
+  );
+}
+
 export function parseBatch(text: string) {
   let input: unknown;
   try {
@@ -52,65 +188,7 @@ export function parseBatch(text: string) {
   const generated = string(input.generated_at ?? input.last_generated_at, "generated_at", 64) || null;
   if (generated && !Number.isFinite(Date.parse(generated))) throw new Invalid("Invalid generated_at");
   const window = string(input.window, "window", 200) || null;
-  const rows = input.ideas.map((raw: unknown) => {
-    if (!record(raw) || typeof raw.postid !== "string" || !/^\d{1,30}$/.test(raw.postid)) {
-      throw new Invalid("Expected a decimal postid");
-    }
-    const title = string(raw.title, "title", 512);
-    const posted_at = string(raw.posted_at, "posted_at", 64);
-    const stamp = Date.parse(posted_at);
-    if (!title || !Number.isFinite(stamp) || stamp < 0 || stamp > 9000000000000)
-      throw new Invalid("Missing title or invalid posted_at");
-    const payload = {
-      ...raw,
-      postid: raw.postid,
-      title,
-      game_type: string(raw.game_type, "game_type", 80),
-      posted_at,
-      who: string(raw.who, "who", 200),
-      llm: string(raw.llm, "llm"),
-      highlight: string(raw.highlight, "highlight"),
-      hype_note: string(raw.hype_note, "hype_note") || null,
-      models: labels(raw.models),
-      tools: labels(raw.tools),
-      platform: string(raw.platform, "platform", 80) || "unspecified",
-      source_lang: string(raw.source_lang, "source_lang", 80) || "unspecified",
-      evidence: string(raw.evidence, "evidence", 80),
-      media_url: link(raw.media_url),
-      post_url: link(raw.post_url),
-      repo_url: link(raw.repo_url),
-      play_url: link(raw.play_url),
-      _window: window ?? (string(raw._window, "_window", 200) || null),
-      _generated_at: string(raw._generated_at, "_generated_at", 64) || generated,
-    };
-    const groups = {
-      game_type: payload.game_type ? [payload.game_type] : [],
-      model: payload.models.map(canonModel),
-      tool: payload.tools,
-      platform: [payload.platform],
-      lang: [payload.source_lang],
-      has: [payload.play_url ? "play" : "", payload.repo_url ? "repo" : ""].filter(Boolean),
-    };
-    const tags = Object.entries(groups).flatMap(([kind, items]) =>
-      Array.from(new Map(items.map((label) => [label.toLowerCase(), label])), ([value, label]) => ({
-        kind,
-        value,
-        label,
-      })),
-    );
-    const search = tokenize(
-      [
-        title,
-        payload.who,
-        payload.highlight,
-        payload.llm,
-        payload.hype_note,
-        ...payload.models,
-        ...payload.tools,
-      ].join(" "),
-    );
-    return { payload, tags, stamp, search };
-  });
+  const rows = input.ideas.map((raw: unknown) => normalizeIdea(raw, { window, generated }));
   return { rows, generated };
 }
 

@@ -47,7 +47,7 @@ npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
 
 只有新增迁移时才执行。先检查 [migrations](migrations) 中的待执行 SQL，在本地运行 `npm run db:local` 验证，确认备份可用、迁移兼容当前线上代码。用已有的 `cf` CLI 核对账号和 [生产数据库绑定](cloudflare.config.ts)，在依赖新结构的提交进入 `main` 前应用迁移。
 
-Google 登录与收藏发布前，用 `cf d1 migrations list 15155a61-c838-4796-b0a3-dee4bca7b798` 复查待执行文件。若仍有 `0003_trends.sql`，先确认趋势回填和触发器也在发布范围内。迁移命令会应用全部待执行文件。`0004_auth.sql` 只新增用户、身份关联、会话、授权流程及相应索引，兼容旧目录。当前 Worker 还需要 `0005_favorites.sql`，它新增收藏表、可空昵称和临时待收藏游戏编号。还需应用 `0006_session_avatar.sql`，为会话新增可空的头像地址，旧会话继续有效。确认清单止于该文件。按[首次上线说明](DEPLOY.md#google-登录首次上线)核对生产密钥、域名和目标 Worker。确认后执行以下命令并重新检查待执行清单。
+Google 登录与收藏发布前，用 `cf d1 migrations list 15155a61-c838-4796-b0a3-dee4bca7b798` 复查待执行文件。若仍有 `0003_trends.sql`，先确认趋势回填和触发器也在发布范围内。迁移命令会应用全部待执行文件。`0004_auth.sql` 只新增用户、身份关联、会话、授权流程及相应索引，兼容旧目录。当前 Worker 还需要 `0005_favorites.sql`，它新增收藏表、可空昵称和临时待收藏游戏编号。还需应用 `0006_session_avatar.sql`，为会话新增可空的头像地址，旧会话继续有效。`0007_user_roles.sql` 为用户新增 `role` 字段（默认 `free_user`，可选 `paid_user`、`admin`）及角色时间索引；预设管理员邮箱或用户 ID 通过根目录 [roles.json](roles.json) 配置。确认清单止于该文件。按[首次上线说明](DEPLOY.md#google-登录首次上线)核对生产密钥、域名和目标 Worker。确认后执行以下命令并重新检查待执行清单。
 
 ```sh
 cf auth whoami

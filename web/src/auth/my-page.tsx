@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight, LogOut, Settings, Star } from "lucide-react";
 import { IdeaCard } from "../components/idea";
 import type { Idea } from "../lib/ideas";
-import { Account, type Auth } from "./account";
+import { Account, ConsoleButton, RoleBadge, type Auth } from "./account";
 import { AccountChanged, favoriteGames, saveName } from "./api";
 import type { Favorites } from "./favorites";
 
@@ -22,7 +22,10 @@ function SettingsPanel({ auth }: { auth: Auth }) {
   return (
     <section className="game-card mx-auto max-w-xl gap-6" aria-label="用户设置">
       <div>
-        <h2 className="text-xl font-black">Google 账号</h2>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2 className="text-xl font-black">Google 账号</h2>
+          <RoleBadge role={user.role} />
+        </div>
         <p className="mt-2 wrap-anywhere text-muted">{user.email || "已登录"}</p>
       </div>
       <form className="space-y-3 border-y-2 py-6" onSubmit={event => {
@@ -130,11 +133,14 @@ export function MyPage(props: Props) {
     <>
       <header className="border-b-4 bg-coral">
         <div className="mx-auto max-w-[1248px] px-4 py-4 md:px-6">
-          <nav className="flex items-center justify-between" aria-label="个人导航">
+          <nav className="flex items-center justify-between gap-2" aria-label="个人导航">
             <Link to="/" search={({ view, game, days, ...filters }) => filters} className="key">
               <ArrowLeft size={18} />返回游戏目录
             </Link>
-            <Account auth={auth} />
+            <div className="flex items-center gap-2">
+              <ConsoleButton auth={auth} />
+              <Account auth={auth} />
+            </div>
           </nav>
           <div className="flex flex-wrap items-end justify-between gap-5 pt-6 pb-3 md:pt-10 md:pb-5">
             <h1 className="flex items-center gap-3 text-4xl font-black md:text-5xl">

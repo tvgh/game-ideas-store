@@ -70,6 +70,7 @@ test("session requests use only same-origin cookies, distinguish outages and sup
   }
 });
 
-test("my page and its detail survive refresh without trend-only options", () => {
+test("my page, console page and their details survive refresh without trend-only options", () => {
   assert.deepEqual(validateSearch(parseSearch("?view=me&game=123&days=30")), { view:"me", game:"123" });
+  assert.deepEqual(validateSearch(parseSearch("?view=console&game=123&days=30")), { view:"console", game:"123" });
 });

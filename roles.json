@@ -1,0 +1,9 @@
+{
+  "default_role": "free_user",
+  "admins": {
+    "emails": [
+      "tianken12345@gmail.com"
+    ],
+    "user_ids": []
+  }
+}

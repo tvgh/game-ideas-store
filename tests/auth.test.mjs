@@ -25,6 +25,7 @@ function setup(t) {
   db.exec("CREATE TABLE ideas (postid TEXT PRIMARY KEY, payload TEXT NOT NULL)");
   db.exec(readFileSync("migrations/0005_favorites.sql", "utf8"));
   db.exec(readFileSync("migrations/0006_session_avatar.sql", "utf8"));
+  db.exec(readFileSync("migrations/0007_user_roles.sql", "utf8"));
   const DB = {
     prepare(sql) {
       const stmt = db.prepare(sql);
@@ -282,12 +283,13 @@ test("concurrent sign-ins share only the same subject, not a verified email", as
   const first = await profile(a);
   assert.deepEqual(await profile(b), first);
   assert.equal(first.email, "user@example.org");
+  assert.equal(first.role, "free_user");
   google.claims = { sub: "456" };
   assert.notEqual((await profile(await login())).id, first.id);
   google.claims = { email_verified: "true" };
-  assert.deepEqual(await profile(await login()), { id: first.id, email: null });
+  assert.deepEqual(await profile(await login()), { id: first.id, email: null, role: "free_user" });
   google.claims = { email: "new@example.org", iss: "accounts.google.com" };
-  assert.deepEqual(await profile(await login()), { id: first.id, email: "new@example.org" });
+  assert.deepEqual(await profile(await login()), { id: first.id, email: "new@example.org", role: "free_user" });
 });
 
 test("Google pictures are optional, limited to Google image hosts and scoped to the login session", async t => {
@@ -297,12 +299,12 @@ test("Google pictures are optional, limited to Google image hosts and scoped to 
   google.claims = { picture, name: "Google name" };
   const first = await login();
   const { id } = await profile(first);
-  assert.deepEqual(await profile(first), { id, email: "user@example.org", avatar_url: picture });
+  assert.deepEqual(await profile(first), { id, email: "user@example.org", role: "free_user", avatar_url: picture });
   for (const invalid of [undefined, null, {}, "invalid", "http://lh3.googleusercontent.com/a",
     "https://lh3.googleusercontent.com.example.org/a", "https://user@lh3.googleusercontent.com/a",
     "https://lh3.googleusercontent.com@evil.example/a", picture.repeat(100)]) {
     google.claims = { picture: invalid };
-    assert.deepEqual(await profile(await login()), { id, email: "user@example.org" });
+    assert.deepEqual(await profile(await login()), { id, email: "user@example.org", role: "free_user" });
   }
   const updated = "https://lh3.googleusercontent.com/a-/new=s96-c";
   google.claims = { picture: updated };

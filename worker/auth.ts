@@ -1,9 +1,11 @@
 import { base64url } from "jose";
+import { handleAdmin, isAdminRoute } from "./admin.ts";
 import { addFavorite, personal } from "./favorites.ts";
+import { defaultRegisterRole, isConfiguredAdmin, resolveUserRole, type RoleEnv } from "./roles.ts";
 import { parseSearch, stringifySearch, validateSearch } from "../web/src/lib/catalog-search.ts";
 import { authorizationUrl, exchangeCode, type GoogleConfig, type GoogleFlow } from "./google.ts";
 
-export type AuthEnv = GoogleConfig & {
+export type AuthEnv = GoogleConfig & RoleEnv & {
   DB: D1Database;
   AUTH_ORIGIN: string;
   AUTH_PUBLIC_LIMITER: RateLimit;
@@ -68,17 +70,19 @@ async function start(env: AuthEnv, query: URLSearchParams, favorite?: string) {
     cookie(oauthCookie, state, flowSeconds), favorite ? 303 : 302);
 }
 
-async function identify(db: D1Database, sub: string, email: string | null) {
+async function identify(db: D1Database, sub: string, email: string | null, env: RoleEnv) {
   const lookup = () => db.prepare(
     "SELECT user_id FROM oauth_accounts WHERE provider='google' AND provider_user_id=?",
   ).bind(sub).first<{ user_id: string }>();
   let account = await lookup();
   if (!account) {
     const id = crypto.randomUUID();
+    const initialRole = isConfiguredAdmin(id, email, env) ? "admin" : defaultRegisterRole();
     const now = Date.now();
     try {
       await db.batch([
-        db.prepare("INSERT INTO users (id, email, created_at, updated_at) VALUES (?, ?, ?, ?)").bind(id, email, now, now),
+        db.prepare("INSERT INTO users (id, email, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(id, email, initialRole, now, now),
         db.prepare(
           "INSERT INTO oauth_accounts (provider, provider_user_id, user_id, created_at) VALUES ('google', ?, ?, ?)",
         ).bind(sub, id, now),
@@ -90,7 +94,13 @@ async function identify(db: D1Database, sub: string, email: string | null) {
       if (!account) throw err;
     }
   }
-  await db.prepare("UPDATE users SET email=?, updated_at=? WHERE id=?").bind(email, Date.now(), account.user_id).run();
+  if (isConfiguredAdmin(account.user_id, email, env)) {
+    await db.prepare("UPDATE users SET email=?, role='admin', updated_at=? WHERE id=?")
+      .bind(email, Date.now(), account.user_id).run();
+  } else {
+    await db.prepare("UPDATE users SET email=?, updated_at=? WHERE id=?")
+      .bind(email, Date.now(), account.user_id).run();
+  }
   return account.user_id;
 }
 
@@ -116,7 +126,7 @@ async function callback(request: Request, env: AuthEnv, query: URLSearchParams) 
   try {
     const { sub, email, avatar } = await exchangeCode(env, flow, codes[0]);
     stage = "session";
-    const user = await identify(env.DB, sub, email);
+    const user = await identify(env.DB, sub, email, env);
     const session = randomToken();
     const now = Date.now();
     const insert = env.DB.prepare(
@@ -142,19 +152,30 @@ async function session(request: Request, url: URL, env: AuthEnv) {
     return new Response(null, { status: 204, headers: { ...headers, "Set-Cookie": cookie(sessionCookie) } });
   }
   const row = value && await env.DB.prepare(
-    `SELECT users.id, users.email, users.display_name, sessions.avatar_url, sessions.expires_at
+    `SELECT users.id, users.email, users.display_name, users.role, sessions.avatar_url, sessions.expires_at
      FROM sessions JOIN users ON users.id=sessions.user_id
      WHERE sessions.id_hash=? AND sessions.expires_at>?`,
   ).bind(await hash(value), Date.now()).first<{
-    id: string; email: string | null; display_name: string | null; avatar_url: string | null; expires_at: number;
+    id: string; email: string | null; display_name: string | null; role: string; avatar_url: string | null; expires_at: number;
   }>();
+  const role = row ? resolveUserRole(row.role, row.id, row.email, env) : null;
+  if (isAdminRoute(url.pathname)) {
+    if (!row || !role) return failure(401, "Login required");
+    return handleAdmin(request, url, env.DB, env, { id: row.id, role });
+  }
   if (url.pathname !== mePath) {
     if (!row) return failure(401, "Login required");
     return personal(request, url, env.DB, row.id);
   }
-  return Response.json(row
+  return Response.json(row && role
     ? {
-      user: { id: row.id, email: row.email, name: row.display_name ?? undefined, avatar_url: row.avatar_url ?? undefined },
+      user: {
+        id: row.id,
+        email: row.email,
+        role,
+        name: row.display_name ?? undefined,
+        avatar_url: row.avatar_url ?? undefined,
+      },
       expires_at: row.expires_at,
     }
     : { user: null, expires_at: null }, { headers });
@@ -163,7 +184,7 @@ async function session(request: Request, url: URL, env: AuthEnv) {
 export async function auth(request: Request, url: URL, env: AuthEnv) {
   const path = url.pathname;
   const favorite = /^\/api\/me\/favorites\/(\d{1,30})\/login$/.exec(path)?.[1];
-  const privateRoute = /^\/api\/me\/(?:name|favorites(?:\/\d{1,30})?)$/.test(path);
+  const privateRoute = /^\/api\/me\/(?:name|favorites(?:\/\d{1,30})?)$/.test(path) || isAdminRoute(path);
   if (!privateRoute && !favorite && ![startPath, callbackPath, mePath, logoutPath].includes(path)) {
     return failure(404, "Not found");
   }

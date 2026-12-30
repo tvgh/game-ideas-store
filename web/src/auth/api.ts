@@ -30,12 +30,20 @@ export function readAuthResult(location: Location, history: History) {
   return hash;
 }
 
+export type UserRole = "free_user" | "paid_user" | "admin";
+
+export const ROLE_LABEL: Record<UserRole, string> = {
+  free_user: "free user",
+  paid_user: "paid user",
+  admin: "admin",
+};
+
 export type Session = {
-  user: { id: string; email: string | null; name?: string; avatar_url?: string };
+  user: { id: string; email: string | null; role: UserRole; name?: string; avatar_url?: string };
   expires_at: number;
 } | { user: null; expires_at: null };
 
-async function request(path: string, method: string, signal?: AbortSignal, user?: string, body?: string) {
+export async function apiRequest(path: string, method: string, signal?: AbortSignal, user?: string, body?: string) {
   const timeout = AbortSignal.timeout(10_000);
   const res = await fetch("/api/" + path, {
     method, credentials: "same-origin", cache: "no-store", redirect: "error",
@@ -44,35 +52,42 @@ async function request(path: string, method: string, signal?: AbortSignal, user?
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
   if (res.status === 401 || res.status === 409) throw new AccountChanged("登录状态已变化，请重试");
-  if (!res.ok) throw new Error("请求失败，请重试");
+  if (!res.ok) {
+    let detail = "";
+    if (res.headers.get("content-type")?.includes("application/json")) {
+      const payload = await res.json().catch(() => null);
+      if (typeof payload?.detail === "string") detail = payload.detail;
+    }
+    throw new Error(detail || "请求失败，请重试");
+  }
   return res;
 }
 
 export async function getSession(signal: AbortSignal): Promise<Session> {
-  const response = await request("auth/me", "GET", signal);
+  const response = await apiRequest("auth/me", "GET", signal);
   return response.json();
 }
 
 export async function logout() {
-  await request("auth/logout", "POST");
+  await apiRequest("auth/logout", "POST");
 }
 
 export class AccountChanged extends Error {}
 
 export async function favoriteIds(user: string, signal: AbortSignal): Promise<string[]> {
-  const res = await request("me/favorites", "GET", signal, user);
+  const res = await apiRequest("me/favorites", "GET", signal, user);
   return (await res.json()).ids;
 }
 
 export async function favoriteGames(user: string, offset: number, signal: AbortSignal): Promise<Idea[]> {
-  const res = await request("me/favorites?offset=" + offset, "GET", signal, user);
+  const res = await apiRequest("me/favorites?offset=" + offset, "GET", signal, user);
   return (await res.json()).ideas;
 }
 
 export async function setFavorite(user: string, id: string, save: boolean) {
-  await request("me/favorites/" + id, save ? "PUT" : "DELETE", undefined, user);
+  await apiRequest("me/favorites/" + id, save ? "PUT" : "DELETE", undefined, user);
 }
 
 export async function saveName(user: string, name: string) {
-  await request("me/name", "PUT", undefined, user, JSON.stringify({ name }));
+  await apiRequest("me/name", "PUT", undefined, user, JSON.stringify({ name }));
 }
