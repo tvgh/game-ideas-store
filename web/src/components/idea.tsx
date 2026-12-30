@@ -1,9 +1,9 @@
 import { useEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, CodeXml, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
-import { fetchIdea, gameLink } from "../lib/game-link";
+import { fetchIdea, fetchRelatedIdeas, gameLink } from "../lib/game-link";
 import { shareUrl } from "../platform/catalog";
 import {
   canonModel,
@@ -232,10 +232,16 @@ function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] })
   );
 }
 
-export function IdeaDetail({ postid, initialIdea, actions }: {
+export function IdeaDetail({
+  postid,
+  initialIdea,
+  actions,
+  onSelectIdea,
+}: {
   postid: string;
   initialIdea?: Idea;
-  actions: React.ReactNode;
+  actions?: React.ReactNode;
+  onSelectIdea?: (idea: Idea) => void;
 }) {
   const { data: idea, isPending, isError, refetch } = useQuery({
     queryKey: ["idea", postid],
@@ -311,8 +317,118 @@ export function IdeaDetail({ postid, initialIdea, actions }: {
             </div>
           ))}
         </dl>
+        <RelatedIdeas postid={idea.postid} onSelect={onSelectIdea} />
       </div>
     </>
+  );
+}
+
+function RelatedThumbnail({ idea }: { idea: Idea }) {
+  const [mirrorFailed, setMirrorFailed] = useState(false);
+  const [failed, setFailed] = useState(false);
+  if (hasOnlyPlayLink(idea)) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex aspect-video w-full items-center justify-center border-b-2 bg-paper"
+        style={{ backgroundImage: "radial-gradient(#0002 1px, transparent 1px)", backgroundSize: "10px 10px" }}
+      >
+        <Gamepad2 className="size-10 -rotate-12 fill-accent" strokeWidth={1.7} />
+      </div>
+    );
+  }
+  const url = idea.media_url;
+  const mirror = mediaLinks(url);
+  const video = Boolean(url && isVideoUrl(url));
+  const src = video ? mirror?.preview : mirrorFailed ? url : (mirror?.preview ?? url);
+  if (!src || failed) {
+    return (
+      <div aria-hidden="true" className="flex aspect-video w-full items-center justify-center border-b-2 bg-paper text-muted">
+        <ImageOff size={18} />
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      className="aspect-video w-full border-b-2 bg-paper object-cover"
+      onError={() => {
+        if (!video && mirror && !mirrorFailed) setMirrorFailed(true);
+        else setFailed(true);
+      }}
+    />
+  );
+}
+
+function RelatedIdeas({ postid, onSelect }: { postid: string; onSelect?: (idea: Idea) => void }) {
+  const queryClient = useQueryClient();
+  const { data: related, isPending } = useQuery({
+    queryKey: ["idea-related", postid],
+    queryFn: async ({ signal }) => {
+      const items = await fetchRelatedIdeas(postid, signal);
+      for (const item of items) {
+        queryClient.setQueryData(["idea", item.postid], item);
+      }
+      return items;
+    },
+    staleTime: 5 * 60_000,
+    refetchOnWindowFocus: false,
+  });
+
+  if (!isPending && (!related || related.length === 0)) return null;
+  const headingId = "related-games-" + postid;
+
+  return (
+    <section className="border-t-2 pt-4" aria-labelledby={headingId}>
+      <h3 id={headingId} className="mb-3 text-sm font-black tracking-wide">
+        相关游戏
+      </h3>
+      {isPending ? (
+        <div className="related-track" aria-hidden="true">
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className="related-card">
+              <div className="aspect-video w-full border-b-2 bg-paper" />
+              <div className="space-y-2 p-2.5">
+                <div className="h-4 w-4/5 bg-paper" />
+                <div className="h-3 w-1/2 bg-paper" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="related-track">
+          {related?.slice(0, 3).map((item) => {
+            const type = gameType(item);
+            const tag = item.tools[0] ?? (item.models[0] ? canonModel(item.models[0]) : "");
+            const meta = [type, tag, named(PLATFORM_LABEL, item.platform)].filter(Boolean).join(" · ");
+            return (
+              <article key={item.postid} className="related-card">
+                <RelatedThumbnail key={item.media_url} idea={item} />
+                <h4 className="px-2.5 pt-2.5 text-sm leading-snug font-extrabold">
+                  <a
+                    href={gameLink(item.postid)}
+                    className="related-card-link"
+                    onClick={(event) => {
+                      if (!onSelect || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
+                        return;
+                      }
+                      event.preventDefault();
+                      onSelect(item);
+                    }}
+                  >
+                    {item.title}
+                  </a>
+                </h4>
+                <p className="mt-auto truncate px-2.5 pt-1.5 pb-2.5 text-xs font-bold text-muted">{meta}</p>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import {
   ArrowDown,
@@ -41,6 +41,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   const trendDays: TrendDays = days ?? 7;
   const router = useRouter();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const update = (next: Filters, replace = false) => {
     void navigate({ to: "/", search: next, replace, resetScroll: false });
   };
@@ -53,6 +54,10 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   };
   const [query, setQuery] = useState(filters.q ?? "");
   const ideaTrigger = useRef<HTMLElement | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    if (game) modalRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [game]);
   const [notice, setNotice] = useState("");
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
   const [submitOpen, setSubmitOpen] = useState(false);
@@ -154,18 +159,39 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   function showIdea(idea: Idea) {
     const trigger = document.activeElement;
     ideaTrigger.current = trigger instanceof HTMLElement ? trigger : null;
+    queryClient.setQueryData(["idea", idea.postid], idea);
     void navigate({
       to: "/",
       search: { ...filters, view, days, game: idea.postid },
-      state: { fromGallery: true },
+      state: { fromGallery: true, gameDepth: 1 },
+      resetScroll: false,
+    });
+  }
+
+  function selectRelatedIdea(idea: Idea) {
+    if (idea.postid === game) return;
+    queryClient.setQueryData(["idea", idea.postid], idea);
+    const currentState = router.state.location.state;
+    const prevDepth = currentState.gameDepth ?? (currentState.fromGallery ? 1 : 0);
+    void navigate({
+      to: "/",
+      search: { ...filters, view, days, game: idea.postid },
+      state: {
+        fromGallery: Boolean(currentState.fromGallery),
+        gameDepth: prevDepth + 1,
+      },
       resetScroll: false,
     });
   }
 
   function closeIdea() {
-    // Only pop a history entry that we pushed ourselves. Shared links may be the first visit.
-    if (router.state.location.state.fromGallery) router.history.back();
-    else void navigate({ to: "/", search: { ...filters, view, days }, replace: true, resetScroll: false });
+    // Pop all pushed game entries at once when closing via X/Esc/backdrop, while browser Back steps one game at a time.
+    const currentState = router.state.location.state;
+    if (currentState.fromGallery) {
+      router.history.go(-(currentState.gameDepth ?? 1));
+    } else {
+      void navigate({ to: "/", search: { ...filters, view, days }, replace: true, resetScroll: false });
+    }
   }
 
   function selectTrendTag(kind: TrendKind, key: string) {
@@ -486,6 +512,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60" />
           <Dialog.Content
+            ref={modalRef}
             className="modal"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
@@ -498,6 +525,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                 key={game}
                 postid={game}
                 initialIdea={filtered.find((i) => i.postid === game)}
+                onSelectIdea={selectRelatedIdea}
                 actions={
                   <>
                     <FavoriteButton favorites={favorites} id={game} />

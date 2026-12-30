@@ -13,3 +13,11 @@ export async function fetchIdea(postid: string, signal: AbortSignal): Promise<Id
   if (!response.ok) throw new Error("游戏详情暂时无法加载");
   return response.json();
 }
+
+export async function fetchRelatedIdeas(postid: string, signal: AbortSignal): Promise<Idea[]> {
+  const response = await catalogFetch("/ideas/" + postid + "/related", signal);
+  if (response.status === 404) return [];
+  if (!response.ok) throw new Error("相关游戏暂时无法加载");
+  const data = (await response.json()) as { ideas?: Idea[] };
+  return Array.isArray(data.ideas) ? data.ideas : [];
+}

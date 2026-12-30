@@ -1,5 +1,6 @@
 import { auth, cleanupAuth, type AuthEnv } from "./auth.ts";
 import { insertSQL, Invalid, listQuery, parseBatch, statsSQL } from "./catalog.ts";
+import { queryRelated } from "./related.ts";
 import { queryTrends } from "./trends.ts";
 
 type Env = AuthEnv & { SAVE_API_KEY: string };
@@ -48,6 +49,11 @@ async function save(request: Request, env: Env) {
 async function read(url: URL, db: D1Database) {
   if (url.pathname === "/ideas/trends") {
     return json(await queryTrends(db, url.searchParams));
+  }
+  const related = /^\/ideas\/(\d{1,30})\/related$/.exec(url.pathname);
+  if (related) {
+    const data = await queryRelated(db, related[1], url.searchParams);
+    return data ? json(data) : json({ detail: "Not found" }, 404);
   }
   const detail = /^\/ideas\/(\d{1,30})$/.exec(url.pathname);
   if (detail) {
@@ -102,12 +108,13 @@ export default {
       }
       if (request.method !== "GET") return json({ detail: "GET required" }, 405);
       const isTrends = url.pathname === "/ideas/trends";
+      const isRelated = /^\/ideas\/\d{1,30}\/related$/.test(url.pathname);
       const cacheable =
-        (url.pathname === "/ideas" && !url.searchParams.has("cursor")) || isTrends;
+        (url.pathname === "/ideas" && !url.searchParams.has("cursor")) || isTrends || isRelated;
       if (!cacheable || url.searchParams.has("fresh")) {
         return await read(url, env.DB);
       }
-      // Cache public first pages for 1 min and trend rollups for 5 min. Manual refresh bypasses edge cache.
+      // Cache public first pages for 1 min and trend/related lookups for 5 min. Manual refresh bypasses edge cache.
       url.searchParams.sort();
       const key = new Request(url);
       const cache = caches.default;
@@ -115,7 +122,10 @@ export default {
       if (hit) return hit;
       const response = await read(url, env.DB);
       if (response.ok) {
-        response.headers.set("Cache-Control", `public, max-age=0, s-maxage=${isTrends ? 300 : 60}`);
+        response.headers.set(
+          "Cache-Control",
+          `public, max-age=0, s-maxage=${isTrends || isRelated ? 300 : 60}`,
+        );
         ctx.waitUntil(cache.put(key, response.clone()).catch(() => {}));
       }
       return response;

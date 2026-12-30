@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fetchPage, fetchTotal, refreshNotice } from "../web/src/lib/filters.ts";
-import { fetchIdea, gameLink, parseSearch, stringifySearch, validateSearch } from "../web/src/lib/game-link.ts";
+import { fetchIdea, fetchRelatedIdeas, gameLink, parseSearch, stringifySearch, validateSearch } from "../web/src/lib/game-link.ts";
 
 test("gallery checks live totals and bypasses stale first pages without losing filters", async (t) => {
   const signal = new AbortController().signal;
@@ -66,4 +66,25 @@ test("shared links request the exact game and distinguish missing records from o
   assert.deepEqual(await fetchIdea(postid, signal), { postid });
   assert.equal(await fetchIdea(postid, signal), null);
   await assert.rejects(fetchIdea(postid, signal), /暂时无法加载/);
+});
+
+test("fetchRelatedIdeas requests /ideas/:postid/related and degrades 404 to an empty list", async (t) => {
+  const signal = new AbortController().signal;
+  const postid = "2136990964694782423";
+  const responses = [
+    Response.json({ ideas: [{ postid: "1", title: "A" }, { postid: "2", title: "B" }] }),
+    Response.json({ detail: "Not found" }, { status: 404 }),
+    Response.json({ detail: "Unavailable" }, { status: 503 }),
+  ];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "/ideas/" + postid + "/related");
+    assert.equal(options.signal, signal);
+    return responses.shift();
+  });
+  assert.deepEqual(
+    (await fetchRelatedIdeas(postid, signal)).map((i) => i.postid),
+    ["1", "2"],
+  );
+  assert.deepEqual(await fetchRelatedIdeas(postid, signal), []);
+  await assert.rejects(fetchRelatedIdeas(postid, signal), /暂时无法加载/);
 });

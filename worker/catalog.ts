@@ -29,7 +29,7 @@ function link(value: unknown) {
 }
 
 // Give FTS5 one token per CJK character, so short phrases also match inside a title.
-function tokenize(text: string) {
+export function tokenize(text: string) {
   return text.normalize("NFKC").replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, " $& ");
 }
 

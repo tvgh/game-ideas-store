@@ -38,7 +38,14 @@ export async function startMobile() {
     await App.addListener("backButton", ({ canGoBack }) => {
       const menu = "hidePopover" in HTMLElement.prototype ? document.querySelector<HTMLElement>("[popover]:popover-open") : null;
       if (menu) return menu.hidePopover();
-      if (document.querySelector('[role="dialog"]')) {
+      const state = window.history.state as { fromGallery?: boolean; gameDepth?: number } | null;
+      if (
+        canGoBack &&
+        new URLSearchParams(window.location.search).has("game") &&
+        (state?.fromGallery || (state?.gameDepth ?? 0) > 0)
+      ) {
+        history.back();
+      } else if (document.querySelector('[role="dialog"]')) {
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
       } else if (canGoBack) history.back();
       else void App.minimizeApp();

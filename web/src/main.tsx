@@ -20,6 +20,7 @@ const router = createRouter({ routeTree, parseSearch, stringifySearch, scrollRes
 declare module "@tanstack/react-router" {
   interface HistoryState {
     fromGallery?: boolean;
+    gameDepth?: number;
   }
   interface Register {
     router: typeof router;
