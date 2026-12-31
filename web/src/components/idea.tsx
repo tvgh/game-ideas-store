@@ -17,7 +17,6 @@ import {
   type Idea,
 } from "../lib/ideas";
 import { mediaLinks } from "../lib/media";
-import { mediaLimits } from "../lib/media-limits";
 import { FavoriteButton, type Favorites } from "../auth/favorites";
 
 function when(iso: string | null | undefined, dateOnly = false): string {
@@ -493,12 +492,14 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
     );
   }
 
-  const original = availability === "original" || (availability === "play" && imageFailed && !!mirror && !!video);
+  // Over-large videos have no mirrored MP4, so the dialog streams the original URL directly.
+  const fromOriginal = availability === "original" || (availability === "play" && imageFailed && !!mirror && !!video);
+  const original = fromOriginal || availability === "cover";
   const canPlay = video && (availability === "play" || original);
   const label = original ? "播放原始视频" : "播放演示";
   const cover = (
     <>
-      {preview && !original && !(video && imageFailed) && (
+      {preview && !fromOriginal && !(video && imageFailed) && (
         <img
           referrerPolicy="no-referrer"
           loading={controls ? "eager" : "lazy"}
@@ -513,7 +514,7 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
       )}
       {video && availability === "cover" && (
         <span className="absolute inset-x-0 bottom-0 bg-black/80 p-2 text-center text-sm text-white">
-          视频超过 {mediaLimits.maxUploadVideoMB} MB，本站仅展示封面。可通过下方原始媒体查看。
+          视频来自 x.com
         </span>
       )}
       {canPlay && (
