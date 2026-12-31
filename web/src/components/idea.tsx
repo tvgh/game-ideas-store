@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
@@ -428,6 +428,29 @@ function RelatedIdeas({ postid, onSelect }: { postid: string; onSelect?: (idea: 
   );
 }
 
+// Browsers ignore referrerPolicy on <video>, and both X and the media host reject requests that
+// carry a referrer they do not allow. The document sends none while the player is mounted.
+function Player({ src, poster, title, className, onError }: { src: string; poster?: string; title: string; className: string; onError: () => void }) {
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => {
+    // Chrome keeps the last policy after a meta is removed, so rewrite the page's own and restore it.
+    const declared = document.querySelector<HTMLMetaElement>('meta[name="referrer"]');
+    const meta = declared ?? document.createElement("meta");
+    const previous = declared?.content || "strict-origin-when-cross-origin";
+    meta.name = "referrer";
+    meta.content = "no-referrer";
+    if (!declared) document.head.appendChild(meta);
+    setReady(true);
+    return () => {
+      meta.content = previous;
+    };
+  }, []);
+  // Create the element only once the policy applies, so its source and poster are fetched under it.
+  return ready ? (
+    <video src={src} poster={poster} aria-label={title} controls autoPlay playsInline className={className} onError={onError} />
+  ) : null;
+}
+
 function Media({ url, title, controls = false }: { url: string | null; title: string; controls?: boolean }) {
   const [playing, setPlaying] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
@@ -479,13 +502,10 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
   // Don't attach an MP4 source until the visitor explicitly presses play.
   if (playing) {
     return (
-      <video
+      <Player
         src={playing}
         poster={imageFailed || playing === url ? undefined : mirror?.preview}
-        aria-label={title}
-        controls
-        autoPlay
-        playsInline
+        title={title}
         className={frame + " bg-black object-contain"}
         onError={() => setFailed(true)}
       />
@@ -496,7 +516,7 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
   const fromOriginal = availability === "original" || (availability === "play" && imageFailed && !!mirror && !!video);
   const original = fromOriginal || availability === "cover";
   const canPlay = video && (availability === "play" || original);
-  const label = original ? "播放原始视频" : "播放演示";
+  const label = original ? "播放视频(x.com)" : "播放演示";
   const cover = (
     <>
       {preview && !fromOriginal && !(video && imageFailed) && (
@@ -512,24 +532,18 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
           }}
         />
       )}
-      {video && availability === "cover" && (
-        <span className="absolute inset-x-0 bottom-0 bg-black/80 p-2 text-center text-sm text-white">
-          视频来自 x.com
-        </span>
-      )}
       {canPlay && (
         <span
           className={
             controls
               ? "absolute inset-0 flex flex-col items-center justify-center gap-2"
-              : "absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+              : "absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
           }
           aria-hidden="true"
         >
           <span className="key bg-accent group-hover:bg-white">
             <Play size={18} fill="currentColor" /> {controls ? label : original ? "原始视频" : "视频演示"}
           </span>
-          {controls && original && <span className="text-sm text-muted">将直连原站，部分网络可能无法播放</span>}
         </span>
       )}
     </>
