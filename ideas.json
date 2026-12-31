@@ -1,6 +1,169 @@
 {
   "ideas": [
     {
+      "postid": 2138442636906414099,
+      "title": "Tofino Coast：户外教育者用Astra制作的可玩3D托菲诺海岸重现",
+      "who": "@DylanLister88",
+      "llm": "用Dot协调Astra制作的可玩3D重现",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "非游戏开发者的户外教育者在假期用工具完成可玩的3D加拿大不列颠哥伦比亚省托菲诺海岸重现",
+      "hype_note": null,
+      "post_url": "https://x.com/DylanLister88/status/2138442636906414099",
+      "play_url": "https://tofino-coast.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2138442497353547777/vid/avc1/720x1280/XvX2wrrWU2MayClJ.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T01:10:29Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
+      "postid": 2138440483428843766,
+      "title": "Moses：Opus 5.6制作的红海分开后海底行走浏览器体验",
+      "who": "@tuncerdeniz",
+      "llm": "为看AnthropicAI Opus 5.6能做什么而制作的体验，而非又一个vibe-coded游戏：你是摩西，分开红海后走开放海床，法老战车追来",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "全代码在浏览器中运行的摩西分开红海并行走海床的体验，法老战车在身后逼近",
+      "hype_note": null,
+      "post_url": "https://x.com/tuncerdeniz/status/2138440483428843766",
+      "play_url": "https://tuncerdeniz.com/moses/",
+      "media_url": "https://video.twimg.com/amplify_video/2138440319628881920/vid/avc1/1920x1080/XFF5dyiXs57uNgfu.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T01:01:56Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
+      "postid": 2138436341524255157,
+      "title": "Fall Line Soapbox：Astra 6.3与Opus 5.6制作的浴缸高速下山挑战",
+      "who": "@toes1shoe",
+      "llm": "给Astra 6.3和Opus 5.6的工程挑战：让浴缸以300 km/h下山，还有钢琴、香蕉和沙发等车辆",
+      "models": [
+        "Astra 6.3",
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "多种非常规载具（浴缸、钢琴、香蕉、沙发）在浏览器中高速下山的物理挑战",
+      "hype_note": null,
+      "post_url": "https://x.com/toes1shoe/status/2138436341524255157",
+      "play_url": "https://fall-line-soapbox.vercel.app/?ref=x",
+      "media_url": "https://video.twimg.com/amplify_video/2138435492471246848/vid/avc1/1080x1350/Rt8AGDfPA6dANcVk.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T00:45:28Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
+      "postid": 2138435870353183075,
+      "title": "Costa Vela City：用Astra测试时制作的开放世界浏览器游戏",
+      "who": "@breadswort83287",
+      "llm": "今天制作的开放世界游戏，测试Astra是否正常工作，并添加了有趣的过场动画",
+      "models": [
+        "Astra"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在sloptopia上免费浏览器游玩的开放世界游戏，包含作者认为有趣的过场动画",
+      "hype_note": null,
+      "post_url": "https://x.com/breadswort83287/status/2138435870353183075",
+      "play_url": "https://sloptopia.gooooooooor.chatgpt.site/?play=costa-vela",
+      "media_url": "https://video.twimg.com/amplify_video/2138434993323921408/vid/avc1/1280x720/zYnqLkMnIxDNOUrg.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-31T00:43:36Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
+      "postid": 2138434014377808280,
+      "title": "3D Coin Pusher：Claude Opus 5.6制作的东亚民间故事启发硬币推币机",
+      "who": "@00oichan",
+      "llm": "用AI制作的3D硬币推币机，灵感来自东亚关于月亮上兔子的民间故事，使用Claude Opus 5.6、three.js、Rapier物理和AivisSpeech",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "three.js",
+        "Rapier",
+        "AivisSpeech"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "独立会话检查工作后修复硬币消失和重复收集问题，演出场景评分从6提升到8.5，研究柏青哥悬念机制",
+      "hype_note": null,
+      "post_url": "https://x.com/00oichan/status/2138434014377808280",
+      "play_url": "https://claude.ai/artifact/CEkaGijcRZgSWV27WGfAWd",
+      "media_url": "https://claude.ai/artifact/CEkaGijcRZgSWV27WGfAWd",
+      "repo_url": null,
+      "posted_at": "2026-12-31T00:36:13Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
+      "postid": 2138430080993141019,
+      "title": "Seattle RC Park Web：Astra 6.3制作的湿街道反光RC公园浏览器更新",
+      "who": "@RedMageRobotics",
+      "llm": "用Astra 6.3构建的Web更新，包含湿街道、反射、工作驾驶舱仪表和新音频",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在M5 Max上Chrome 720p图形最高时浏览器动画率提升3.8倍，有湿街道反射和工作仪表",
+      "hype_note": null,
+      "post_url": "https://x.com/RedMageRobotics/status/2138430080993141019",
+      "play_url": "https://seattle-rc-park-web.darrylbrown1.chatgpt.site/",
+      "media_url": "https://video.twimg.com/amplify_video/2138429639936950272/vid/avc1/1920x1080/93fn25Eos_DLFEY3.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T00:20:36Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
+      "postid": 2138278962166181956,
+      "title": "Downhill Biking：Opus 5.6在9小时内制作的超现实下山自行车浏览器游戏",
+      "who": "@anstapnever",
+      "llm": "让Opus 5.6制作超现实下山自行车游戏，9小时工作，无游戏引擎，Three.js、Jolt物理、Blender仅用于自行车和骑手，Poly Haven石头扫描地面",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Three.js",
+        "Jolt",
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "无游戏引擎的超现实下山自行车游戏，使用Three.js和Jolt物理，约6M输出令牌加700M+缓存读取，在RTX 3060 Ti上完成",
+      "hype_note": null,
+      "post_url": "https://x.com/anstapnever/status/2138278962166181956",
+      "play_url": "https://anstap-ride.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2138277744253542400/vid/avc1/1280x720/_qms1EhPaIafSbUD.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-30T14:20:06Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T01:11:22Z"
+    },
+    {
       "postid": 2138258808506114052,
       "title": "Opus 5.6创建的超现实外星世界浏览器体验：反转重力天空悬挂海洋",
       "who": "@Reena_Lin",
@@ -94482,7 +94645,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-30T13:00:00Z",
-  "last_updated": "2026-12-30T13:01:44.796371+00:00",
-  "total_count": 4331
+  "last_generated_at": "2026-12-31T01:11:22Z",
+  "last_updated": "2026-12-31T01:12:19.111235+00:00",
+  "total_count": 4338
 }
