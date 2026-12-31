@@ -33,15 +33,20 @@ export async function verifyRelease(input: unknown, installed: string, current: 
 
 export async function stageRelease(
   updater: Pick<CapacitorUpdaterPlugin, "list" | "download" | "next">, release: Release, origin: string,
-) {
+  manual = false,
+): Promise<"ready" | "busy" | "blocked" | "interrupted" | "invalid"> {
   const { native, build, checksum } = release;
   const version = native + "." + build;
   const { bundles } = await updater.list({ raw: true });
-  const existing = bundles.find((b) => b.version === version);
-  // Keep the plugin's error record after rollback. Never retry a broken build on every launch.
-  if (existing && existing.status !== "pending") return;
-  const bundle = existing ?? await updater.download({ url: origin + "/" + checksum + ".zip", version, checksum });
-  if (bundle.version === version && bundle.checksum === checksum && bundle.status === "pending") {
-    await updater.next({ id: bundle.id });
-  }
+  const matches = bundles.filter((b) => b.version === version && b.status !== "deleted");
+  if (matches.some((b) => b.status === "downloading" || b.status === "deleting")) return "busy";
+  // A failed launch retains its checksum. Only retry an unfinished download on explicit request.
+  if (matches.some((b) => b.status === "error" && b.checksum !== "")) return "blocked";
+  const pending = matches.find((b) => b.status === "pending");
+  if (!pending && matches.some((b) => b.status === "success")) return "blocked";
+  if (!pending && matches.length && !manual) return "interrupted";
+  const bundle = pending ?? await updater.download({ url: origin + "/" + checksum + ".zip", version, checksum });
+  if (bundle.version !== version || bundle.checksum !== checksum || bundle.status !== "pending") return "invalid";
+  await updater.next({ id: bundle.id });
+  return "ready";
 }

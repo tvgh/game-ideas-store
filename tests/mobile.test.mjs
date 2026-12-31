@@ -64,6 +64,34 @@ test("updater skips failed releases, recovers a pending download and refuses wro
   assert.equal(downloaded, 1);
 });
 
+test("manual update retries an interrupted transfer, without retrying rollbacks or active downloads", async () => {
+  const { stageRelease } = await import("../web/src/platform/release.ts");
+  const version = "1.0.123";
+  const interrupted = { id: "old", version, checksum: "", status: "error" };
+  const pending = { id: "new", version, checksum: release.checksum, status: "pending" };
+  let bundles = [interrupted];
+  const calls = [];
+  const updater = {
+    async list() { return { bundles }; },
+    async download() { calls.push("download"); return pending; },
+    async next({ id }) { calls.push(id); },
+  };
+  const check = (manual = true) => stageRelease(updater, release, config.origin, manual);
+  assert.equal(await check(false), "interrupted");
+  assert.deepEqual(calls, []);
+  assert.equal(await check(), "ready");
+  assert.deepEqual(calls, ["download", "new"]);
+  bundles = [interrupted, pending];
+  assert.equal(await check(), "ready");
+  bundles = [interrupted, { ...pending, status: "error" }];
+  assert.equal(await check(), "blocked");
+  bundles = [{ ...interrupted, status: "downloading" }];
+  assert.equal(await check(), "busy");
+  bundles = [{ ...pending, checksum: "00".repeat(32) }];
+  assert.equal(await check(), "invalid");
+  assert.deepEqual(calls, ["download", "new", "new"]);
+});
+
 test("update service only reads the manifest and content-addressed zip files", async () => {
   const { default: worker } = await import("../update-worker/index.ts");
   const get = (path, method = "GET") => worker.fetch(new Request("https://updates.example/" + path, { method }), {

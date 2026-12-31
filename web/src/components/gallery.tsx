@@ -23,6 +23,7 @@ import { recordSearchClick } from "../lib/game-link";
 import { FilterBar, hasFilters, SelectedFilters } from "./filters";
 import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
+import { MobileUpdate } from "./mobile-update";
 import { SubmitIdeaDialog } from "./submit-idea";
 import { TrendsView } from "./trends";
 import { Account, ConsoleButton } from "../auth/account";
@@ -258,6 +259,13 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
     setNotice(refreshNotice(first?.total, result.data.pages[0].total));
   }
 
+  const logoClass = "key gap-2 px-2 text-xl font-black max-[22.5rem]:text-sm sm:px-3";
+  const logo = (
+    <>
+      <img src="/favicon.svg" width="32" height="25" alt="" />
+      <span lang="en" className={auth.login ? "max-[29rem]:sr-only" : undefined}>gameidea.net</span>
+    </>
+  );
   const content = isConsole ? (
     <Suspense
       fallback={
@@ -275,10 +283,15 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
       <header className="relative isolate border-b-4 bg-coral pb-6 md:pb-7">
         <HeaderCover generation={coverGeneration} blur={blur} />
         <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-6" aria-label="游戏导航">
-          <a href="/" className="key gap-2 px-2 text-xl font-black max-[22.5rem]:text-sm sm:px-3">
-            <img src="/favicon.svg" width="32" height="25" alt="" />
-            <span lang="en" className={auth.login ? "max-[29rem]:sr-only" : undefined}>gameidea.net</span>
-          </a>
+          {import.meta.env.MODE === "mobile" ? (
+            <MobileUpdate>
+              <button type="button" className={logoClass} aria-label="gameidea.net 检查应用更新">
+                {logo}
+              </button>
+            </MobileUpdate>
+          ) : (
+            <a href="/" className={logoClass}>{logo}</a>
+          )}
           <div className="flex items-center gap-2">
             <button
               type="button"

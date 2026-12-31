@@ -5,21 +5,43 @@ import { CapacitorUpdater } from "@capgo/capacitor-updater";
 import { stageRelease, verifyRelease } from "./release";
 import config from "../../../mobile.json";
 
-async function checkUpdate() {
+type UpdateResult = Awaited<ReturnType<typeof stageRelease>> | "latest" | "incompatible" | "failed";
+
+export const currentBuild = Number(document.querySelector<HTMLMetaElement>('meta[name="mobile-build"]')?.content);
+
+async function checkUpdate(manual: boolean): Promise<UpdateResult> {
   const info = await App.getInfo();
-  if (info.version !== config.native) return;
+  if (info.version !== config.native) return "incompatible";
   const response = await CapacitorHttp.get({
     url: config.origin + "/latest.json",
     connectTimeout: 5000,
     readTimeout: 5000,
     disableRedirects: true,
   });
-  if (response.status !== 200) return;
-  const build = Number(document.querySelector<HTMLMetaElement>('meta[name="mobile-build"]')?.content);
-  if (!Number.isSafeInteger(build)) return;
-  const release = await verifyRelease(response.data, info.version, build, config.pin);
-  if (release) await stageRelease(CapacitorUpdater, release, config.origin);
+  if (response.status !== 200) return "failed";
+  if (!Number.isSafeInteger(currentBuild) || currentBuild <= 0) return "invalid";
+  // Verify even an older manifest before telling the user the app is up to date.
+  const release = await verifyRelease(response.data, info.version, 0, config.pin);
+  if (!release) return "invalid";
+  if (release.build <= currentBuild) return "latest";
+  return stageRelease(CapacitorUpdater, release, config.origin, manual);
 }
+
+let inFlight: Promise<UpdateResult> | undefined;
+export async function checkForUpdate(manual = false): Promise<UpdateResult> {
+  // Startup, resume and the button must never download the same bundle concurrently.
+  if (inFlight) {
+    const result = await inFlight;
+    if (manual && result === "interrupted") return checkForUpdate(true);
+    return result;
+  }
+  inFlight = checkUpdate(manual)
+    .catch(() => "failed" as const)
+    .finally(() => { inFlight = undefined; });
+  return inFlight;
+}
+
+export const applyUpdate = () => CapacitorUpdater.reload();
 
 export async function startMobile() {
   if (!Capacitor.isNativePlatform()) return;
@@ -51,19 +73,7 @@ export async function startMobile() {
       else void App.minimizeApp();
     });
   }
-  let checking = false;
-  async function refresh() {
-    if (checking) return;
-    checking = true;
-    try {
-      await checkUpdate();
-    } catch {
-      // Missing network or a bad download must never block startup.
-      console.warn("暂时无法检查应用更新，继续使用当前版本");
-    } finally {
-      checking = false;
-    }
-  }
+  const refresh = () => { void checkForUpdate(); };
   await App.addListener("resume", refresh);
-  void refresh();
+  refresh();
 }
