@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   BarChart3,
   Blocks,
+  ChartLine,
   ChevronLeft,
   ChevronRight,
   CodeXml,
@@ -31,6 +32,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { AnalyticsModule } from "./analytics";
 import { Account, ConsoleButton, RoleBadge, type Auth } from "../auth/account";
 import { AccountChanged, ROLE_LABEL, type UserRole } from "../auth/api";
 import { canonModel, gameType, named, PLATFORM_LABEL, type Idea } from "../lib/ideas";
@@ -48,12 +50,13 @@ import {
   type AdminGameItem,
 } from "./api";
 
-type ConsoleTab = "users" | "games" | "stats" | "more";
+type ConsoleTab = "users" | "games" | "stats" | "analytics" | "more";
 
 const CONSOLE_TABS: { id: ConsoleTab; label: string; badge?: string; Icon: typeof Users }[] = [
   { id: "users", label: "注册用户管理", Icon: Users },
   { id: "games", label: "游戏管理", Icon: Gamepad2 },
   { id: "stats", label: "网站动态统计", Icon: BarChart3 },
+  { id: "analytics", label: "访问分析", Icon: ChartLine },
   { id: "more", label: "更多模块", badge: "添加中", Icon: Blocks },
 ];
 
@@ -1680,7 +1683,7 @@ export function ConsolePage({
                 {isAdmin && <RoleBadge role="admin" />}
               </div>
               <p className="mt-1.5 text-xs font-extrabold sm:text-sm">
-                注册用户管理 · 游戏管理 · 网站动态统计信息 · 更多模块添加中
+                注册用户管理 · 游戏管理 · 网站动态统计 · 访问分析
               </p>
             </div>
           </div>
@@ -1775,6 +1778,11 @@ export function ConsolePage({
             {tab === "stats" && (
               <section role="tabpanel" aria-labelledby="console-tab-stats">
                 <StatsModule auth={auth} onOpenPostId={onOpenPostId} />
+              </section>
+            )}
+            {tab === "analytics" && (
+              <section role="tabpanel" aria-labelledby="console-tab-analytics">
+                <AnalyticsModule key={auth.user.id} auth={auth} />
               </section>
             )}
             {tab === "more" && (

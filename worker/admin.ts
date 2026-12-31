@@ -1,3 +1,4 @@
+import { analyticsReport, type AnalyticsEnv } from "./analytics-reports.ts";
 import {
   insertSQL,
   Invalid,
@@ -803,6 +804,7 @@ async function deleteGame(db: D1Database, postid: string) {
 
 export function isAdminRoute(pathname: string): boolean {
   return (
+    pathname === "/api/admin/analytics" ||
     pathname === "/api/admin/stats" ||
     pathname === "/api/admin/users" ||
     /^\/api\/admin\/users\/[0-9a-fA-F-]{1,64}(?:\/(?:role|sessions))?$/.test(pathname) ||
@@ -815,7 +817,7 @@ export async function handleAdmin(
   request: Request,
   url: URL,
   db: D1Database,
-  env: RoleEnv,
+  env: RoleEnv & AnalyticsEnv,
   actor: { id: string; role: UserRole },
 ): Promise<Response> {
   if (actor.role !== "admin") return fail(403, "需要 admin 权限");
@@ -827,6 +829,9 @@ export async function handleAdmin(
 
   try {
     const path = url.pathname;
+    if (path === "/api/admin/analytics") {
+      return request.method === "GET" ? analyticsReport(request, url, env) : fail(405, "GET required");
+    }
     if (path === "/api/admin/stats") {
       return request.method === "GET" ? await getAdminStats(db, env) : fail(405, "GET required");
     }

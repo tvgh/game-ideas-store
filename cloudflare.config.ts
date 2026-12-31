@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => ({
     assets: { runWorkerFirst: ["/ideas", "/ideas/*", "/stats", "/save", "/api/*"] },
     triggers: [triggers.scheduled({ schedule: "23 3 * * *" })],
     env: {
+      ...(mode === "development" ? {} : { ANALYTICS_SQL: bindings.analyticsSql() }),
+      ANALYTICS_PLAN: bindings.text("free"),
       AUTH_ORIGIN: mode === "development" ? bindings.secret() : bindings.text("https://www.gameidea.net"),
       GOOGLE_CLIENT_ID: bindings.secret(),
       GOOGLE_CLIENT_SECRET: bindings.secret(),

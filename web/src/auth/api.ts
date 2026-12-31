@@ -43,15 +43,21 @@ export type Session = {
   expires_at: number;
 } | { user: null; expires_at: null };
 
-export async function apiRequest(path: string, method: string, signal?: AbortSignal, user?: string, body?: string) {
+export async function apiRequest(
+  path: string, method: string, signal?: AbortSignal, user?: string, body?: string,
+  extraHeaders?: Record<string, string>,
+) {
   const timeout = AbortSignal.timeout(10_000);
   const res = await fetch("/api/" + path, {
     method, credentials: "same-origin", cache: "no-store", redirect: "error",
-    headers: user ? { "X-Expected-User-Id": user, ...(body ? { "Content-Type": "application/json" } : {}) } : {},
+    headers: user ? { ...extraHeaders, "X-Expected-User-Id": user, ...(body ? { "Content-Type": "application/json" } : {}) } : {},
     body,
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
-  if (res.status === 401 || res.status === 409) throw new AccountChanged("登录状态已变化，请重试");
+  if (res.status === 401 || res.status === 409 ||
+      (res.status === 403 && method === "GET" && path.startsWith("admin/"))) {
+    throw new AccountChanged("登录状态已变化，请重试");
+  }
   if (!res.ok) {
     let detail = "";
     if (res.headers.get("content-type")?.includes("application/json")) {

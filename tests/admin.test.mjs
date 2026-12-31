@@ -136,7 +136,7 @@ function setupFull(t, extraEnv = {}) {
 
   async function request(path, cookie = "", method = "GET", headers = {}, body) {
     return worker.fetch(
-      new Request(local + path, {
+      new Request(env.AUTH_ORIGIN + path, {
         method,
         body,
         headers: { cookie, "CF-Connecting-IP": "192.0.2.1", ...headers },
@@ -480,4 +480,63 @@ test("admin game management creates, edits, deletes games while keeping FTS5, fa
   assert.equal(db.prepare("SELECT count(*) AS n FROM daily_tags").get().n, 0);
   assert.equal(db.prepare("SELECT count(*) AS n FROM favorites").get().n, 0);
   assert.equal((await (await request("/ideas?q=飞船&fresh=1")).json()).ideas.length, 0);
+});
+
+test("analytics checks the current admin before serving even a warm report", async (t) => {
+  const path = "/api/admin/analytics?report=quota";
+  let queries = 0;
+  const { request, loginAs, db } = setupFull(t, {
+    AUTH_ORIGIN: "https://www.gameidea.net",
+    GOOGLE_CLIENT_ID: "131644205769-test.apps.googleusercontent.com",
+    ANALYTICS_SQL: {
+      async query({ query }) {
+        queries++;
+        return { data: [query.includes("workersInvocations")
+          ? { requests: 12, site: 3 } : { samples: 1, reads: 42, writes: 0 }] };
+      },
+    },
+  });
+  const previous = globalThis.caches;
+  const entries = new Map();
+  let lookups = 0;
+  globalThis.caches = { open: async () => ({
+    match(key) { lookups++; return entries.get(key.url)?.clone(); },
+    put(key, res) { entries.set(key.url, res); },
+  }) };
+  t.after(() => { globalThis.caches = previous; });
+
+  const member = await loginAs("member", "member@example.org");
+  const admin = await loginAs("admin", "boss@example.org");
+  const changes = () => db.prepare("SELECT total_changes() AS n").get().n;
+  const before = changes();
+  assert.equal((await request(path)).status, 401);
+  assert.equal((await request(path, member.cookie)).status, 403);
+  assert.equal(lookups, 0);
+  const response = await request(path, admin.cookie);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  assert.equal((await response.json()).workers.used, 12);
+  assert.equal((await request(path, admin.cookie)).status, 200);
+  assert.equal(queries, 2);
+  assert.equal(entries.size, 1);
+  const [[key, cached]] = entries;
+  assert.ok(!key.includes(admin.user.id) && !key.includes("/api/admin/analytics"));
+  assert.match(cached.headers.get("cache-control"), /max-age=30\b/);
+  assert.doesNotMatch(await cached.text(), /example.org|session|cookie/i);
+  const warmLookups = lookups;
+  assert.equal((await request(path)).status, 401);
+  assert.equal((await request(path, member.cookie)).status, 403);
+  const headers = { Origin: "https://www.gameidea.net", "X-Expected-User-Id": admin.user.id };
+  assert.equal((await request(path, admin.cookie, "GET", { "X-Expected-User-Id": member.user.id })).status, 409);
+  for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+    assert.equal((await request(path, admin.cookie, method, headers)).status, 405);
+  }
+  for (const query of ["", "report=other", "report=quota&range=today", "report=quota&report=quota",
+    "report=traffic&range=90d", "report=traffic&range=7d&range=30d", "report=traffic&range=",
+    "report=quota&sql=SELECT", "report=traffic&account=1", "report=traffic&host=x", "report=quota&fresh=1"]) {
+    assert.equal((await request("/api/admin/analytics?" + query, admin.cookie)).status, 400, query);
+  }
+  assert.equal(lookups, warmLookups);
+  assert.equal(queries, 2);
+  assert.equal(changes(), before);
 });

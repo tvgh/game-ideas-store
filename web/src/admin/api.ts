@@ -1,3 +1,4 @@
+import type { QuotaReport, TrafficRange, TrafficReport } from "./analytics-types";
 import { apiRequest, type UserRole } from "../auth/api";
 import type { Idea } from "../lib/ideas";
 
@@ -203,4 +204,13 @@ export async function updateAdminGame(
 
 export async function deleteAdminGame(user: string, postid: string): Promise<void> {
   await apiRequest(`admin/games/${encodeURIComponent(postid)}`, "DELETE", undefined, user);
+}
+
+export async function fetchAnalytics(
+  user: string, range: TrafficRange | "quota", signal: AbortSignal, manual: boolean,
+): Promise<TrafficReport | QuotaReport> {
+  const query = range === "quota" ? "report=quota" : "report=traffic&range=" + range;
+  const res = await apiRequest("admin/analytics?" + query, "GET", signal, user, undefined,
+    manual ? { "X-Analytics-Refresh": "1" } : undefined);
+  return res.json();
 }

@@ -37,6 +37,27 @@ npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
 
 `timestamp` 是本批写入时间，使用 UTC，精确到毫秒，与接口返回的 `last_updated` 一致。上例中，本批收到 25 条，成功新增 18 条，因 `postid` 重复忽略 7 条。重复包括库中已有和同批内重复。整批都重复时也会记录，`added` 为 0。
 
+## 后台访问分析
+
+主站管理员在「后台控制台 → 访问分析」查看两个独立报表。[/api/admin/analytics 的实现](worker/analytics-reports.ts) 通过 [Analytics SQL 绑定](https://developers.cloudflare.com/analytics/sql-api/workers-binding/) 只读查询当前账号，无需新增密钥、D1 迁移或定时任务。
+
+- **访问统计**只统计 `www.gameidea.net`。近 7 天和近 30 天截至北京时间昨天。Visits 按来源主机与请求主机不同的页面浏览估算，包含直接访问。每日无记录时保留空缺，四个分布各显示前 20 项。
+- **当日额度**从北京时间 08:00 起算。Workers 只计账号内的 fetch 调用，本站已计入总数。D1 汇总所有库的读写行数。取数时间不保证数据已完整到达。页面可见时每分钟查询一次。
+- [配置](cloudflare.config.ts) 中的 `ANALYTICS_PLAN` 由维护者核对套餐后设置。升级套餐或无法确认日上限时移除 `free` 设置，页面将只展示已用量。开发模式省略 `ANALYTICS_SQL`，本地未注入模拟数据时显示「暂不可用」。
+- 访问统计和额度的内部缓存分别最长保留 15 分钟和 30 秒。手动刷新会跳过缓存。浏览器响应禁止缓存。停用时移除控制台入口、管理员查询路由和绑定，无需恢复数据库或调整已有的 Web Analytics。
+
+### 一期隔离验收
+
+2026-12-31 以 `c03fe74` 为开发基线。独立 Worker 使用临时鉴权和 `--no-provision` 读通三个数据集，验收后已删除。近 30 天首次查询的四个分布失败，原样复测两次均成功。四个区间的趋势与分布均与相同窗口的账号 SQL 查询一致。12 月 1 日至 30 日共 61 PV、44 Visits，前 25 天无记录。北京时间 12:40:13 的额度窗口稍后重查多出 2 次请求和 176 行读取，写入行数不变。
+
+本地用模拟登录、测试数据库和聚合样本验证权限、切换页签、隐藏与恢复、换日、异常以及退出。回退演练中，移除入口和路由后原后台、目录和收藏仍可用。可用以下命令复跑报表和权限测试。
+
+```sh
+node --experimental-strip-types --test tests/admin.test.mjs tests/analytics-reports.test.mjs
+```
+
+本次未发布主站。首次发布时确认 CI 的受限令牌能发布带绑定的 Worker，并用主站管理员账号对照 Cloudflare 控制台复核两页的统计口径。
+
 ## 发布入口
 
 日常发布请按 [双平台部署手册](DEPLOY.md) 操作。GitHub Actions 统一更新 Cloudflare 和 Render。以下命令只在需要维护 Cloudflare 时使用，彼此独立，日常发布无需依次执行。

@@ -1,3 +1,4 @@
+import type { AnalyticsEnv } from "./analytics-reports.ts";
 import { base64url } from "jose";
 import { handleAdmin, isAdminRoute } from "./admin.ts";
 import { addFavorite, personal } from "./favorites.ts";
@@ -5,7 +6,7 @@ import { defaultRegisterRole, isConfiguredAdmin, resolveUserRole, type RoleEnv }
 import { parseSearch, stringifySearch, validateSearch } from "../web/src/lib/catalog-search.ts";
 import { authorizationUrl, exchangeCode, type GoogleConfig, type GoogleFlow } from "./google.ts";
 
-export type AuthEnv = GoogleConfig & RoleEnv & {
+export type AuthEnv = GoogleConfig & RoleEnv & AnalyticsEnv & {
   DB: D1Database;
   AUTH_ORIGIN: string;
   AUTH_PUBLIC_LIMITER: RateLimit;
