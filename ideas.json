@@ -1,6 +1,238 @@
 {
   "ideas": [
     {
+      "postid": 2138619804999434680,
+      "title": "Experience the Luxury of Ao Luek, Krabi: playable WebGPU Arch Viz experience in the browser",
+      "who": "@iantic3d",
+      "llm": "Astra 6.3, Blender, Tripo3D and Quixel was used to create this playable WebGPU experience in the browser.",
+      "models": [
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Blender",
+        "Tripo3D",
+        "Quixel",
+        "WebGPU"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Astra 6.3、Blender、Tripo3D和Quixel制作的可玩WebGPU建筑可视化体验，可在浏览器中体验Ao Luek度假村的豪华感。",
+      "hype_note": null,
+      "post_url": "https://x.com/iantic3d/status/2138619804999434680",
+      "play_url": "https://ao-luek-resort.netlify.app",
+      "media_url": "https://video.twimg.com/amplify_video/2138617623432880128/vid/avc1/1280x720/R92HJ1nVX4biEE-2.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:54:29Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138618917408964643,
+      "title": "3D Snake rebuilt from a voice note with Claude: original blocky Snake wakes up and hunts you in one map",
+      "who": "@rayanabdulcader",
+      "llm": "I rebuilt it in 3D with Claude, starting from a voice note. 1 runtime dependency: Three.js",
+      "models": [
+        "Claude"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "从语音笔记开始用Claude重建的3D贪吃蛇，40分钟出第一可玩版，包含三张地图，其中一张原版方块蛇会醒来追杀玩家。",
+      "hype_note": null,
+      "post_url": "https://x.com/rayanabdulcader/status/2138618917408964643",
+      "play_url": "https://snake.minutechbuilds.com/",
+      "media_url": "https://video.twimg.com/amplify_video/2138618670129598464/vid/avc1/1080x1920/phmzwliQjMkIjzmk.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:50:58Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138618405338918932,
+      "title": "SANDSHAFT: pixel-art incremental mining game, you mark the ore the crew digs props the roof",
+      "who": "@Bastyardin",
+      "llm": "code and art made with Claude",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "超过两个月开发的像素艺术增量采矿游戏，用Claude制作代码和美术，玩家标记矿石，船员挖掘支撑屋顶并在漏水时逃跑。",
+      "hype_note": null,
+      "post_url": "https://x.com/Bastyardin/status/2138618405338918932",
+      "play_url": "https://bastyardin.itch.io/sandshaft",
+      "media_url": "https://video.twimg.com/amplify_video/2138618259532341248/vid/avc1/1920x1080/agCJvKjXHPPVwNub.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:48:56Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138617794484998527,
+      "title": "I vibe coded a game with Claude Opus 5.6: browser playable version available to try",
+      "who": "@0x_Sultan26",
+      "llm": "I vibe coded a game with Claude Opus 5.6.",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Claude Opus 5.6 vibe coding制作的游戏，提供Claude artifact链接可直接在浏览器中尝试。",
+      "hype_note": null,
+      "post_url": "https://x.com/0x_Sultan26/status/2138617794484998527",
+      "play_url": "https://claude.ai/artifact/2Z4iPvdqQcJn2nVqLoNo1s",
+      "media_url": "https://video.twimg.com/amplify_video/2138617724448415744/vid/avc1/1920x1080/JDpAH6J9h5i8eGtL.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:46:30Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138617398538469510,
+      "title": "輪っかを引っかける超美麗ゲーム：Claude Opus 5.6最高設定の水221万マスシミュレーション",
+      "who": "@megure77",
+      "llm": "Claude Opus 5.6の最高設定で、輪っかを引っかける超美麗ゲームを作らせたら激重になりました。",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "Claude Opus 5.6最高设置制作的超美丽套圈游戏，超高精细模式将水分成221万格计算，标准画质手机可流畅游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/megure77/status/2138617398538469510",
+      "play_url": "https://kadmalcun.github.io/game-threejs-water-ringtoss/",
+      "media_url": "https://video.twimg.com/amplify_video/2138616405063073792/vid/avc1/720x1280/xVkm2evzAQ-m04wL.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:44:56Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138616482124689761,
+      "title": "Rickshaw Rush: Amritsar Simran is late for her Beeji through tractors scooters and crazy traffic",
+      "who": "@gurpreeth",
+      "llm": "Everyone making a game with Opus 5.6. So do I",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Opus 5.6制作的人力车冲刺游戏，Simran赶去见Beeji，需穿过拖拉机、摩托车和疯狂交通，免费手机浏览器无需下载。",
+      "hype_note": null,
+      "post_url": "https://x.com/gurpreeth/status/2138616482124689761",
+      "play_url": "https://rikscha.netlify.app/?from=twitter",
+      "media_url": "https://rikscha.netlify.app/?from=twitter",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:41:17Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138606468459069612,
+      "title": "あと3秒で2026年がもう1回始まる：絵の中から原因をさわって止めるゲーム",
+      "who": "@frog_tadano",
+      "llm": "絵はGPT、ゲームは Claude Opus 5.6。",
+      "models": [
+        "GPT",
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "大晦日主题游戏，在画中找到原因并触摸停止日历倒流，图片由GPT生成，游戏由Claude Opus 5.6制作，约1分钟无注册游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/frog_tadano/status/2138606468459069612",
+      "play_url": "https://apps.junno.dev/x/ato3/",
+      "media_url": "https://video.twimg.com/ext_tw_video/2138606394656071680/pu/vid/avc1/1080x1350/41j92jOMXGrlKFwf.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2026-12-31T12:01:30Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138539287083929893,
+      "title": "Rasante: fighter jet game fly F-35 Gripen or F-14 low through a canyon fight a war at sea then land",
+      "who": "@QuietlyByG",
+      "llm": "I made a fighter jet game with Claude Opus 5.6. It's called Rasante.",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Claude Opus 5.6制作的战斗机游戏，可驾驶F-35、Gripen或F-14低空飞过峡谷、海上作战然后降落航母，免费浏览器运行支持PC和手机。",
+      "hype_note": null,
+      "post_url": "https://x.com/QuietlyByG/status/2138539287083929893",
+      "play_url": "https://fly22.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2138539166891745280/vid/avc1/1920x1080/QRESw87z1VTAtYM7.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T07:34:32Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138508451471118605,
+      "title": "claudeで作ったBackroomsのゲーム：結構面白いブラウザで遊べる作品",
+      "who": "@antadle",
+      "llm": "claudeでBackroomsのゲーム作った、結構面白い",
+      "models": [
+        "Claude"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "用Claude制作的Backrooms主题游戏，作者表示相当有趣，可直接在浏览器中游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/antadle/status/2138508451471118605",
+      "play_url": "https://6b35e8065f26e18e977c8e95--melodious-marzipan-0c0f34.netlify.app/",
+      "media_url": "https://pbs.twimg.com/media/Ha2CGffbUAAB5iU.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-31T05:32:01Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
+      "postid": 2138506418567229855,
+      "title": "Japanese anime style parkour game made with Opus 5.6: fun parkour experience in the browser",
+      "who": "@shravanthreddyr",
+      "llm": "I made one using opus 5.6 in a Japanese anime style.",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "非游戏开发者用Opus 5.6制作的日式动画风格跑酷游戏，可通过Claude artifact在浏览器中游玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/shravanthreddyr/status/2138506418567229855",
+      "play_url": "https://claude.ai/artifact/F3tJVie7eChVH8yKqrTbiC",
+      "media_url": "https://video.twimg.com/amplify_video/2138506380931739649/vid/avc1/1280x720/Zx3-N4D0dpN7sGSs.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T05:23:56Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T13:00:00Z"
+    },
+    {
       "postid": 2138442636906414099,
       "title": "Tofino Coast：户外教育者用Astra制作的可玩3D托菲诺海岸重现",
       "who": "@DylanLister88",
@@ -94645,7 +94877,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-31T01:11:22Z",
-  "last_updated": "2026-12-31T01:12:19.111235+00:00",
-  "total_count": 4338
+  "last_generated_at": "2026-12-31T13:00:00Z",
+  "last_updated": "2026-12-31T13:01:35.895040+00:00",
+  "total_count": 4348
 }
