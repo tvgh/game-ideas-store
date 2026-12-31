@@ -6,6 +6,7 @@ export { groups, parseFilters, type Filters, type Group } from "./catalog-search
 
 export type Page = {
   total: number;
+  filtered_total?: number;
   ideas: Idea[];
   next_cursor: string | null;
   facets?: { kind: Group; key: string; label: string; count: number }[];

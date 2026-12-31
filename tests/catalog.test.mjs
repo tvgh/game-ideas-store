@@ -41,6 +41,31 @@ test("numeric and quoted post IDs are exact and deduplicate across requests", ()
   assert.equal(db.prepare("SELECT count FROM facets WHERE kind='model'").get().count, 1);
 });
 
+test("save preserves prompt text and only stores legacy fields when supplied", () => {
+  const { save, list } = fixture();
+  save(sample);
+  const [current] = list("");
+  assert.equal(current.prompt, "");
+  assert.equal(list("lang=unspecified").length, 0);
+  for (const key of ["source_lang", "evidence", "hype_note"]) assert.equal(key in current, false);
+
+  const base = { title: "赛车", posted_at: "2026-01-01T00:00:00Z" };
+  const prompt = "做一个赛车游戏。\n  按住空格漂移，松开加速。";
+  const legacy = { source_lang: "en", evidence: "playable", hype_note: "旧版备注" };
+  const ideas = [
+    { ...base, postid: "1", prompt },
+    { ...base, postid: "2", ...legacy },
+    { ...base, postid: "3", prompt: null },
+  ];
+  save(JSON.stringify({ ideas }));
+  const saved = list("");
+  assert.equal(saved.find((idea) => idea.postid === "1").prompt, prompt);
+  assert.equal(saved.find((idea) => idea.postid === "3").prompt, "");
+  const [old] = list("lang=en&q=旧版备注");
+  assert.equal(old.prompt, "");
+  for (const [key, value] of Object.entries(legacy)) assert.equal(old[key], value);
+});
+
 test("multi-row insert, duplicate in batch and stable cursor at matching timestamps", () => {
   const { save, list } = fixture();
   const send = (ids) =>
@@ -67,6 +92,19 @@ test("multi-row insert, duplicate in batch and stable cursor at matching timesta
     );
     assert.deepEqual(list(query + "&offset=2"), second);
   }
+});
+
+test("filtered totals deduplicate matches and ignore page size and ranking", () => {
+  const { db, save } = fixture();
+  save(JSON.stringify({ ideas: [["A", "B"], ["B"], ["C"]].map((tools, i) => ({
+    postid: String(i + 1), title: "赛车", tools, posted_at: "2026-01-01T00:00:00Z",
+  })) }));
+  for (const extra of ["", "&q=赛车", "&sort=favorites_7d"]) {
+    const params = new URLSearchParams("tool=A&tool=B&limit=1" + extra);
+    const { countQuery } = listQuery(params);
+    assert.equal(db.prepare(countQuery.sql).get(bindings(countQuery.args)).total, 2);
+  }
+  assert.equal(listQuery(new URLSearchParams("tool=A&cursor=2")).countQuery, undefined);
 });
 
 test("game types are optional, counted once and filterable across pages", () => {
@@ -126,7 +164,7 @@ test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
   assert.equal(db.prepare("SELECT total FROM catalog").get().total, ideas.length);
   assert.equal(list("q=滑板")[0].postid, "2136672703889482144");
   assert.ok(list("q=滑板")[0]._generated_at);
-  assert.ok(list("platform=browser&lang=en&model=opus+5.6").length);
+  assert.ok(list("platform=browser&model=opus+5.6").length);
   assert.ok(
     list("tool=three.js&tool=blender").every((idea) =>
       idea.tools.some((t) => ["three.js", "blender"].includes(t.toLowerCase())),
@@ -209,6 +247,11 @@ test("POST /save logs one count summary per committed batch, including duplicate
   const idea = { postid: "1", title: "Game", posted_at: "2026-01-01T00:00:00Z" };
   const other = { ...idea, postid: "2" };
   assert.equal((await save([{}])).status, 400);
+  for (const prompt of [42, ["text"], {}, "bad\0text"]) {
+    const response = await save([idea, { ...other, prompt }]);
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { detail: "Invalid prompt" });
+  }
   for (const [ideas, added, skipped] of [
     [[idea], 1, 0],
     [[idea, other, other], 1, 2],

@@ -288,9 +288,9 @@ export function IdeaDetail({
             {[
               idea.who,
               when(idea.posted_at),
-              named(LANG_LABEL, idea.source_lang),
-              named(EVIDENCE_LABEL, idea.evidence),
-            ].join(" · ")}
+              idea.source_lang && named(LANG_LABEL, idea.source_lang),
+              idea.evidence && named(EVIDENCE_LABEL, idea.evidence),
+            ].filter(Boolean).join(" · ")}
           </Dialog.Description>
         </div>
         <Dialog.Close className="key key-square" aria-label="关闭">

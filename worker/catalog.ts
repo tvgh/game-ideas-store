@@ -42,12 +42,13 @@ export type NormalizedIdea = {
     who: string;
     llm: string;
     highlight: string;
-    hype_note: string | null;
+    prompt: string;
+    hype_note?: string | null;
     models: string[];
     tools: string[];
     platform: string;
-    source_lang: string;
-    evidence: string;
+    source_lang?: string;
+    evidence?: string;
     media_url: string | null;
     post_url: string | null;
     repo_url: string | null;
@@ -66,7 +67,7 @@ function buildIdeaProjection(payload: NormalizedIdea["payload"], stamp: number):
     model: payload.models.map(canonModel),
     tool: payload.tools,
     platform: [payload.platform],
-    lang: [payload.source_lang],
+    lang: payload.source_lang ? [payload.source_lang] : [],
     has: [payload.play_url ? "play" : "", payload.repo_url ? "repo" : ""].filter(Boolean),
   };
   const tags = Object.entries(groups).flatMap(([kind, items]) =>
@@ -90,6 +91,15 @@ function buildIdeaProjection(payload: NormalizedIdea["payload"], stamp: number):
   return { payload, tags, stamp, search };
 }
 
+// Keep older submissions readable without adding their fields to new records.
+function legacyFields(raw: Item, read: typeof string) {
+  return {
+    ...(raw.source_lang !== undefined && { source_lang: read(raw.source_lang, "source_lang", 80) || "unspecified" }),
+    ...(raw.evidence !== undefined && { evidence: read(raw.evidence, "evidence", 80) }),
+    ...(raw.hype_note !== undefined && { hype_note: read(raw.hype_note, "hype_note") || null }),
+  };
+}
+
 export function normalizeIdea(
   raw: unknown,
   defaults: { window?: string | null; generated?: string | null } = {},
@@ -102,8 +112,12 @@ export function normalizeIdea(
   const stamp = Date.parse(posted_at);
   if (!title || !Number.isFinite(stamp) || stamp < 0 || stamp > 9000000000000)
     throw new Invalid("Missing title or invalid posted_at");
+  // Prompts can contain formatted text. Preserve whitespace within the request size limit.
+  const prompt = raw.prompt ?? "";
+  if (typeof prompt !== "string" || prompt.includes("\0")) throw new Invalid("Invalid prompt");
   const payload: NormalizedIdea["payload"] = {
     ...raw,
+    ...legacyFields(raw, string),
     postid: raw.postid,
     title,
     game_type: string(raw.game_type, "game_type", 80),
@@ -111,12 +125,10 @@ export function normalizeIdea(
     who: string(raw.who, "who", 200),
     llm: string(raw.llm, "llm"),
     highlight: string(raw.highlight, "highlight"),
-    hype_note: string(raw.hype_note, "hype_note") || null,
+    prompt,
     models: labels(raw.models),
     tools: labels(raw.tools),
     platform: string(raw.platform, "platform", 80) || "unspecified",
-    source_lang: string(raw.source_lang, "source_lang", 80) || "unspecified",
-    evidence: string(raw.evidence, "evidence", 80),
     media_url: link(raw.media_url),
     post_url: link(raw.post_url),
     repo_url: link(raw.repo_url),
@@ -145,6 +157,7 @@ export function projectStoredPayload(payloadText: string, fallbackStamp: number)
   return buildIdeaProjection(
     {
       ...parsed,
+      ...legacyFields(parsed, safeStr),
       postid: safeStr(parsed.postid),
       title: safeStr(parsed.title),
       game_type: safeStr(parsed.game_type),
@@ -152,12 +165,10 @@ export function projectStoredPayload(payloadText: string, fallbackStamp: number)
       who: safeStr(parsed.who),
       llm: safeStr(parsed.llm),
       highlight: safeStr(parsed.highlight),
-      hype_note: safeStr(parsed.hype_note) || null,
+      prompt: typeof parsed.prompt === "string" ? parsed.prompt : "",
       models: safeArr(parsed.models),
       tools: safeArr(parsed.tools),
       platform: safeStr(parsed.platform) || "unspecified",
-      source_lang: safeStr(parsed.source_lang) || "unspecified",
-      evidence: safeStr(parsed.evidence),
       media_url: safeStr(parsed.media_url) || null,
       post_url: safeStr(parsed.post_url) || null,
       repo_url: safeStr(parsed.repo_url) || null,
@@ -261,6 +272,15 @@ export function listQuery(params: URLSearchParams, now = Date.now()) {
         AND f.value IN (${values.map(bind).join(",")}) AND f.idea_id=i.id)`);
     }
   }
+  // Capture the matching set before sort and pagination add parameters.
+  const predicates = [...where];
+  if (branches.length) predicates.push("(" + branches.join(" OR ") + ")");
+  const countQuery = !after && predicates.length
+    ? {
+        sql: `SELECT COUNT(DISTINCT ${timeline}) AS total FROM ${from} WHERE ${predicates.join(" AND ")}`,
+        args: [...args],
+      }
+    : undefined;
   const metricExpr =
     sort === "favorites"
       ? "(SELECT count(*) FROM favorites f WHERE f.postid = i.postid)"
@@ -288,7 +308,7 @@ export function listQuery(params: URLSearchParams, now = Date.now()) {
     const sql = `SELECT payload, CAST(metric_count AS TEXT) || ':' || CAST(sort_id AS TEXT) AS cursor FROM (
       ${parts.join(" UNION ")}
     ) ${afterClause} ORDER BY metric_count DESC, sort_id DESC LIMIT ${bind(limit + 1)} OFFSET ${bind(offset)}`;
-    return { sql, args, limit, offset };
+    return { sql, args, limit, offset, countQuery };
   }
   if (after) {
     if (!/^\d{1,19}$/.test(after) || offset) throw new Invalid("Invalid cursor");
@@ -302,5 +322,5 @@ export function listQuery(params: URLSearchParams, now = Date.now()) {
   const sql = `SELECT payload,cursor FROM (
     ${parts.join(" UNION ")} ORDER BY sort_key ${dir} LIMIT ${bind(limit + 1)} OFFSET ${bind(offset)}
   )`;
-  return { sql, args, limit, offset };
+  return { sql, args, limit, offset, countQuery };
 }

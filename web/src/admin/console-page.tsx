@@ -624,8 +624,10 @@ function GameEditorDialog({
                 who: who.trim(),
                 game_type: typeVal.trim(),
                 platform: platform.trim() || "unspecified",
-                source_lang: initial?.source_lang || "zh",
-                evidence: playUrl.trim() ? "playable" : (initial?.evidence || ""),
+                source_lang: initial ? initial.source_lang : "zh",
+                evidence: playUrl.trim() && (!initial || initial.evidence !== undefined)
+                  ? "playable"
+                  : initial?.evidence,
                 models: splitCsv(modelsText),
                 tools: splitCsv(toolsText),
                 play_url: playUrl.trim() || null,
@@ -634,7 +636,7 @@ function GameEditorDialog({
                 media_url: mediaUrl.trim() || null,
                 highlight: highlight.trim(),
                 llm: llm.trim(),
-                hype_note: hypeNote.trim() || null,
+                hype_note: hypeNote.trim() || (initial?.hype_note === undefined ? undefined : null),
               });
             }}
           >

@@ -170,11 +170,10 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   const SortIcon = currentSort.Icon;
   const showAll = !filters.q && !hasFilters(filters);
   const heading = showAll ? "全部游戏" : filters.q ? "搜索结果" : "筛选结果";
+  const matched = showAll ? first?.total : first?.filtered_total;
   const resultCount = catalog.isPlaceholderData
     ? "更新中…"
-    : showAll
-      ? (first?.total ?? 0).toLocaleString("zh-CN") + " 款"
-      : "已显示 " + filtered.length + " 款";
+    : matched === undefined ? "" : matched.toLocaleString("zh-CN") + " 款";
 
   function showIdeaById(postid: string) {
     const trigger = document.activeElement;
@@ -428,7 +427,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
           />
         ) : (
           <>
-            <div className="catalog-toolbar max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
+            <div className="max-md:pt-3">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-4 pb-3">
                 <div className="flex flex-wrap items-baseline gap-3">
                   <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">

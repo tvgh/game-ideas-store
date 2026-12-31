@@ -520,9 +520,6 @@ html.mobile {
 .mobile body {
   padding: var(--safe-top) var(--safe-side) var(--safe-bottom);
 }
-.mobile .catalog-toolbar {
-  top: var(--safe-top);
-}
 .mobile .modal {
   width: min(46rem, 100% - 2rem - 2 * var(--safe-side));
   max-height: calc(100dvh - 2.5rem - var(--safe-top) - var(--safe-bottom));

@@ -7,14 +7,15 @@ export type Idea = {
   models: string[];
   tools: string[];
   platform: string;
-  source_lang: string;
-  evidence: string;
+  source_lang?: string;
+  evidence?: string;
   highlight: string;
-  hype_note: string | null;
+  hype_note?: string | null;
   post_url: string;
   play_url: string | null;
   media_url: string | null;
   repo_url: string | null;
+  prompt?: string;
   posted_at: string;
   _window?: string | null;
   _generated_at?: string | null;

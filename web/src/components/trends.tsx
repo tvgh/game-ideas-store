@@ -414,7 +414,7 @@ export function TrendsView({
   return (
     <HintContext.Provider value={{ activeId, open, scheduleClose }}>
       <div>
-        <div className="catalog-toolbar max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:bg-paper/95 max-md:px-4 max-md:pt-3 max-md:backdrop-blur-sm">
+        <div className="max-md:pt-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-3 border-b-4 pb-3">
             <div className="flex flex-wrap items-baseline gap-3">
               <h2 id="games-title" className="text-[22px] leading-tight font-black tracking-tight md:text-4xl">

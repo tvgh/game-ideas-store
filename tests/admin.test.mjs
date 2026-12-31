@@ -365,6 +365,7 @@ test("admin game management creates, edits, deletes games while keeping FTS5, fa
         play_url: "https://example.org/play-cat",
         repo_url: "https://github.com/example/cat",
         highlight: "用量子叠加态解开迷宫",
+        prompt: "  让猫咪同时出现在两个房间。\n",
       },
     }),
   );
@@ -436,6 +437,8 @@ test("admin game management creates, edits, deletes games while keeping FTS5, fa
   assert.equal(editRes.status, 200);
   const edited = (await editRes.json()).game;
   assert.equal(edited.title, "星际飞船指挥官");
+  assert.equal(edited.prompt, "  让猫咪同时出现在两个房间。\n");
+  for (const key of ["source_lang", "evidence", "hype_note"]) assert.equal(key in edited, false);
   assert.equal(edited.favorites_count, 1);
 
   // Verify public search FTS5 & facets & daily_tags updated cleanly without stale tokens or double-counting
@@ -451,7 +454,6 @@ test("admin game management creates, edits, deletes games while keeping FTS5, fa
     [
       ["game_type", "策略", 1],
       ["has", "play", 1],
-      ["lang", "unspecified", 1],
       ["model", "claude opus 5.6", 1],
       ["platform", "browser", 1],
       ["tool", "godot", 1],

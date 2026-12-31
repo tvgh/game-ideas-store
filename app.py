@@ -41,14 +41,15 @@ class Idea(BaseModel):
     models: List[str]
     tools: List[str]
     platform: str
-    source_lang: str
-    evidence: str
+    source_lang: Optional[str] = None
+    evidence: Optional[str] = None
     highlight: str
     hype_note: Optional[str] = None
     post_url: str
     play_url: Optional[str] = None
     media_url: Optional[str] = None
     repo_url: Optional[str] = None
+    prompt: Optional[str] = ""
     posted_at: str
     class Config:
         extra = "allow"

@@ -68,13 +68,18 @@ async function read(url: URL, db: D1Database) {
   if (!stats) throw new Error("Catalog unavailable");
   if (url.pathname === "/stats") return json({ ...stats, total_ideas: stats.total, store_path: "d1:ideas" });
 
-  const { sql, args, limit, offset } = listQuery(url.searchParams);
+  const { sql, args, limit, offset, countQuery } = listQuery(url.searchParams);
   const { results } = await db
     .prepare(sql)
     .bind(...args)
     .all<{ payload: string; cursor: string }>();
   const page = results.slice(0, limit);
   const end = page.at(-1);
+  const filteredTotal = countQuery
+    ? !offset && results.length <= limit
+      ? page.length
+      : await db.prepare(countQuery.sql).bind(...countQuery.args).first<number>("total")
+    : undefined;
   const facets =
     url.searchParams.get("facets") === "1" && !url.searchParams.has("cursor")
       ? (
@@ -87,6 +92,7 @@ async function read(url: URL, db: D1Database) {
       : undefined;
   return json({
     total: stats.total,
+    filtered_total: filteredTotal,
     offset,
     limit,
     ideas: page.map((row) => JSON.parse(row.payload)),
