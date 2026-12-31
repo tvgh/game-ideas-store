@@ -75,7 +75,9 @@ gh run list --event push --commit "$sha" --json headBranch,headSha,conclusion,ur
 gh release view "$tag" --json tagName,url,assets
 ```
 
-- 只响应新建标签。需要重试时在 Actions 重新运行失败的任务。代码改动后使用新版本号，避免移动已发布的标签。旧提交使用该提交当时的工作流配置。
+- 只响应新建标签。代码改动后使用新版本号，避免移动已发布的标签。旧提交使用该提交当时的工作流配置。
+- [iOS 运行器重试](.github/workflows/retry-ios-runner.yml) 在默认分支监听 Mobile apps 的首次失败。仅当 GitHub 明确报告未分配托管运行器、iOS 没有执行任何步骤且同批 Android 已成功或未安排时，自动重跑一次 iOS，成功后按原流程归档。排队期间不会重复提交。此流程也适用于手动打包。
+- 已启动构建、手动取消或重试后仍失败时，查看 Actions 的失败步骤。若 macOS 容量仍不足，待供应恢复后在原运行页面单独重跑 iOS，或执行 `gh run rerun <运行 ID> --job <iOS 任务 ID>`。不要删除或移动原标签。
 - `web-`、`server-`、`ota-` 与主站发布共用队列。标签代码若与远端 `main` 不一致，工作流会停止，文档和旧服务 JSON 数据差异除外。标签触发与分支触发独立，同一个提交若已自动发布，再推送网站或热更新标签会重发对应内容。
 - `web-` 和 `ota-` 要求 `MOBILE_UPDATES_ENABLED=true`。若发布期间前端已变化，旧包不会覆盖当前更新清单。构建号来自提交时间，同一提交换标签不会让手机重复安装。业务回滚应撤销代码并用更新的提交发布。
 
