@@ -387,10 +387,10 @@ function RelatedThumbnail({ idea }: { idea: Idea }) {
     return (
       <div
         aria-hidden="true"
-        className="flex aspect-video w-full items-center justify-center border-b-2 bg-paper"
+        className="related-thumb related-thumb-fallback"
         style={{ backgroundImage: "radial-gradient(#0002 1px, transparent 1px)", backgroundSize: "10px 10px" }}
       >
-        <Gamepad2 className="size-10 -rotate-12 fill-accent" strokeWidth={1.7} />
+        <Gamepad2 className="-rotate-12 fill-accent" strokeWidth={1.7} />
       </div>
     );
   }
@@ -400,7 +400,7 @@ function RelatedThumbnail({ idea }: { idea: Idea }) {
   const src = video ? mirror?.preview : mirrorFailed ? url : (mirror?.preview ?? url);
   if (!src || failed) {
     return (
-      <div aria-hidden="true" className="flex aspect-video w-full items-center justify-center border-b-2 bg-paper text-muted">
+      <div aria-hidden="true" className="related-thumb related-thumb-fallback text-muted">
         <ImageOff size={18} />
       </div>
     );
@@ -411,7 +411,7 @@ function RelatedThumbnail({ idea }: { idea: Idea }) {
       alt=""
       loading="lazy"
       referrerPolicy="no-referrer"
-      className="aspect-video w-full border-b-2 bg-paper object-cover"
+      className="related-thumb"
       onError={() => {
         if (!video && mirror && !mirrorFailed) setMirrorFailed(true);
         else setFailed(true);
@@ -447,8 +447,8 @@ function RelatedIdeas({ postid, onSelect }: { postid: string; onSelect?: (idea: 
         <div className="related-track" aria-hidden="true">
           {Array.from({ length: 3 }, (_, i) => (
             <div key={i} className="related-card">
-              <div className="aspect-video w-full border-b-2 bg-paper" />
-              <div className="space-y-2 p-2.5">
+              <div className="related-thumb bg-paper" />
+              <div className="related-card-copy space-y-2">
                 <div className="h-4 w-4/5 bg-paper" />
                 <div className="h-3 w-1/2 bg-paper" />
               </div>
@@ -464,22 +464,24 @@ function RelatedIdeas({ postid, onSelect }: { postid: string; onSelect?: (idea: 
             return (
               <article key={item.postid} className="related-card">
                 <RelatedThumbnail key={item.media_url} idea={item} />
-                <h4 className="px-2.5 pt-2.5 text-sm leading-snug font-extrabold">
-                  <a
-                    href={gameLink(item.postid)}
-                    className="related-card-link"
-                    onClick={(event) => {
-                      if (!onSelect || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
-                        return;
-                      }
-                      event.preventDefault();
-                      onSelect(item);
-                    }}
-                  >
-                    {item.title}
-                  </a>
-                </h4>
-                <p className="mt-auto truncate px-2.5 pt-1.5 pb-2.5 text-xs font-bold text-muted">{meta}</p>
+                <div className="related-card-copy">
+                  <h4 className="text-sm leading-snug font-extrabold wrap-anywhere">
+                    <a
+                      href={gameLink(item.postid)}
+                      className="related-card-link"
+                      onClick={(event) => {
+                        if (!onSelect || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
+                          return;
+                        }
+                        event.preventDefault();
+                        onSelect(item);
+                      }}
+                    >
+                      {item.title}
+                    </a>
+                  </h4>
+                  <p className="mt-auto truncate pt-1 text-xs font-bold text-muted">{meta}</p>
+                </div>
               </article>
             );
           })}
