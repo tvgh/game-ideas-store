@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   adjustBlur,
   coverOrder,
-  DEFAULT_BLUR,
+  randomBlur,
   headerCovers,
   MAX_BLUR,
   randomCursor,
@@ -13,9 +13,10 @@ import {
 } from "../web/src/lib/header-cover.ts";
 
 test("header blur moves in steps of two within its range", () => {
-  assert.equal(DEFAULT_BLUR, 12);
-  assert.equal(adjustBlur(DEFAULT_BLUR, -1), DEFAULT_BLUR - 2);
-  assert.equal(adjustBlur(DEFAULT_BLUR, 1), DEFAULT_BLUR + 2);
+  assert.equal(randomBlur(() => 0), 12);
+  assert.equal(randomBlur(() => 0.5), 24);
+  assert.equal(adjustBlur(12, -1), 10);
+  assert.equal(adjustBlur(24, 1), 26);
   assert.equal(adjustBlur(0, -1), 0);
   assert.equal(adjustBlur(MAX_BLUR, 1), MAX_BLUR);
 });

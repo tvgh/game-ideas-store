@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { fetchPage, fetchTotal, refreshNotice, type Filters } from "../lib/filters";
-import { adjustBlur, DEFAULT_BLUR } from "../lib/header-cover";
+import { adjustBlur, randomBlur } from "../lib/header-cover";
 import type { Idea } from "../lib/ideas";
 import { fetchTrends, type TrendDays, type TrendKind } from "../lib/trends";
 import { recordSearchClick } from "../lib/game-link";
@@ -79,7 +79,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
   const [submitOpen, setSubmitOpen] = useState(false);
   const [coverGeneration, setCoverGeneration] = useState(0);
-  const [blur, setBlur] = useState(DEFAULT_BLUR);
+  const [blur, setBlur] = useState(randomBlur);
   const stepBlur = (direction: -1 | 1) => setBlur((value) => adjustBlur(value, direction));
   const loadMore = useRef<HTMLDivElement>(null);
   const recordedSearchClicks = useRef<Set<string>>(new Set());
@@ -302,6 +302,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                 aria-label="随机看一款游戏"
                 disabled={!filtered.length || catalog.isPlaceholderData}
                 onClick={() => {
+                  setBlur(randomBlur());
                   setCoverGeneration((n) => n + 1);
                   showIdea(filtered[Math.floor(Math.random() * filtered.length)]);
                 }}
