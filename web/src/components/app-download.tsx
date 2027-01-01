@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, Download, Smartphone } from "lucide-react";
+import { Download, Smartphone } from "lucide-react";
 import qr from "./android-download.svg";
 
 const origin = "https://download.gameidea.net";
@@ -102,14 +102,14 @@ export function AppDownload() {
       <button
         ref={button}
         type="button"
-        className="key bg-accent"
+        className="key key-square bg-accent"
+        aria-label="下载 APP"
+        title="下载 APP"
         aria-expanded={!!open}
         aria-controls={open ? id : undefined}
         onClick={() => setOpen(open === "pinned" ? null : "pinned")}
       >
-        <Smartphone size={18} strokeWidth={2.5} aria-hidden="true" />
-        下载 APP
-        <ChevronDown size={16} className={open ? "rotate-180" : ""} aria-hidden="true" />
+        <Smartphone size={20} aria-hidden="true" />
       </button>
       {open && <DownloadPanel id={id} />}
     </div>
