@@ -1,6 +1,194 @@
 {
   "ideas": [
     {
+      "postid": 2138802969336508565,
+      "title": "用ChatGPT、Claude和Muse制作的可玩新年贺卡：包含年贺电影、抽签和找Chapy迷你游戏",
+      "who": "@GuchyWorks",
+      "llm": "与ChatGPT、Claude、Muse三个AI一起制作的可玩年贺状",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "新年贺卡形式的可玩作品，包含年贺电影、神社抽签和寻找Chapy的迷你游戏，由三个AI共同完成",
+      "hype_note": null,
+      "post_url": "https://x.com/GuchyWorks/status/2138802969336508565",
+      "play_url": "https://claude.ai/artifact/6Xdd45KJP8uWbqBQyAvezg",
+      "media_url": "https://pbs.twimg.com/media/Ha6N2FmboAAQIpC.jpg",
+      "repo_url": null,
+      "posted_at": "2027-01-01T01:02:19Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138802265716572425,
+      "title": "D-Day: The Longest Dawn：在海岸碉堡中抵御三波战斗机和轰炸机并射击来袭炮弹的浏览器游戏",
+      "who": "@hiroaki_art",
+      "llm": "用GPT-6.3 Astra、Codex和Three.js构建的AI浏览器游戏",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Codex",
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家在海岸碉堡中防守三波战斗机和轰炸机，需在炮弹击中前将其击落，支持手机或桌面免费游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/hiroaki_art/status/2138802265716572425",
+      "play_url": "https://play.superfuko.com/game/d-day-the-longest-dawn",
+      "media_url": "https://video.twimg.com/amplify_video/2138802214688722944/vid/avc1/1080x1298/PM6RaTbHDfatoo28.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T00:59:31Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138794694469681473,
+      "title": "实时3D迪士尼乐园浏览器体验：包含真实骑乘等待时间、匹配当日的人群、安纳海姆天气和1955时间机器",
+      "who": "@kylegrieder_",
+      "llm": "用Three.js、TypeScript和Claude制作的非官方粉丝项目",
+      "models": [],
+      "tools": [
+        "Three.js",
+        "TypeScript"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "浏览器中的实时3D迪士尼乐园，显示真实骑乘等待、当日人群、安纳海姆天气，并支持1955时间机器和骑乘跟随",
+      "hype_note": null,
+      "post_url": "https://x.com/kylegrieder_/status/2138794694469681473",
+      "play_url": "https://disneyland.kyleg.net",
+      "media_url": "https://video.twimg.com/amplify_video/2138794545542565888/vid/avc1/1280x720/H54vps9LtKJx7vuO.mp4?tag=14",
+      "repo_url": null,
+      "posted_at": "2027-01-01T00:29:26Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138785622684729512,
+      "title": "Ironfall Ridge：在阿尔卑斯山上摧毁燃烧飞艇三个引擎的浏览器游戏",
+      "who": "@hiroaki_art",
+      "llm": "用ChatGPT Astra、Codex和Three.js构建的AI游戏",
+      "models": [
+        "ChatGPT Astra"
+      ],
+      "tools": [
+        "Codex",
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "玩家需摧毁阿尔卑斯山上燃烧飞艇的三个引擎，可在浏览器、手机或桌面免费游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/hiroaki_art/status/2138785622684729512",
+      "play_url": "https://play.superfuko.com/game/ironfall-ridge",
+      "media_url": "https://video.twimg.com/amplify_video/2138775670524194816/vid/avc1/1080x1298/CwAHB6kZlKRXC3Nl.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T23:53:23Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138778420020723776,
+      "title": "Planet Forest：由Claude Opus 5.6在Claude Code中一小时内构建的小型浏览器游戏",
+      "who": "@SamGCoder",
+      "llm": "两个Claude Opus 5.6会话在Claude Code中分别构建一个小型浏览器游戏，并相互查看对方工作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "两个独立会话的Claude Opus 5.6在Claude Code中各完成一个小型浏览器游戏，每15分钟可查看对方进展，一小时内发布到Spawn",
+      "hype_note": null,
+      "post_url": "https://x.com/SamGCoder/status/2138778420020723776",
+      "play_url": "https://www.spawn.co/@samgcoder/planet-forest",
+      "media_url": "https://video.twimg.com/amplify_video/2138778188952256512/vid/avc1/1280x720/WUi519Tm53CNSQ_z.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T23:24:46Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138778420020723777,
+      "title": "Glassfall：由Claude Opus 5.6在Claude Code中一小时内构建的另一小型浏览器游戏",
+      "who": "@SamGCoder",
+      "llm": "两个Claude Opus 5.6会话在Claude Code中分别构建一个小型浏览器游戏，并相互查看对方工作",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Claude Code"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "与Planet Forest同一帖中的第二个游戏，由并行的Claude Opus 5.6会话在一小时内完成并发布",
+      "hype_note": null,
+      "post_url": "https://x.com/SamGCoder/status/2138778420020723776",
+      "play_url": "https://www.spawn.co/@samgcoder/glassfall",
+      "media_url": "https://video.twimg.com/amplify_video/2138778188952256512/vid/avc1/1280x720/WUi519Tm53CNSQ_z.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T23:24:46Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138777239647113478,
+      "title": "黄石公园Three.js游戏：使用真实USGS激光雷达地形的老鹰飞越大棱镜温泉体验",
+      "who": "@BrenBuilds",
+      "llm": "用Opus 5.6和Astra 6.3构建的three.js游戏",
+      "models": [
+        "Opus 5.6",
+        "Astra 6.3"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "新增老鹰飞越大棱镜温泉，地形使用真实USGS激光雷达数据，由Opus 5.6和Astra 6.3构建",
+      "hype_note": null,
+      "post_url": "https://x.com/BrenBuilds/status/2138777239647113478",
+      "play_url": "https://bison-breakaway.brenhq.com/",
+      "media_url": "https://video.twimg.com/amplify_video/2138776263690985472/vid/avc1/1920x1080/o0Rv7OoTR44mg2pT.mp4",
+      "repo_url": null,
+      "posted_at": "2026-12-31T23:20:05Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
+      "postid": 2138743991319384272,
+      "title": "Opus一键重制的Stroke 3 over Baghdad浏览器游戏：注重细节和控制的飞行射击体验",
+      "who": "@m0x1n",
+      "llm": "让Opus重制'Stroke 3 over Baghdad'，一键完成并喜欢细节和控制",
+      "models": [
+        "Opus"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "用Opus一键重制经典游戏，注重细节和控制，作为Claude artifact可直接游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/m0x1n/status/2138743991319384272",
+      "play_url": "https://claude.ai/artifact/2KMm3NZs8qEQDfHgtbhaVD",
+      "media_url": "https://pbs.twimg.com/media/Ha5YCUwXgAAdAtd.jpg",
+      "repo_url": null,
+      "posted_at": "2026-12-31T21:07:58Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2026-12-31T17:10:00-08:00"
+    },
+    {
       "postid": 2138619804999434680,
       "title": "Experience the Luxury of Ao Luek, Krabi: playable WebGPU Arch Viz experience in the browser",
       "who": "@iantic3d",
@@ -81833,7 +82021,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-31T13:00:00Z",
-  "last_updated": "2026-12-31T13:01:35.895040+00:00",
-  "total_count": 4348
+  "last_generated_at": "2026-12-31T17:10:00-08:00",
+  "last_updated": "2027-01-01T01:13:25.684034+00:00",
+  "total_count": 4356
 }
