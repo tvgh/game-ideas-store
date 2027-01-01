@@ -438,7 +438,7 @@
   }
 
   @media (hover: hover) {
-    .key:not(:disabled):hover,
+    .key:not(:disabled):not(:where(.console-tab[aria-selected="true"])):hover,
     .title-stamp:hover {
       translate: -1px -1px;
       background-color: var(--color-accent);

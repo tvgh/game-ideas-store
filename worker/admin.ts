@@ -66,6 +66,23 @@ async function hasTable(db: D1Database, tableName: string): Promise<boolean> {
   return Boolean(row?.ok);
 }
 
+async function listImports(url: URL, db: D1Database) {
+  const offset = parseIntParam(url.searchParams.get("offset"), 0, 0, 100_000_000);
+  const limit = parseIntParam(url.searchParams.get("limit"), 20, 1, 50);
+  if (offset === null || limit === null) return fail(400, "Invalid pagination");
+  const [summary, page] = await db.batch<Record<string, unknown>>([
+    db.prepare(`SELECT count(*) AS batches, coalesce(sum(received),0) AS received,
+      coalesce(sum(added),0) AS added, coalesce(sum(updated),0) AS updated,
+      coalesce(sum(skipped),0) AS skipped FROM import_batches`),
+    db.prepare(`SELECT id, timestamp, received, added, updated, skipped, details
+      FROM import_batches ORDER BY id DESC LIMIT ? OFFSET ?`).bind(limit, offset),
+  ]);
+  return json({
+    summary: summary.results[0],
+    batches: page.results.map(({ details, ...row }) => ({ ...row, details: JSON.parse(String(details)) })),
+  });
+}
+
 async function getAdminStats(db: D1Database, env: RoleEnv) {
   const now = Date.now();
   const today = epochToDay(now);
@@ -805,6 +822,7 @@ async function deleteGame(db: D1Database, postid: string) {
 export function isAdminRoute(pathname: string): boolean {
   return (
     pathname === "/api/admin/analytics" ||
+    pathname === "/api/admin/imports" ||
     pathname === "/api/admin/stats" ||
     pathname === "/api/admin/users" ||
     /^\/api\/admin\/users\/[0-9a-fA-F-]{1,64}(?:\/(?:role|sessions))?$/.test(pathname) ||
@@ -831,6 +849,9 @@ export async function handleAdmin(
     const path = url.pathname;
     if (path === "/api/admin/analytics") {
       return request.method === "GET" ? analyticsReport(request, url, env) : fail(405, "GET required");
+    }
+    if (path === "/api/admin/imports") {
+      return request.method === "GET" ? await listImports(url, db) : fail(405, "GET required");
     }
     if (path === "/api/admin/stats") {
       return request.method === "GET" ? await getAdminStats(db, env) : fail(405, "GET required");

@@ -25,6 +25,6 @@ for (let i = 0; i < ordered.length; i += 25) {
     }),
   });
   if (!response.ok) throw new Error("Import stopped at row " + i + ", HTTP " + response.status);
-  const { added, skipped, total } = await response.json();
-  console.log({ added, skipped, total });
+  const { added, updated, skipped, total } = await response.json();
+  console.log({ added, updated, skipped, total });
 }

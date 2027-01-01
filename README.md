@@ -6,6 +6,8 @@ React、Vite、Tailwind、TanStack Router 和 TanStack Query 构建展示页。C
 
 ## 外部系统写入
 
+管理员可在「后台控制台 → 游戏入库统计」查看每批插入、跳过、覆盖条数和涉及的游戏 ID。点击时间展开明细，点击 ID 查看当前游戏。
+
 在项目根目录运行 `npm run logs:imports` 查看最近 24 小时的[线上批量导入日志](CLOUDFLARE.md#批量写入日志)，或打开 [Cloudflare 线上日志](https://dash.cloudflare.com/?to=/:account/workers/services/view/ke-wan-ji/production/observability/logs) 筛选 `event = save_batch`。
 
 向 `https://ke-wan-ji.yiche.workers.dev/save` 发送 POST 请求。把生产密钥放在调用方的服务端密钥管理中，并通过 `Authorization: Bearer <SAVE_API_KEY>` 传入。避免把密钥放进前端或 URL。
@@ -18,14 +20,16 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 ```
 
 - 请求体沿用 [sample.json](sample.json) 的 `generated_at`、`window`、`ideas` 结构。单次最多 1000 条，请求体不超过 512 KiB。
-- 每条至少提供 `postid`、`title`、`posted_at`。日期使用带时区的 ISO 8601 格式。链接仅允许 HTTP 或 HTTPS。整批校验通过后才写入，记录内容会公开展示。
+- 新增游戏至少提供 `postid`、`title`、`posted_at`。日期使用带时区的 ISO 8601 格式。链接仅允许 HTTP 或 HTTPS。整批校验通过后才写入，记录内容会公开展示。
 - `game_type` 可选，填写单个游戏类型，如 `"模拟"` 或 `"竞技"`，最多 80 个字符。保存时去除首尾空白，缺失、`null` 或空白按未注明处理，不计入类型筛选项。
-- `ideas[].prompt` 是可选的提示词字符串，保留原文中的空格和换行。缺失或为 `null` 时保存为 `""`。列表和详情接口会公开返回提示词，请勿提交敏感信息。
+- `ideas[].prompt` 是可选的提示词字符串，保留原文中的空格和换行。新增时缺失或为 `null` 则保存为 `""`。列表和详情接口会公开返回提示词，请勿提交敏感信息。
 - 新请求无需传 `source_lang`、`evidence` 和 `hype_note`。旧请求仍可携带这三个字段，未提交的字段不会补写。
 - 建议把 `postid` 作为十进制字符串发送，例如 `"2136465732909281480"`。接口也接受未丢失精度的整数原文。JavaScript 调用方应在读取源数据时就保留字符串。
-- 按 `postid` 只新增，重复提交不会覆盖已有内容。返回 `added`、`skipped`、`total`、`added_postids` 等字段。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
-- 可用 `GET /ideas/<postid>` 立即验证写入。列表 API 默认缓存首屏一分钟，网页请求首屏时用 `fresh=1` 绕过缓存。页面在前台每 30 秒及切回标签页时检查 `/stats`，总数变化后自动更新已加载的列表和筛选计数。也可点击刷新按钮立即更新。每页加载 20 款，“已收录”表示全库总数，“已显示”表示当前已加载的款数。
-- 成功写入应返回 JSON，包含 `status: "ok"`、`backend: "d1"` 和 `added`、`skipped` 计数。不要向 Render 静态站发送密钥或写入请求。它没有配置 `/save` 转发，可能返回空的 HTTP 200。
+- 重复 `postid` 按字段合并。新的非空值替换旧值，空白字符串、空数组、空对象、`null` 和缺失字段保留旧值。非空数组整体替换。只有批次时间或采集窗口变化、内容相同时跳过。同一批内按提交顺序处理，同一 ID 可以先插入再覆盖。
+- 已有游戏可以仅提交 ID 和要补充的字段，例如 `{"ideas":[{"postid":"123","prompt":"生成一片森林"}]}`。新 ID 缺少标题或发布时间会导致整批校验失败。无凭据或凭据错误返回 401，格式错误返回 400，超出字节限制返回 413。
+- 成功返回 JSON，含 `status: "ok"`、`backend: "d1"`、`total` 及本批 `received = added + updated + skipped`。三个结果列表分别为 `added_postids`、`updated_postids`、`skipped_postids`，`updated_fields` 逐项对应覆盖的 ID。只有插入会增加全库数量。
+- 可用 `GET /ideas/<postid>` 立即验证写入。列表 API 默认缓存首屏一分钟，网页用 `fresh=1` 绕过缓存。在已打开的页面点击「刷新游戏目录」即可重新取数。页面没有定时轮询，距上次总数检查满两小时后切回标签页会再次检查总数，单纯覆盖不会引起总数变化。
+- 不要向 Render 静态站发送密钥或写入请求。它没有配置 `/save` 转发，可能返回空的 HTTP 200。
 
 ## 媒体和费用
 
@@ -42,6 +46,7 @@ curl --fail-with-body https://ke-wan-ji.yiche.workers.dev/save \
 | `GET /ideas?limit=20&cursor=...` | 使用上页的字符串游标继续，保留原筛选和排序条件 |
 | `GET /ideas?sort=oldest&facets=1` | 最早在前，首屏附带全库标签计数 |
 | `GET /ideas?q=滑板&platform=browser` | 按标题、作者、玩法等全文检索，结合筛选 |
+| `GET /ideas?prompt=1` | 只返回有提示词的游戏，排除空白文本。可与 `playable=1`、`repo=1` 同时使用，须满足所有选中的资源条件 |
 | `GET /ideas?game_type=动作&game_type=策略&playable=1` | 查询可试玩的动作或策略游戏，类型可多选，英文大小写不敏感 |
 | `GET /ideas?tool=blender&tool=three.js&lang=en&playable=1` | 同类标签取并集，不同类别取交集 |
 | `GET /ideas/2136672703889482144` | 单条详情，未收录时返回 404 |

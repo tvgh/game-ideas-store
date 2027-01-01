@@ -214,3 +214,23 @@ export async function fetchAnalytics(
     manual ? { "X-Analytics-Refresh": "1" } : undefined);
   return res.json();
 }
+
+type ImportCounts = { received: number; added: number; skipped: number; updated: number };
+export type ImportBatch = ImportCounts & {
+  id: number;
+  timestamp: string;
+  details: {
+    added_postids: string[];
+    updated_postids: string[];
+    skipped_postids: string[];
+    updated_fields: string[][];
+  };
+};
+
+export async function fetchAdminImports(user: string, offset: number, limit: number, signal: AbortSignal): Promise<{
+  summary: ImportCounts & { batches: number };
+  batches: ImportBatch[];
+}> {
+  const res = await apiRequest(`admin/imports?offset=${offset}&limit=${limit}`, "GET", signal, user);
+  return res.json();
+}

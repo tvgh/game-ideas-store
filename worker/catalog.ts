@@ -68,7 +68,11 @@ function buildIdeaProjection(payload: NormalizedIdea["payload"], stamp: number):
     tool: payload.tools,
     platform: [payload.platform],
     lang: payload.source_lang ? [payload.source_lang] : [],
-    has: [payload.play_url ? "play" : "", payload.repo_url ? "repo" : ""].filter(Boolean),
+    has: [
+      payload.play_url ? "play" : "",
+      payload.repo_url ? "repo" : "",
+      payload.prompt.trim() ? "prompt" : "",
+    ].filter(Boolean),
   };
   const tags = Object.entries(groups).flatMap(([kind, items]) =>
     Array.from(new Map(items.map((label) => [label.toLowerCase(), label])), ([value, label]) => ({
@@ -100,13 +104,17 @@ function legacyFields(raw: Item, read: typeof string) {
   };
 }
 
+function assertIdeaId(raw: unknown): asserts raw is Item & { postid: string } {
+  if (!record(raw) || typeof raw.postid !== "string" || !/^\d{1,30}$/.test(raw.postid)) {
+    throw new Invalid("Expected a decimal postid");
+  }
+}
+
 export function normalizeIdea(
   raw: unknown,
   defaults: { window?: string | null; generated?: string | null } = {},
 ): NormalizedIdea {
-  if (!record(raw) || typeof raw.postid !== "string" || !/^\d{1,30}$/.test(raw.postid)) {
-    throw new Invalid("Expected a decimal postid");
-  }
+  assertIdeaId(raw);
   const title = string(raw.title, "title", 512);
   const posted_at = string(raw.posted_at, "posted_at", 64);
   const stamp = Date.parse(posted_at);
@@ -180,7 +188,7 @@ export function projectStoredPayload(payloadText: string, fallbackStamp: number)
   );
 }
 
-export function parseBatch(text: string) {
+export function parseImport(text: string) {
   let input: unknown;
   try {
     // JSON.parse rounds 19-digit integer IDs. Read the original JSON token instead.
@@ -199,7 +207,16 @@ export function parseBatch(text: string) {
   const generated = string(input.generated_at ?? input.last_generated_at, "generated_at", 64) || null;
   if (generated && !Number.isFinite(Date.parse(generated))) throw new Invalid("Invalid generated_at");
   const window = string(input.window, "window", 200) || null;
-  const rows = input.ideas.map((raw: unknown) => normalizeIdea(raw, { window, generated }));
+  const ideas = input.ideas.map((raw: unknown) => {
+    assertIdeaId(raw);
+    return raw;
+  });
+  return { ideas, generated, window };
+}
+
+export function parseBatch(text: string) {
+  const { ideas, generated, window } = parseImport(text);
+  const rows = ideas.map(raw => normalizeIdea(raw, { window, generated }));
   return { rows, generated };
 }
 
@@ -257,6 +274,7 @@ export function listQuery(params: URLSearchParams, now = Date.now()) {
   }));
   if (params.get("playable") === "1") groups.push({ kind: "has", values: ["play"] });
   if (params.get("repo") === "1") groups.push({ kind: "has", values: ["repo"] });
+  if (params.get("prompt") === "1") groups.push({ kind: "has", values: ["prompt"] });
   if (groups.flatMap((g) => g.values).length > 32) throw new Invalid("Too many filters");
   // Merge ordered streams for multi-select instead of scanning the whole timeline.
   // Numbered placeholders let each UNION branch reuse the other predicates.

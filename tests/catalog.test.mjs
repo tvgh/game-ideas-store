@@ -66,6 +66,40 @@ test("save preserves prompt text and only stores legacy fields when supplied", (
   for (const [key, value] of Object.entries(legacy)) assert.equal(old[key], value);
 });
 
+test("prompt filter ignores blank text and combines with other resources, search and pagination", () => {
+  const { db, save, list } = fixture();
+  const base = { title: "赛车", posted_at: "2026-01-01T00:00:00Z", play_url: "https://example.org/play" };
+  const ideas = [undefined, null, "", " \t\n　\u00a0", "  漂移\n", "加速"].map((prompt, index) => ({
+    ...base, postid: String(index + 1), prompt, repo_url: index === 4 ? "https://example.org/code" : null,
+  }));
+  save(JSON.stringify({ ideas }));
+  assert.equal(list("prompt=0").length, ideas.length);
+  const first = list("prompt=1&limit=1");
+  assert.deepEqual(first.map(i => i.postid), ["6"]);
+  assert.deepEqual(list("prompt=1&cursor=" + first[0].cursor).map(i => i.postid), ["5"]);
+  const combined = "prompt=1&playable=1&repo=1&q=赛车";
+  assert.deepEqual(list(combined).map(i => i.postid), ["5"]);
+  const { countQuery } = listQuery(new URLSearchParams(combined));
+  assert.equal(db.prepare(countQuery.sql).get(bindings(countQuery.args)).total, 1);
+});
+
+test("prompt migration indexes existing text once without changing stored games", () => {
+  const { db, save, list } = fixture();
+  const migration = readFileSync("migrations/0009_prompt.sql", "utf8");
+  const base = { title: "赛车", posted_at: "2026-01-01T00:00:00Z" };
+  const prompts = [undefined, null, 42, [], "", "\t\n　\u2003\ufeff", "  起跑\n"];
+  const { rows } = parseBatch(JSON.stringify({ ideas: prompts.map((_, i) => ({ ...base, postid: i + 1 })) }));
+  rows.forEach((row, i) => { row.payload.prompt = prompts[i]; });
+  db.prepare(insertSQL).run(JSON.stringify(rows));
+  save(JSON.stringify({ ideas: [{ ...base, postid: 8, prompt: "转弯" }] }));
+  const before = list("");
+  db.exec(migration);
+  db.exec(migration);
+  assert.deepEqual(list(""), before);
+  assert.deepEqual(list("prompt=1").map(i => i.postid), ["8", "7"]);
+  assert.equal(db.prepare("SELECT count FROM facets WHERE kind='has' AND value='prompt'").get().count, 2);
+});
+
 test("multi-row insert, duplicate in batch and stable cursor at matching timestamps", () => {
   const { save, list } = fixture();
   const send = (ids) =>
@@ -172,7 +206,7 @@ test("Chinese FTS, multiple facets, sort, metadata and indexes", () => {
   );
   assert.ok(list("playable=1&repo=1").every((i) => i.play_url && i.repo_url));
   assert.ok(list("sort=oldest")[0].posted_at < list("")[0].posted_at);
-  for (const q of ["q=游戏", "game_type=竞技", "tool=blender", "tool=blender&tool=three.js", "platform=browser&lang=en"]) {
+  for (const q of ["q=游戏", "game_type=竞技", "tool=blender", "tool=blender&tool=three.js", "platform=browser&lang=en", "prompt=1"]) {
     const { sql, args } = listQuery(new URLSearchParams(q));
     const plan = db
       .prepare("EXPLAIN QUERY PLAN " + sql)
@@ -219,31 +253,50 @@ test("missing credentials fail before accessing D1", async () => {
   assert.equal((await worker.fetch(request(), { SAVE_API_KEY: "required" }, {})).status, 401);
 });
 
-test("POST /save logs one count summary per committed batch, including duplicate-only retries", async (t) => {
+function saveFixture(t) {
   // Workers exposes timingSafeEqual on SubtleCrypto, Node exposes it in node:crypto.
   if (!crypto.subtle.timingSafeEqual) {
     crypto.subtle.timingSafeEqual = timingSafeEqual;
     t.after(() => delete crypto.subtle.timingSafeEqual);
   }
   const log = t.mock.method(console, "log", () => {});
-  const { db } = fixture();
+  const { db, list } = fixture();
+  for (const name of ["0003_trends", "0004_auth", "0005_favorites", "0008_search_clicks", "0010_import_batches"]) {
+    db.exec(readFileSync(`migrations/${name}.sql`, "utf8"));
+  }
   t.after(() => db.close());
   const DB = {
-    prepare: (sql) => ({ sql, bind: (...args) => ({ sql, args }) }),
+    prepare: (sql) => ({
+      sql,
+      bind: (...args) => ({ sql, args, all: async () => ({ results: db.prepare(sql).all(...args) }) }),
+    }),
     batch(statements) {
-      return statements.map(({ sql, args = [] }) => ({ results: db.prepare(sql).all(...args) }));
+      db.exec("BEGIN");
+      try {
+        const result = statements.map(({ sql, args = [] }) => ({ results: db.prepare(sql).all(...args) }));
+        db.exec("COMMIT");
+        return result;
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
+      }
     },
   };
-  const save = (ideas) =>
+  const save = (ideas, generated_at) =>
     worker.fetch(
       new Request("https://example.org/save", {
         method: "POST",
         headers: { Authorization: "Bearer test" },
-        body: JSON.stringify({ ideas }),
+        body: JSON.stringify({ ideas, generated_at }),
       }),
       { DB, SAVE_API_KEY: "test" },
       {},
     );
+  return { db, list, save, log, DB };
+}
+
+test("POST /save logs one count summary per committed batch, including duplicate-only retries", async (t) => {
+  const { save, log } = saveFixture(t);
   const idea = { postid: "1", title: "Game", posted_at: "2026-01-01T00:00:00Z" };
   const other = { ...idea, postid: "2" };
   assert.equal((await save([{}])).status, 400);
@@ -262,7 +315,10 @@ test("POST /save logs one count summary per committed batch, including duplicate
     assert.equal(result.skipped, skipped);
     assert.equal(new Date(result.last_updated).toISOString(), result.last_updated);
     assert.deepEqual(log.mock.calls.at(-1)?.arguments, [
-      { event: "save_batch", timestamp: result.last_updated, received: ideas.length, added, skipped },
+      {
+        event: "save_batch", timestamp: result.last_updated, received: ideas.length, added, updated: 0, skipped,
+        updated_postids: [], skipped_postids: result.skipped_postids, updated_fields: [],
+      },
     ]);
   }
   assert.equal(log.mock.callCount(), 3);
@@ -365,4 +421,101 @@ test("sort=favorites, favorites_7d, favorites_30d and searches order and paginat
     list("sort=searches").map((i) => i.postid),
     ["3", "1", "4", "2"],
   );
+});
+
+test("POST /save merges nonempty duplicate fields and logs updated and skipped IDs", async (t) => {
+  const { list, save, log, db } = saveFixture(t);
+  const postid = "2138778420020723776";
+  const original = {
+    postid, title: "Planet Forest", posted_at: "2026-12-31T23:24:46Z", tools: ["Godot"],
+    models: ["Claude"], platform: "browser", source_lang: "en", who: "Sam", play_url: "https://example.com",
+  };
+  await save([original]);
+  const prompt = "  new prompt\n  line 2  ";
+  const change = { postid, prompt, who: "  ", source_lang: null, tools: [], models: [" "], play_url: "" };
+  const result = await (await save([change, { ...original, prompt: "   " }])).json();
+  assert.deepEqual([result.added, result.updated, result.skipped, result.total], [0, 1, 1, 1]);
+  assert.deepEqual(result.updated_postids, [postid]);
+  assert.deepEqual(result.skipped_postids, [postid]);
+  const [event] = log.mock.calls.at(-1).arguments;
+  assert.deepEqual(event.updated_fields, [["prompt"]]);
+  assert.deepEqual(event.updated_postids, [postid]);
+  assert.deepEqual(event.skipped_postids, [postid]);
+  assert.doesNotMatch(JSON.stringify(event), /new prompt|Planet Forest/);
+  const [game] = list("prompt=1&tool=godot&lang=en&platform=browser&playable=1");
+  for (const [key, value] of Object.entries({ ...original, prompt })) assert.deepEqual(game[key], value);
+  const retry = await (await save([change], "2027-01-01T00:00:00Z")).json();
+  assert.deepEqual([retry.updated, retry.skipped], [0, 1]);
+  assert.equal(db.prepare("SELECT count FROM facets WHERE value='prompt'").get().count, 1);
+});
+
+test("POST /save overwrites changed data and keeps search, dates, facets and user activity consistent", async (t) => {
+  const { db, list, save } = saveFixture(t);
+  const base = { title: "Oldname", posted_at: "2026-01-01T00:00:00Z", tools: ["Godot"], prompt: "old" };
+  const ideas = ["1", "2"].map(postid => ({ ...base, postid }));
+  await save(ideas);
+  db.exec(`INSERT INTO users (id, created_at, updated_at) VALUES ('u',1,1);
+           INSERT INTO favorites VALUES ('u','1',1);
+           INSERT INTO search_clicks VALUES ('1',3,1);`);
+  const changes = ideas.map(i => ({
+    ...i, title: "Newname", tools: ["Unity"], posted_at: "2026-01-02T00:00:00Z", prompt: "updated",
+  }));
+  const r = await (await save(changes)).json();
+  assert.equal(r.updated, 2);
+  assert.equal(r.total, 2);
+  assert.equal(list("q=Oldname").length, 0);
+  assert.equal(list("tool=Godot").length, 0);
+  assert.equal(list("tool=Unity&q=Newname&prompt=1").length, 2);
+  assert.equal(list("")[0].prompt, "updated");
+  assert.equal(db.prepare("SELECT count FROM favorites JOIN search_clicks USING (postid)").get().count, 3);
+  assert.deepEqual(db.prepare("SELECT value,count FROM facets WHERE kind='tool'").all().map(x => [x.value,x.count]), [["unity",2]]);
+  const day = Math.floor(Date.parse(changes[0].posted_at) / 86400000);
+  assert.deepEqual(db.prepare("SELECT * FROM daily_totals").all().map(x => [x.day,x.count]), [[day,2]]);
+  assert.deepEqual(db.prepare("SELECT * FROM daily_tags WHERE kind='tool'").all().map(x => [x.day,x.value,x.count]), [[day,"unity",2]]);
+});
+
+test("POST /save processes duplicates in order and rejects invalid batches atomically", async (t) => {
+  const { db, list, save, log } = saveFixture(t);
+  const initial = { postid: "1", title: "Game", posted_at: "2026-01-01T00:00:00Z" };
+  const r = await (await save([initial, { postid: "1", prompt: "first" }, { postid: "1", prompt: "last" }, initial])).json();
+  assert.deepEqual([r.added, r.updated, r.skipped, r.total], [1, 2, 1, 1]);
+  assert.equal(list("prompt=1")[0].prompt, "last");
+  assert.equal((await save([{ postid: "1", prompt: "bad" }, { postid: "2", prompt: "missing title and time" }])).status, 400);
+  assert.equal(list("")[0].prompt, "last");
+  assert.equal(log.mock.callCount(), 1);
+  const rows = db.prepare("SELECT * FROM import_batches").all();
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].received, rows[0].added, rows[0].updated, rows[0].skipped], [4, 1, 2, 1]);
+  assert.deepEqual(JSON.parse(rows[0].details).updated_postids, ["1", "1"]);
+});
+
+test("racing duplicate saves merge against the latest snapshot and log each commit once", async t => {
+  const { save, db, list, log } = saveFixture(t);
+  const postid = "1";
+  await save([{ postid, title: "First", posted_at: "2027-01-01T00:00:00Z" }]);
+  const [title, prompt] = await Promise.all([
+    save([{ postid, title: "Second" }]),
+    save([{ postid, prompt: "sample" }]),
+  ]);
+  assert.equal((await title.json()).updated, 1);
+  assert.equal((await prompt.json()).updated, 1);
+  assert.equal(list("q=First").length, 0);
+  assert.equal(list("q=Second&prompt=1")[0].prompt, "sample");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM import_batches").get().n, 3);
+  assert.equal(log.mock.callCount(), 3);
+});
+
+test("a failed import history insert rolls back the games and all projections", async t => {
+  const { save, db, list, log } = saveFixture(t);
+  const original = { postid: "1", title: "Before", posted_at: "2027-01-01T00:00:00Z" };
+  await save([original]);
+  db.exec("CREATE TRIGGER fail_batch BEFORE INSERT ON import_batches BEGIN SELECT RAISE(ABORT, 'write failed'); END;");
+  t.mock.method(console, "error", () => {});
+  const result = await save([{ postid: "1", title: "After", prompt: "new" }, { ...original, postid: "2" }]);
+  assert.equal(result.status, 503);
+  assert.equal(list("q=Before").length, 1);
+  assert.equal(list("q=After").length, 0);
+  assert.equal(list("prompt=1").length, 0);
+  assert.equal(db.prepare("SELECT total FROM catalog").get().total, 1);
+  assert.equal(log.mock.callCount(), 1);
 });

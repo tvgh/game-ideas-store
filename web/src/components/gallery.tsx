@@ -613,7 +613,7 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
               <IdeaDetail
                 key={game}
                 postid={game}
-                initialIdea={filtered.find((i) => i.postid === game)}
+                initialIdea={isConsole ? undefined : filtered.find((i) => i.postid === game)}
                 onSelectIdea={selectRelatedIdea}
               />
             )}

@@ -18,6 +18,8 @@ npm run dev
 
 ## 批量写入日志
 
+主站管理员可在「后台控制台 → 游戏入库统计」查看 `POST /save` 成功提交的批次，每页 20 批。点击入库时间可展开插入、跳过、覆盖的 ID 及覆盖字段。管理员接口 `GET /api/admin/imports?offset=0&limit=20` 返回累计数和当前页。D1 的 `import_batches` 与游戏变更在同一事务中提交，从功能启用后开始记录。旧日志没有 ID，不自动回填。后台手动编辑游戏不计入导入批次。
+
 在仓库根目录运行以下任一命令。使用已登录且有日志读取权限的 Cloudflare CLI（`cf`），无需写入密钥。
 
 ```sh
@@ -25,17 +27,17 @@ npm run logs:imports        # 最近 24 小时
 npm run logs:imports -- 48  # 最近 48 小时，可指定 1 至 168 小时
 ```
 
-命令只查询线上 Worker `ke-wan-ji` 的 `save_batch` 事件，按北京时间倒序显示每批的提交、成功和重复忽略条数，末行汇总本次返回的批次。可查范围受 Cloudflare 日志保留期限限制。若结果被截断，可缩短时间范围。
+命令只查询线上 Worker `ke-wan-ji` 的 `save_batch` 事件，按北京时间倒序显示每批的提交、插入、重复覆盖和重复跳过条数，末行汇总本次返回的批次。可查范围受 Cloudflare 日志保留期限限制。若结果被截断，可缩短时间范围。
 
 也可打开 [Cloudflare 线上日志](https://dash.cloudflare.com/?to=/:account/workers/services/view/ke-wan-ji/production/observability/logs)，选择时间范围，在事件视图筛选 `event = save_batch`。若进入账号选择页，选择对应账号，再从 Workers & Pages → ke-wan-ji → Observability → Logs 进入。
 
-记录从日志功能发布后开始，无法回查更早的批次。每次 `POST /save` 成功提交 D1 事务后记录一条；鉴权失败、校验失败和事务失败均不计入。以下为示例。
+每次 `POST /save` 成功提交 D1 事务后记录一条。鉴权失败、校验失败和事务失败均不计入。
 
 ```json
-{"event":"save_batch","timestamp":"2026-12-26T08:30:00.123Z","received":25,"added":18,"skipped":7}
+{"event":"save_batch","timestamp":"2026-12-26T08:30:00.123Z","received":20,"added":18,"updated":1,"skipped":1,"updated_postids":["123"],"updated_fields":[["prompt"]],"skipped_postids":["456"]}
 ```
 
-`timestamp` 是本批写入时间，使用 UTC，精确到毫秒，与接口返回的 `last_updated` 一致。上例中，本批收到 25 条，成功新增 18 条，因 `postid` 重复忽略 7 条。重复包括库中已有和同批内重复。整批都重复时也会记录，`added` 为 0。
+`timestamp` 是本批写入时间，使用 UTC，精确到毫秒，与接口返回的 `last_updated` 一致。上例中，本批收到 20 条，插入 18 条，覆盖 1 条提示词，跳过 1 条无变化的记录。同批重复提交按顺序逐条计数。查询脚本将旧日志缺失的 `updated` 计为 0。日志只记录 ID 和字段名，不记录字段内容。
 
 ## 后台访问分析
 
@@ -65,6 +67,10 @@ node --experimental-strip-types --test tests/admin.test.mjs tests/analytics-repo
 ## 生产迁移
 
 `0002_game_type.sql` 为 D1 中已有 `game_type` 的记录补建类型索引和计数，不改写原文，也不从旧服务的 `ideas.json` 导入数据。新版 Worker 会为新收录的游戏自动建索引。请在两批导入之间完成迁移和发布，避免旧版 Worker 在迁移后继续写入未建索引的记录。
+
+`0009_prompt.sql` 为已有非空白提示词的游戏补建资源索引和计数，保留提示词原文。请在两批导入之间完成迁移和 Worker 发布，期间避免后台编辑游戏。发布后用 `GET /ideas?prompt=1&fresh=1` 验证「有提示词」筛选。
+
+`0010_import_batches.sql` 新建批次表、标签反查索引和覆盖更新触发器。它依赖趋势表，兼容旧版写入和后台编辑。发布含新 `/save` 的 Worker 前先完成迁移。回滚代码时保留表和触发器。
 
 只有新增迁移时才执行。先检查 [migrations](migrations) 中的待执行 SQL，在本地运行 `npm run db:local` 验证，确认备份可用、迁移兼容当前线上代码。用已有的 `cf` CLI 核对账号和 [生产数据库绑定](cloudflare.config.ts)，在依赖新结构的提交进入 `main` 前应用迁移。
 
@@ -107,7 +113,7 @@ node scripts/export.mjs https://ke-wan-ji.yiche.workers.dev catalog.json
 node --env-file=.dev.vars scripts/seed.mjs http://127.0.0.1:8788 catalog.json
 ```
 
-第二条命令用于向本地 D1 恢复。脚本按 25 条一批调用接口，已存在的 ID 会被跳过。生产恢复前先在本地校验。大批量回填需分日安排，观察 D1 的写入行数。修改原始迁移不会更新已有数据库，请新增编号迁移。
+第二条命令用于向本地 D1 恢复。脚本按 25 条一批调用接口，已存在的 ID 会用备份中的非空值覆盖现值，建议恢复到空库。生产恢复前先在本地校验。大批量回填需分日安排，观察 D1 的写入行数。修改原始迁移不会更新已有数据库，请新增编号迁移。
 
 [定时导出工作流](.github/workflows/scheduled-check.yml) 每天 UTC 06:17 计划运行，从公开 API 读取数据，无需生产写入密钥。在 [导出记录](https://github.com/tvgh/game-ideas-store/actions/workflows/scheduled-check.yml) 选择成功的运行，下载保留 7 天的 `game-ideas-d1` 构件，解压后得到 `catalog.json`。媒体同步使用独立的 R2 桶，不在这份快照内。
 

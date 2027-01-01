@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type KeyboardEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, CodeXml, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, CodeXml, Copy, Film, Gamepad2, ImageOff, Link2, Play, X } from "lucide-react";
 import { fetchIdea, fetchRelatedIdeas, gameLink } from "../lib/game-link";
 import { shareUrl } from "../platform/catalog";
 import {
@@ -46,6 +46,7 @@ export function IdeaCard({ idea, onOpen, fresh, favorites }: {
 }) {
   const type = gameType(idea);
   const models = [...new Set(idea.models.map(canonModel))];
+  const [inspectVideo, setInspectVideo] = useState(false);
   const detailLink = {
     href: gameLink(idea.postid),
     "aria-haspopup": "dialog" as const,
@@ -77,6 +78,8 @@ export function IdeaCard({ idea, onOpen, fresh, favorites }: {
       </div>
       <a
         {...detailLink}
+        onMouseEnter={() => setInspectVideo(true)}
+        onFocus={() => setInspectVideo(true)}
         className="group flex w-full flex-1 flex-col gap-4 text-left"
         aria-label={"查看游戏详情 " + idea.title}
       >
@@ -90,7 +93,7 @@ export function IdeaCard({ idea, onOpen, fresh, favorites }: {
             <span className="absolute bottom-2 left-2 border-2 bg-white px-2 py-1 text-xs font-bold">可试玩</span>
           </span>
         ) : (
-          <Media key={idea.media_url} url={idea.media_url} title={idea.title} />
+          <Media key={idea.media_url} url={idea.media_url} title={idea.title} inspectVideo={inspectVideo} />
         )}
         <span className="flex w-full flex-1 flex-col border-2 bg-inset group-hover:bg-[#fffceb]">
           <span className="flex items-center gap-1 bg-black px-2 py-1 text-[11px] font-bold text-white">
@@ -139,15 +142,30 @@ type ExtraAction = {
   Icon: typeof ArrowUpRight;
 };
 
-function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] }) {
-  const menuId = "idea-actions-" + postid;
+function useCopyText(text: string) {
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
-  const url = shareUrl(gameLink(postid));
   useEffect(() => {
     if (status !== "copied") return;
     const timer = window.setTimeout(() => setStatus("idle"), 2000);
     return () => window.clearTimeout(timer);
   }, [status]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
+
+  return { copy, status };
+}
+
+function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] }) {
+  const menuId = "idea-actions-" + postid;
+  const url = shareUrl(gameLink(postid));
+  const { copy, status } = useCopyText(url);
   useEffect(() => {
     function onKey(event: globalThis.KeyboardEvent) {
       if (event.key !== "Escape") return;
@@ -172,15 +190,6 @@ function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] })
       window.removeEventListener("pointerdown", onPointer, true);
     };
   }, [menuId]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatus("copied");
-    } catch {
-      setStatus("manual");
-    }
-  }
 
   function closeMenu() {
     document.getElementById(menuId)?.hidePopover();
@@ -228,6 +237,57 @@ function CopyLink({ postid, extras }: { postid: string; extras: ExtraAction[] })
         </label>
       )}
     </>
+  );
+}
+
+function IdeaPrompt({ prompt }: { prompt: string }) {
+  const textId = useId();
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [truncated, setTruncated] = useState(false);
+  const { copy, status } = useCopyText(prompt);
+
+  useLayoutEffect(() => {
+    const text = textRef.current;
+    if (!text || expanded) return;
+    const measure = () => setTruncated(text.scrollHeight > text.clientHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, [expanded, prompt]);
+
+  return (
+    <section className="border-2 bg-inset p-3 text-sm">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <h3 className="mr-auto font-black tracking-wide">提示词</h3>
+        {truncated && (
+          <button
+            type="button"
+            className="inline-flex min-h-9 items-center gap-1 text-xs font-bold hover:underline"
+            aria-controls={textId}
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? "收起" : "展开全部"}
+            <ChevronDown size={15} className={expanded ? "rotate-180" : ""} aria-hidden="true" />
+          </button>
+        )}
+        <button type="button" className="key key-small w-22 gap-1 px-1.5 text-xs" onClick={copy} aria-live="polite">
+          {status === "copied" ? <><Check size={15} /> 已复制</> : <><Copy size={15} /> 复制全文</>}
+        </button>
+      </div>
+      {status === "manual" && (
+        <p role="status" className="mb-2 text-xs font-bold text-muted">自动复制失败，请选中提示词手动复制</p>
+      )}
+      <p
+        id={textId}
+        ref={textRef}
+        className={`leading-relaxed whitespace-pre-wrap wrap-anywhere ${expanded ? "" : "line-clamp-3"}`}
+      >
+        {prompt}
+      </p>
+    </section>
   );
 }
 
@@ -305,6 +365,7 @@ export function IdeaDetail({
         {idea.highlight && <p className="leading-relaxed">{idea.highlight}</p>}
         {idea.llm && <p className="text-sm text-muted">{idea.llm}</p>}
         {idea.hype_note && <p className="border-2 bg-accent p-3 text-sm">夸大说明　{idea.hype_note}</p>}
+        {idea.prompt?.trim() && <IdeaPrompt prompt={idea.prompt} />}
         <dl className="grid gap-px border-2 bg-black text-sm sm:grid-cols-2">
           {info.map(([label, value]) => (
             <div key={label} className="bg-inset p-3 sm:last:col-span-2">
@@ -451,7 +512,7 @@ function Player({ src, poster, title, className, onError }: { src: string; poste
   ) : null;
 }
 
-function Media({ url, title, controls = false }: { url: string | null; title: string; controls?: boolean }) {
+function Media({ url, title, controls = false, inspectVideo = false }: { url: string | null; title: string; controls?: boolean; inspectVideo?: boolean }) {
   const [playing, setPlaying] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -460,13 +521,13 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
   const image = controls ? mirror?.file : mirror?.preview;
   const preview = video ? mirror?.preview : imageFailed ? url : image ?? url;
   const frame = "relative block aspect-video w-full overflow-hidden border-2 shadow-key";
-  // Inspect the cover only in the dialog. Listing cards never issue extra requests.
-  const inspect = controls && video ? mirror?.preview : undefined;
+  // Cards only need the source when their play label becomes visible.
+  const inspect = video ? mirror?.preview : undefined;
   const [availability, setAvailability] = useState<"checking" | "cover" | "play" | "original">(
     inspect ? "checking" : "play",
   );
   useEffect(() => {
-    if (!inspect) return;
+    if (!inspect || !(controls || inspectVideo)) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 3000);
     let active = true;
@@ -486,7 +547,7 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [inspect]);
+  }, [inspect, controls, inspectVideo]);
 
   if (!url || failed) {
     return (
@@ -514,7 +575,8 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
 
   // Over-large videos have no mirrored MP4, so the dialog streams the original URL directly.
   const fromOriginal = availability === "original" || (availability === "play" && imageFailed && !!mirror && !!video);
-  const original = fromOriginal || availability === "cover";
+  const directX = video && !mirror && /^https:\/\/(?:video\.twimg\.com|(?:www\.)?x\.com)\//i.test(url);
+  const original = fromOriginal || availability === "cover" || directX;
   const canPlay = video && (availability === "play" || original);
   const label = original ? "播放视频(x.com)" : "播放演示";
   const cover = (
@@ -542,7 +604,7 @@ function Media({ url, title, controls = false }: { url: string | null; title: st
           aria-hidden="true"
         >
           <span className="key bg-accent group-hover:bg-white">
-            <Play size={18} fill="currentColor" /> {controls ? label : original ? "原始视频" : "视频演示"}
+            <Play size={18} fill="currentColor" /> {controls ? label : original ? "原视频演示" : "视频演示"}
           </span>
         </span>
       )}

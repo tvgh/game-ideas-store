@@ -7,11 +7,15 @@ export const groups = [
   ["platform", "平台"],
 ] as const;
 export type Group = (typeof groups)[number][0];
+export const resources = [
+  ["playable", "可试玩"],
+  ["repo", "有源码"],
+  ["prompt", "有提示词"],
+] as const;
+type Resource = (typeof resources)[number][0];
 export type Sort = "oldest" | "favorites" | "favorites_7d" | "favorites_30d" | "searches";
-export type Filters = Partial<Record<Group, string[]>> & {
+export type Filters = Partial<Record<Group, string[]>> & Partial<Record<Resource, number>> & {
   q?: string;
-  playable?: number;
-  repo?: number;
   sort?: Sort;
 };
 export function parseFilters(source: Record<string, unknown>): Filters {
@@ -24,8 +28,9 @@ export function parseFilters(source: Record<string, unknown>): Filters {
     if (selected.length) filters[name] = selected;
   }
   if (typeof source.q === "string" || typeof source.q === "number") filters.q = String(source.q).slice(0, 80);
-  if (source.playable === 1) filters.playable = 1;
-  if (source.repo === 1) filters.repo = 1;
+  for (const [name] of resources) {
+    if (source[name] === 1) filters[name] = 1;
+  }
   if (
     source.sort === "oldest" ||
     source.sort === "favorites" ||

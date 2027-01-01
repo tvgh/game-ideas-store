@@ -2,7 +2,7 @@ import { catalogFetch } from "../platform/catalog.ts";
 import type { Idea } from "./ideas";
 
 import type { Filters, Group } from "./catalog-search.ts";
-export { groups, parseFilters, type Filters, type Group } from "./catalog-search.ts";
+export { groups, resources, parseFilters, type Filters, type Group } from "./catalog-search.ts";
 
 export type Page = {
   total: number;

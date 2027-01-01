@@ -12,15 +12,20 @@ function importRows(events) {
     // Cloudflare can return a structured source or its serialized JSON.
     const source = entry.source ?? entry;
     const batch = typeof source === "string" ? JSON.parse(source) : source;
-    const { event, timestamp, received, added, skipped } = batch;
+    const { event, timestamp, received, added, updated = 0, skipped } = batch;
     if (
       event !== "save_batch" || typeof timestamp !== "string" || !Number.isFinite(Date.parse(timestamp)) ||
-      ![received, added, skipped].every((n) => Number.isSafeInteger(n) && n >= 0) ||
-      received !== added + skipped
+      ![received, added, updated, skipped].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+      received !== added + updated + skipped
     ) {
       throw new Error("导入日志格式异常，请在 Cloudflare 控制台检查 save_batch。");
     }
-    return { timestamp, received, added, skipped };
+    return {
+      timestamp, received, added, updated, skipped,
+      updatedIds: batch.updated_postids ?? [],
+      skippedIds: batch.skipped_postids ?? [],
+      fields: batch.updated_fields ?? [],
+    };
   }).sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 }
 
@@ -54,20 +59,29 @@ export function printImports({ events, run }, hours) {
     console.log("未查到 save_batch 日志。请确认账号、时间范围和线上版本。");
     return;
   }
-  const table = rows.map(({ timestamp, received, added, skipped }) => ({
+  const table = rows.map(({ timestamp, received, added, updated, skipped }) => ({
     北京时间: beijing.format(new Date(timestamp)),
     提交: received,
     成功: added,
-    重复忽略: skipped,
+    重复覆盖: updated,
+    重复跳过: skipped,
   }));
   const sum = (key) => rows.reduce((total, row) => total + row[key], 0);
   table.push({
     北京时间: `合计 ${rows.length} 批`,
     提交: sum("received"),
     成功: sum("added"),
-    重复忽略: sum("skipped"),
+    重复覆盖: sum("updated"),
+    重复跳过: sum("skipped"),
   });
   console.table(table);
+  for (const row of rows) {
+    const time = beijing.format(new Date(row.timestamp));
+    row.updatedIds.forEach((id, i) => {
+      console.log(`${time} 覆盖 ${id}（${row.fields[i]?.join("、") || "未记录字段"}）`);
+    });
+    if (row.skippedIds.length) console.log(`${time} 跳过 ${row.skippedIds.join("、")}`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

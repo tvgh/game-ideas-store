@@ -32,6 +32,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { ImportsModule } from "./imports";
 import { AnalyticsModule } from "./analytics";
 import { Account, ConsoleButton, RoleBadge, type Auth } from "../auth/account";
 import { AccountChanged, ROLE_LABEL, type UserRole } from "../auth/api";
@@ -50,11 +51,12 @@ import {
   type AdminGameItem,
 } from "./api";
 
-type ConsoleTab = "users" | "games" | "stats" | "analytics" | "more";
+type ConsoleTab = "users" | "games" | "imports" | "stats" | "analytics" | "more";
 
 const CONSOLE_TABS: { id: ConsoleTab; label: string; badge?: string; Icon: typeof Users }[] = [
   { id: "users", label: "注册用户管理", Icon: Users },
   { id: "games", label: "游戏管理", Icon: Gamepad2 },
+  { id: "imports", label: "游戏入库统计", Icon: Database },
   { id: "stats", label: "网站动态统计", Icon: BarChart3 },
   { id: "analytics", label: "访问分析", Icon: ChartLine },
   { id: "more", label: "更多模块", badge: "添加中", Icon: Blocks },
@@ -1590,8 +1592,8 @@ function MoreModulesPanel() {
       Icon: HardDrive,
     },
     {
-      title: "批量导入与系统审计日志",
-      desc: "在后台直接浏览 save_batch 自动采集批次历史以及管理员的角色变更、目录增删操作审计轨迹。",
+      title: "系统审计日志",
+      desc: "查看管理员的角色变更和游戏目录增删记录。",
       Icon: Database,
     },
   ];
@@ -1654,7 +1656,7 @@ export function ConsolePage({
       setTab(next.id);
       const btn = tabRefs.current[nextIdx];
       btn?.focus();
-      btn?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      btn?.scrollIntoView({ block: "nearest", inline: "start" });
     }
   }
 
@@ -1684,8 +1686,8 @@ export function ConsolePage({
                 </h1>
                 {isAdmin && <RoleBadge role="admin" />}
               </div>
-              <p className="mt-1.5 text-xs font-extrabold sm:text-sm">
-                注册用户管理 · 游戏管理 · 网站动态统计 · 访问分析
+              <p className="mt-1.5 hidden text-xs font-extrabold sm:block sm:text-sm">
+                注册用户管理 · 游戏管理 · 游戏入库统计 · 网站动态统计 · 访问分析
               </p>
             </div>
           </div>
@@ -1711,7 +1713,10 @@ export function ConsolePage({
                     role="tab"
                     aria-selected={selected}
                     tabIndex={selected ? 0 : -1}
-                    onClick={() => setTab(item.id)}
+                    onClick={(event) => {
+                      setTab(item.id);
+                      event.currentTarget.scrollIntoView({ block: "nearest", inline: "start" });
+                    }}
                     className="console-tab key text-xs sm:text-sm"
                   >
                     <Icon size={16} aria-hidden="true" />
@@ -1775,6 +1780,11 @@ export function ConsolePage({
             {tab === "games" && (
               <section role="tabpanel" aria-labelledby="console-tab-games">
                 <GamesModule auth={auth} onOpen={onOpen} />
+              </section>
+            )}
+            {tab === "imports" && (
+              <section role="tabpanel" aria-labelledby="console-tab-imports">
+                <ImportsModule key={auth.user.id} auth={auth} onOpen={onOpenPostId} />
               </section>
             )}
             {tab === "stats" && (

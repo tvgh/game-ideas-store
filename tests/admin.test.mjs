@@ -454,6 +454,7 @@ test("admin game management creates, edits, deletes games while keeping FTS5, fa
     [
       ["game_type", "策略", 1],
       ["has", "play", 1],
+      ["has", "prompt", 1],
       ["model", "claude opus 5.6", 1],
       ["platform", "browser", 1],
       ["tool", "godot", 1],
@@ -541,4 +542,29 @@ test("analytics checks the current admin before serving even a warm report", asy
   assert.equal(lookups, warmLookups);
   assert.equal(queries, 2);
   assert.equal(changes(), before);
+});
+
+test("admin import history is private, newest first, and paginated with totals", async t => {
+  const { db, request, loginAs } = setupFull(t);
+  const path = "/api/admin/imports";
+  assert.equal((await request(path)).status, 401);
+  const player = await loginAs("sub-player", "player@example.org");
+  assert.equal((await request(path, player.cookie)).status, 403);
+  const admin = await loginAs("sub-boss", "boss@example.org");
+  assert.equal((await request(path, admin.cookie, "GET", { "X-Expected-User-Id": "other" })).status, 409);
+  assert.equal((await request(path + "?limit=999", admin.cookie)).status, 400);
+  db.exec(readFileSync("migrations/0010_import_batches.sql", "utf8"));
+  assert.deepEqual((await (await request(path, admin.cookie)).json()).batches, []);
+  db.exec(`INSERT INTO import_batches(timestamp,received,added,updated,skipped,details) VALUES
+    ('2027-01-01T00:00:00Z',1,1,0,0,'{}'),
+    ('2027-01-01T02:00:00Z',4,2,1,1,'{"updated_postids":["1"],"updated_fields":[["prompt"]],"skipped_postids":["2"]}')`);
+  const response = await request(path + "?limit=1", admin.cookie);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  const page = await response.json();
+  assert.deepEqual(page.summary, { batches: 2, received: 5, added: 3, updated: 1, skipped: 1 });
+  assert.equal(page.batches.length, 1);
+  assert.equal(page.batches[0].added, 2);
+  assert.deepEqual(page.batches[0].details.updated_postids, ["1"]);
+  const next = await (await request(path + "?limit=1&offset=1", admin.cookie)).json();
+  assert.equal(next.batches[0].added, 1);
 });

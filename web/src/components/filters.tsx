@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { named, PLATFORM_LABEL } from "../lib/ideas";
-import { groups, type Filters, type Group, type Page } from "../lib/filters";
+import { groups, resources, type Filters, type Group, type Page } from "../lib/filters";
 
 type FilterProps = {
   filters: Filters;
@@ -22,16 +22,12 @@ function toggle(filters: Filters, group: Group, key: string) {
 }
 
 export function hasFilters(filters: Filters) {
-  return Boolean(filters.playable || filters.repo || groups.some(([name]) => filters[name]?.length));
+  return resources.some(([name]) => filters[name]) || groups.some(([name]) => filters[name]?.length);
 }
 
 export function FilterBar({ filters, facets, update }: FilterProps) {
   const id = useId();
-  const resources = [
-    ["playable", "可试玩", !!filters.playable],
-    ["repo", "有源码", !!filters.repo],
-  ] as const;
-  const resourceCount = resources.filter(([, , selected]) => selected).length;
+  const resourceCount = resources.filter(([name]) => filters[name]).length;
   const resourceMenu = id + "resource";
   return (
     <div
@@ -86,7 +82,7 @@ export function FilterBar({ filters, facets, update }: FilterProps) {
           <ChevronDown size={16} aria-hidden="true" />
         </button>
         <div id={resourceMenu} popover="auto" role="group" aria-label="资源" className="filter-menu">
-          {resources.map(([name, title, selected]) => (
+          {resources.map(([name, title]) => (
             <label
               key={name}
               className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm font-bold hover:bg-inset has-checked:bg-accent"
@@ -94,8 +90,8 @@ export function FilterBar({ filters, facets, update }: FilterProps) {
               <input
                 type="checkbox"
                 className="size-4 shrink-0 cursor-pointer accent-black"
-                checked={selected}
-                onChange={() => update({ ...filters, [name]: selected ? undefined : 1 })}
+                checked={!!filters[name]}
+                onChange={(event) => update({ ...filters, [name]: event.target.checked ? 1 : undefined })}
               />
               <span>{title}</span>
             </label>
@@ -117,8 +113,9 @@ export function SelectedFilters({ filters, facets, update }: FilterProps) {
     }),
   );
   if (filters.q) active.unshift({ name: "“" + filters.q + "”", next: { ...filters, q: undefined } });
-  if (filters.playable) active.push({ name: "可试玩", next: { ...filters, playable: undefined } });
-  if (filters.repo) active.push({ name: "有源码", next: { ...filters, repo: undefined } });
+  for (const [name, title] of resources) {
+    if (filters[name]) active.push({ name: title, next: { ...filters, [name]: undefined } });
+  }
   if (!active.length) return null;
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
