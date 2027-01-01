@@ -4,7 +4,7 @@ import { mediaLinks } from "./media.ts";
 
 export type HeaderCover = { id: string; sources: string[] };
 
-export const DEFAULT_BLUR = 24;
+export const DEFAULT_BLUR = 12;
 export const MAX_BLUR = 40;
 
 export function adjustBlur(blur: number, direction: -1 | 1) {

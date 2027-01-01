@@ -8,7 +8,6 @@ import {
   ArrowUp,
   Check,
   Dices,
-  RefreshCw,
   Search,
   Sparkles,
   Star,
@@ -295,16 +294,6 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
           )}
           <div className="relative flex items-center gap-2">
             {import.meta.env.MODE !== "mobile" && !isTrends && !game && <AppDownload />}
-            <button
-              type="button"
-              onClick={load}
-              disabled={refreshing}
-              className="key key-square"
-              aria-label="重新加载"
-              title={isTrends ? "刷新趋势数据" : "刷新游戏目录"}
-            >
-              <RefreshCw size={18} className={refreshing ? "animate-spin" : ""} />
-            </button>
             {!isTrends && (
               <button
                 type="button"
@@ -312,7 +301,10 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
                 title="从当前列表中随机看一款"
                 aria-label="随机看一款游戏"
                 disabled={!filtered.length || catalog.isPlaceholderData}
-                onClick={() => showIdea(filtered[Math.floor(Math.random() * filtered.length)])}
+                onClick={() => {
+                  setCoverGeneration((n) => n + 1);
+                  showIdea(filtered[Math.floor(Math.random() * filtered.length)]);
+                }}
               >
                 <Dices size={21} />
               </button>

@@ -13,6 +13,7 @@ import {
 } from "../web/src/lib/header-cover.ts";
 
 test("header blur moves in steps of two within its range", () => {
+  assert.equal(DEFAULT_BLUR, 12);
   assert.equal(adjustBlur(DEFAULT_BLUR, -1), DEFAULT_BLUR - 2);
   assert.equal(adjustBlur(DEFAULT_BLUR, 1), DEFAULT_BLUR + 2);
   assert.equal(adjustBlur(0, -1), 0);
