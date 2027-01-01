@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => ({
       AUTH_CALLBACK_LIMITER: bindings.rateLimit({ namespace: "41002", simple: { limit: 60, period: 60 } }),
       DB: bindings.d1({ id: "15155a61-c838-4796-b0a3-dee4bca7b798", name: "ke-wan-ji" }),
       SAVE_API_KEY: bindings.secret(),
+      MEDIA_CHANGES_TOKEN: bindings.secret(),
     },
   },
 }));

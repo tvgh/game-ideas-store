@@ -67,7 +67,7 @@ npm run media:budget
 | `largeDownloadSeconds`、`largeEncodeSeconds` | 3600、14400 | 单次大视频下载和单次编码超时，单位为秒 |
 | `minFreeGB` | 2 | 开始下载前，NAS 除原片外至少还要有的可用空间 |
 | `macConcurrency`、`nodeConcurrency` | 2、1 | 每台机器同时处理的任务数。N1 保持单任务较稳妥 |
-| `macIntervalSeconds`、`nodeIntervalSeconds` | 600、300 | Mac mini 每 10 分钟检查，N1 每轮结束后 5 分钟再检查 |
+| `macIntervalSeconds`、`nodeIntervalSeconds` | 600、300 | 前者仅用于 Mac mini 连续失败后的退避，后者是 N1 每轮结束后的等待秒数。Mac mini 两个常驻定时器的间隔由安装脚本统一设为 60 秒 |
 | `heartbeatSeconds`、`leaseSeconds` | 30、900 | 每 30 秒更新任务目录时间。超过 15 分钟无心跳，由 Mac mini 在下次检查时回收 |
 | `retrySeconds`、`repeatRetrySeconds` | 3600、86400 | 首次失败与重复失败的重试间隔 |
 | `macRoot`、`linuxRoot` | 各平台的 NAS 媒体目录 | 两个路径必须指向同一份 `gameideavideo` 目录 |
@@ -98,6 +98,12 @@ maxStorageGB: 50,
 
 在管理电脑的项目根目录操作。以下命令适用于已配置好的两台机器。每步成功后再继续。
 
+### 首次启用增量扫描
+
+1. 通过受控渠道为**主站 Worker** 和 Mac mini 配置同一个独立的只读令牌 `MEDIA_CHANGES_TOKEN`。Mac mini 文件为 `~/.config/ke-wan-ji/media-changes.env`，权限严格为 `0600`，仅含一行该变量的赋值。上传继续用单独的 `media-upload.env`。两个文件都留在用户配置目录。不要复用写入或上传密钥，也不要向 Render、N1、仓库或日志传送令牌。
+2. 按 [DEPLOY.md](DEPLOY.md) 发布主站并核对三个入口。在 Worker 域名请求 `GET /api/media/changes?after=latest`，无凭据应返回 401。503 可能表示未配置 Secret。此次调度改造无需迁移、重建服务或发布媒体 Worker。
+3. 按下文分别预检两台机器。Mac mini 直接从暂存副本检查 Node 24、脚本、两个 plist 及只读令牌。认证或预检失败时保留原任务。都通过后先更新 N1，再更新 Mac mini。两个节点须使用一致的共享策略摘要。
+
 ### 第一步　确认发布范围
 
 | 这次改什么 | 要更新谁 |
@@ -116,7 +122,7 @@ bash scripts/deploy-media-host.sh worker n1noble1 --check
 bash scripts/deploy-media-host.sh macmini macmini --check
 ```
 
-`--check` 仅传送临时副本做校验。检查 NAS 路径、工具和文件校验值，保留正在运行的程序。
+`--check` 仅传送临时副本做校验。检查 NAS 路径、工具和文件校验值，保留正在运行的程序。Mac mini 的预检会用 `node scripts/media-discover.mjs --check` 请求一次最新批次号，不改游标、待办或 NAS。
 
 ### 第二步　仅在修改云端限额或媒体 Worker 时执行
 
@@ -141,7 +147,9 @@ bash scripts/deploy-media-host.sh worker n1noble1 --apply
 bash scripts/deploy-media-host.sh macmini macmini --apply
 ```
 
-增加节点后，每个节点各执行一遍第一条命令，最后更新 Mac mini。安装脚本会启用定时任务。需要立即核对时，在 Mac mini 空闲时执行下面的命令。它会处理真实待办，可能触发下载、转码和上传。
+增加节点后，每个节点各执行一遍第一条命令，最后更新 Mac mini。Mac mini 安装程序确认两个任务均空闲，备份运行文件、已有 plist 和受限的两份 JSON 状态，再替换并加载两个定时器。停止或加载失败时恢复原文件及已停止的任务。记下每台机器输出的备份路径。备份不含 Secret，状态仍含源地址，须限制访问。
+
+**手动强制核对会实际执行工作。** 先确认预算、NAS 和空闲状态。`--sync --force` 读取完整目录和 R2 清单，可能清退已无引用的队列项、下载、转码、上传并归档。配额暂停优先，强制核对不会提前解除暂停。只做检查时用上一节的 `--check`。
 
 ```bash
 ssh macmini 'bash -se' <<'REMOTE'
@@ -191,12 +199,30 @@ gameideavideo/
 - 同一共享文件系统内的原子重命名决定谁领到任务。超时回收后，旧进程无法再提交该次结果。NAS 客户端可能短暂显示旧状态，稍后再查，不要手动复制任务。
 - Mac mini 先核对已上传对象、同时预留主文件和封面所需容量，再逐个上传。中断后只补缺失的对象。完成归档后清除该任务。总量没有变化时也会检查远端完成的任务。
 - `paused: true` 表示队列暂停领取。检查容量和 A 类额度。正常情况下由 Mac mini 复查后自动解除，勿手动删除保护标志。
+- 已完成结果优先上传（P0），其次为新增帖（P1）、换媒体（P2）、到期重试（P3）和全量补漏或旧任务（P4）。新增和更新各自按新批次优先。同级同批先到先处理。等待满一小时的可领取任务优先，最早的先做。状态命令显示分组、优先级和等待秒数。切换发生在当前小轮结束后。
+
+### 增量发现与每日核对
+
+| Mac mini 定时器 | 入口和日志 | 状态和锁 |
+| --- | --- | --- |
+| `net.gameidea.media.discover` | `scripts/media-discover.mjs --once`，`discovery.log` | 写 `discovery.json`，占用 `discovery.lock.sqlite` |
+| `net.gameidea.media` | `scripts/media-sync.mjs --sync`，`sync.log` | 写 `state.json`，占用 `lock.sqlite` |
+
+两个 LaunchAgent 都在加载时运行，之后每 60 秒触发。扫描器从固定 Worker 域名按批次拉取，每页落盘，单次约 45 秒，单请求最多 10 秒。首次用最新批次号建立新代次。处理器首次成功核对后保存完整引用。后续仅清理同代次中处理器已经持久接收的变化。确认只表示处理器已接手，成品还需看 NAS 和上传结果。长转码、NAS 离线或配额暂停时扫描仍能继续。
+
+正常增量处理不翻目录，空闲或只等 N1 时不盘点 R2。北京时间每天 04:00 后首次运行做全量核对，离线多天只补一次。分页前后总数和更新时间必须一致，行数、帖子 ID 和 R2 清单也须完整。失败留待下轮重试。管理员手动增删改和历史遗漏通过这一步补齐。
 
 ### 定时任务和日志
 
+观察一期时，以两个定时器开始正常运行后的连续 168 小时为窗口。按 UTC 时间戳读取每行 JSON，汇报时换算为北京时间。扫描器的 `batches` 只包含有候选帖的批次，`delayMs` 从入库时间算到该页写盘成功。处理器按轮记录 `catalogPages`、`lists`、`listMs`、`puts`、`uploaded`、`failures` 和暂停状态。请求数包含失败的尝试，异常中断且未输出摘要的轮次需单独标明。节点的 `claimed.waitMs` 和 `completed.convertMs` 分别反映领取前等待和处理耗时。N1 的记录在 systemd 日志，按 `lane` 分组。时钟异常或没有样本时不记零。
+
+每天核实游标与确认、04:00 全量核对、队列最老等待、暂停和预算。周末汇总有效样本数、P50/P95、每百组上传的 R2 操作数及遗漏时段。先确认真实新增、N1 回传与每日核对均有成功样本，再根据瓶颈决定是否实施二期的清单缓存、轮询调优或分类重试。
+
 ```bash
-ssh macmini 'launchctl print "gui/$(id -u)/net.gameidea.media" | grep -E "state =|last exit code|run interval"'
-ssh macmini 'cd ~/.local/share/ke-wan-ji-media && tail -n 30 sync.log errors.log'
+ssh macmini 'for label in net.gameidea.media.discover net.gameidea.media; do
+  launchctl print "gui/$(id -u)/$label" | grep -E "state =|last exit code|run interval"
+done'
+ssh macmini 'cd ~/.local/share/ke-wan-ji-media && tail -n 30 discovery.log sync.log'
 ssh n1noble1 'systemctl list-timers --all gameidea-media.timer --no-pager'
 ssh n1noble1 'journalctl -u gameidea-media.service -n 30 --no-pager'
 ```
@@ -214,9 +240,10 @@ Mac mini 使用当前登录用户的 LaunchAgent，空闲时显示 `not running`
 
 ### 暂停、恢复和回退
 
-暂停所有处理机的定时器，等在途任务完成。停止定时器不会中断已启动的转码。再确认 Mac mini 空闲后卸载当前登录会话的任务。
+先停扫描器，暂停所有处理机的定时器，等在途转码和上传完成。停止 Linux 定时器不会中断已启动的转码。确认 Mac mini 处理器空闲后再执行最后一行，避免 `bootout` 中断运行中的任务。
 
 ```bash
+ssh macmini 'launchctl bootout "gui/$(id -u)/net.gameidea.media.discover"'
 ssh n1noble1 'systemctl stop gameidea-media.timer'
 ssh macmini 'launchctl bootout "gui/$(id -u)/net.gameidea.media"'
 ```
@@ -225,10 +252,13 @@ ssh macmini 'launchctl bootout "gui/$(id -u)/net.gameidea.media"'
 
 ```bash
 ssh n1noble1 'systemctl start gameidea-media.timer'
+ssh macmini 'launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/net.gameidea.media.discover.plist"'
 ssh macmini 'launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/net.gameidea.media.plist"'
 ```
 
-回退时先确认旧容量上限能容纳当前预留量。优先从正常版本恢复脚本、配置和测试，再按第 3 节发布。运行副本的备份位置见更新命令输出。保留最新 `state.json`、队列、归档及云端预算。回退到单机版前先停用每台 Linux 节点的定时器，确认在途任务已处理完毕。
+**重建基线**　游标超前时扫描器会重新请求最新批次号。损坏文件保存在原目录的 `*.corrupt-*`。代次不同或仅丢失处理状态时，处理器等待完整核对再确认。需要人工重建时，先按上方步骤停任务，在受限目录备份两份状态，仅移走 `discovery.json`，保留最新 `state.json`、重试和暂停标记。先恢复扫描器，确认新基线落盘后再恢复处理器和 N1。首次运行会实际全量核对和处理待办。
+
+**回退到单个 600 秒任务**　先确认旧容量上限能容纳当前预留量。停止任务并另存最新进度，从本次备份恢复两台机器相互兼容的脚本、配置和原定时器。移出新增扫描器的 plist，核对共享摘要后仅加载原 Mac mini 处理器并恢复 N1 定时器。保留当前 `state.json` 的 `ignored`、`retries`、`stopped`，不要用旧状态覆盖新进度。核实旧程序完成一次全量核对。禁止清空 NAS、删除归档或回写旧预算。只读接口可以保留。再次启用增量调度时重新建立基线。
 
 ## 5. 再接入一台处理机
 

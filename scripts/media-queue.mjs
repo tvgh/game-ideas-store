@@ -13,7 +13,10 @@ export const defaultRoot = process.platform === "darwin" ? pool.macRoot : pool.l
 export const jobDir = (root, item) => join(root, "queue", item.file.slice(3));
 const missing = error => { if (error.code !== "ENOENT") throw error; };
 const readJson = async path => JSON.parse(await readFile(path, "utf8"));
-export const readJob = dir => readJson(join(dir, "job.json"));
+export async function readJob(dir) {
+  const job = await readJson(join(dir, "job.json"));
+  return { ...job, ...schedule(job) };
+}
 export const readResult = dir => readJson(join(dir, "completed", "result.json"));
 const processing = /^processing-([0-9]+)-[\w.-]+$/;
 const validKey = /^(v-(?:\d{1,30}|tweet)-[\w-]{1,100}\.mp4|i-[\w-]{1,100}\.webp)$/;
@@ -39,7 +42,38 @@ export async function setPaused(root, paused) {
   else await rm(path, { force: true });
 }
 
-export async function enqueue(root, item, attempt = 0, probe = videoSourceSize) {
+function schedule({ batchId, priority } = {}) {
+  return {
+    batchId: Number.isSafeInteger(batchId) && batchId >= 0 ? batchId : 0,
+    priority: [1, 2, 3, 4].includes(priority) ? priority : 4,
+  };
+}
+
+// Both dispatch and claim sort once against a fixed timestamp. P0 is upload-only.
+export function jobOrder(now) {
+  return (a, b) => {
+    const byAge = a.queued - b.queued;
+    const byFile = a.file < b.file ? -1 : a.file > b.file ? 1 : 0;
+    if (now - Math.min(a.queued, b.queued) >= 3600_000) return byAge || byFile;
+    return a.priority - b.priority || (a.priority <= 2 && b.batchId - a.batchId) || byAge || byFile;
+  };
+}
+
+// Only the coordinator updates scheduling. Leave the claim directory, source,
+// enqueue time and attempt intact even if another node is racing to claim.
+export async function reschedule(dir, job, scheduling) {
+  const next = schedule(scheduling);
+  if (job.priority === 3 || (job.batchId === next.batchId && job.priority === next.priority)) return;
+  const tmp = join(dir, ".schedule-" + randomUUID());
+  try {
+    await writeFile(tmp, JSON.stringify({ ...job, ...next }));
+    await rename(tmp, join(dir, "job.json"));
+  } finally {
+    await rm(tmp, { force: true });
+  }
+}
+
+export async function enqueue(root, item, attempt = 0, probe = videoSourceSize, scheduling) {
   if (mediaKeys(item.url)?.file !== item.file) throw new Error("Invalid queue item");
   const dir = jobDir(root, item);
   if (await lstat(dir).catch(missing)) return false;
@@ -48,7 +82,8 @@ export async function enqueue(root, item, attempt = 0, probe = videoSourceSize) 
   const tmp = join(root, "queue", ".new-" + randomUUID());
   await mkdir(tmp);
   try {
-    await writeFile(join(tmp, "job.json"), JSON.stringify({ item, lane, size, policy, attempt, queued: Date.now() }));
+    const job = { item, lane, size, policy, attempt, queued: Date.now(), ...schedule(scheduling) };
+    await writeFile(join(tmp, "job.json"), JSON.stringify(job));
     await mkdir(join(tmp, "pending-" + lane, "v1"), { recursive: true });
     await rename(tmp, dir);
     return true;
@@ -136,12 +171,14 @@ async function processOne(file, dir, lane, id, convert) {
   const item = { ...keys, url: new URL(job.item.url).href };
   const work = await claim(dir, lane, id);
   if (!work) return;
+  const started = Date.now();
+  const waitMs = Number.isSafeInteger(job.queued) && job.queued <= started ? started - job.queued : null;
   const beat = setInterval(() => {
     const now = new Date();
     utimes(work, now, now).catch(e => console.warn("heartbeat", file, e.code));
   }, pool.heartbeatSeconds * 1000);
   try {
-    console.log("claimed", id, file, lane);
+    console.log(new Date(started).toISOString(), JSON.stringify({ stage: "claimed", lane, priority: job.priority, waitMs }));
     if (await realpath(join(work, "v1")) !== join(work, "v1")) throw new Error("Invalid work directory");
     const result = await convert(work, item, fetch, lane);
     if (result?.originalBytes) throw new Error("Source changed lanes");
@@ -152,11 +189,13 @@ async function processOne(file, dir, lane, id, convert) {
     await regularSize(work, item.preview);
     await writeFile(join(work, "result.json"), JSON.stringify({ id, lane, bytes, previewOnly, policy }));
     if (!await move(work, join(dir, "completed"))) throw new Error("Lost lease");
-    console.log("completed", id, file, bytes);
+    const elapsed = Date.now() - started;
+    console.log(new Date().toISOString(), JSON.stringify({ stage: "completed", lane, convertMs: elapsed < 0 ? null : elapsed }));
     return "completed";
   } catch (error) {
-    console.error("failed", id, file, error.message);
-    await writeFile(join(work, "error.json"), JSON.stringify({ id, time: Date.now(), error: error.message })).catch(missing);
+    const reason = /^(?:curl|ffmpeg|ffprobe|cwebp) \((?:timeout|\d+)\)/.exec(error.message)?.[0] ?? "conversion failed";
+    console.error("failed", id, file, reason);
+    await writeFile(join(work, "error.json"), JSON.stringify({ id, time: Date.now(), error: reason })).catch(missing);
     await move(work, join(dir, "failed"));
     return "failed";
   } finally {
@@ -164,23 +203,35 @@ async function processOne(file, dir, lane, id, convert) {
   }
 }
 
-export async function drain(root, id, allowed, concurrency, convert = prepare, only) {
+export async function drainRound(root, id, allowed, concurrency, convert = prepare, only) {
   if (!Number.isInteger(concurrency) || concurrency < 1 || !allowed.length || allowed.some(x => !lanes.includes(x))) {
     throw new Error("Invalid pool settings");
   }
-  const tasks = [...await scan(root)].filter(([key, { state }]) =>
-    (!only || only.has(key)) && state.startsWith("pending-") && allowed.includes(state.slice(8)));
   const count = { completed: 0, failed: 0 };
-  async function worker() {
-    while (tasks.length && count.failed < 10) {
-      if (await stat(join(root, "queue", ".paused")).catch(missing)) return;
-      const next = tasks.shift();
-      if (!next) return;
-      const [file, { dir, state }] = next;
-      const result = await processOne(file, dir, state.slice(8), id, convert);
-      if (result) count[result]++;
-    }
+  const paused = () => stat(join(root, "queue", ".paused")).catch(missing);
+  if (await paused()) return count;
+  const tasks = [];
+  for (const [file, { dir, state }] of await scan(root)) {
+    if ((only && !only.has(file)) || !state.startsWith("pending-") || !allowed.includes(state.slice(8))) continue;
+    const meta = await readJob(dir).catch(missing);
+    if (meta) tasks.push({ ...meta, file, dir, lane: state.slice(8) });
   }
-  await Promise.all(Array.from({ length: concurrency }, worker));
+  tasks.sort(jobOrder(Date.now()));
+  await Promise.all(tasks.slice(0, concurrency).map(async ({ file, dir, lane }) => {
+    if (await paused()) return;
+    const result = await processOne(file, dir, lane, id, convert);
+    if (result) count[result]++;
+  }));
+  return count;
+}
+
+export async function drain(root, id, allowed, concurrency, convert = prepare, only) {
+  const count = { completed: 0, failed: 0 };
+  while (count.failed < 10) {
+    const next = await drainRound(root, id, allowed, concurrency, convert, only);
+    if (!next.completed && !next.failed) break;
+    count.completed += next.completed;
+    count.failed += next.failed;
+  }
   return count;
 }

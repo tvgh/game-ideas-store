@@ -1,16 +1,41 @@
 import { auth, cleanupAuth, type AuthEnv } from "./auth.ts";
 import { importIdeas } from "./imports.ts";
+import { mediaChanges } from "./media-changes.ts";
 import { Invalid, listQuery, statsSQL } from "./catalog.ts";
 import { queryRelated } from "./related.ts";
 import { queryTrends } from "./trends.ts";
 
-type Env = AuthEnv & { SAVE_API_KEY: string };
+type Env = AuthEnv & { SAVE_API_KEY: string; MEDIA_CHANGES_TOKEN?: string };
 type Stats = { total: number; last_generated_at: string | null; last_updated: string | null };
 const json = (data: unknown, status = 200) =>
   Response.json(data, {
     status,
     headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
   });
+
+async function changes(request: Request, params: URLSearchParams, env: Env) {
+  if (request.method !== "GET") return json({ detail: "GET required" }, 405);
+  const token = env.MEDIA_CHANGES_TOKEN;
+  if (!token || token === env.SAVE_API_KEY) return json({ detail: "Media changes unavailable" }, 503);
+  const encoder = new TextEncoder();
+  const actual = encoder.encode(request.headers.get("Authorization") ?? "");
+  const expected = encoder.encode("Bearer " + token);
+  if (actual.length !== expected.length || !crypto.subtle.timingSafeEqual(actual, expected)) {
+    return json({ detail: "Unauthorized" }, 401);
+  }
+  const after = params.get("after");
+  if (params.size !== 1 || !after ||
+      (after !== "latest" && (!/^\d+$/.test(after) || !Number.isSafeInteger(Number(after))))) {
+    return json({ detail: "Invalid after" }, 400);
+  }
+  try {
+    const page = await mediaChanges(env.DB, after === "latest" ? after : Number(after));
+    return page ? json(page) : json({ detail: "Rebuild media baseline" }, 409);
+  } catch {
+    // Never log database exceptions containing batch data or a media URL.
+    return json({ detail: "Media changes unavailable" }, 503);
+  }
+}
 
 async function save(request: Request, env: Env) {
   if (!env.SAVE_API_KEY) return json({ detail: "Writes unavailable" }, 503);
@@ -105,6 +130,7 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     try {
       const url = new URL(request.url);
+      if (url.pathname === "/api/media/changes") return changes(request, url.searchParams, env);
       if (url.pathname.startsWith("/api/")) return auth(request, url, env);
       if (url.pathname === "/save") {
         return request.method === "POST" ? await save(request, env) : json({ detail: "POST required" }, 405);

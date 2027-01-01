@@ -133,3 +133,70 @@ test("large bitrate adapts to duration, reserves audio and overhead, and caps sh
   }
   assert.throws(() => largeRates(0,true));
 });
+
+test("both lanes rank an hour-old job first, then priority, newest batch, wait and file, with legacy defaults", async t => {
+  const root = await setup(t);
+  const now = Date.now();
+  const tasks = [
+    ["aa", 4, 0, 40], ["bb", 2, 200, 20], ["cc", 1, 8, 1], ["dd", 1, 9, 10],
+    ["ee", 1, 9, 15], ["ff", 1, 9, 15], ["gg", 3, 30, 50], ["hh", 4, 0, 3600],
+    ["ii", 4, 0, 4000], ["jj", 4, 0, 60],
+  ];
+  for (const [name, priority, batchId, age] of tasks) {
+    const [item] = uniqueMedia(["https://pbs.twimg.com/media/" + name + ".jpg"]);
+    await enqueue(root, item, 0, undefined, { priority, batchId });
+    const path = join(jobDir(root, item), "job.json");
+    const meta = JSON.parse(await readFile(path, "utf8"));
+    meta.queued = now - age * 1000;
+    if (name === "jj") { delete meta.batchId; delete meta.priority; }
+    await writeFile(path, JSON.stringify(meta));
+  }
+  const order = [];
+  await drain(root, "mini", ["images"], 1, async (work, item) => {
+    order.push(item.file.slice(5, 7));
+    await convert(work, item);
+  });
+  assert.deepEqual(order, ["ii", "hh", "ee", "ff", "dd", "cc", "bb", "gg", "jj", "aa"]);
+});
+
+test("a busy N1 sees a new higher priority task on its very next claim", async t => {
+  const root = await setup(t);
+  const [first, next, urgent] = uniqueMedia(["a", "b", "z"].map(name => "https://video.twimg.com/tweet_video/" + name + ".mp4"));
+  const add = (item, priority) => enqueue(root, item, 0, () => 100_000_000, { priority, batchId: 10 });
+  await add(first, 2);
+  await add(next, 4);
+  const order = [];
+  await drain(root, "n1", ["large"], 1, async (work, item) => {
+    order.push(item.file);
+    if (item.file === first.file) await add(urgent, 1);
+    await convert(work, item);
+  });
+  assert.deepEqual(order, [first.file, urgent.file, next.file]);
+});
+
+test("status shows lane, priority and wait without source query parameters", async t => {
+  const root = await setup(t);
+  const { execFileSync } = await import("node:child_process");
+  await enqueue(root, { ...video, url: video.url + "?private-value" }, 0, () => 100_000_000, { priority: 1, batchId: 3 });
+  const status = execFileSync(process.execPath, ["scripts/media-node.mjs", "--root", root, "--status"], { encoding: "utf8" });
+  assert.match(status, /large.*P1.*\d+s/);
+  assert.doesNotMatch(status, /https|private-value/);
+});
+
+test("node observations separate queue wait and conversion duration without URLs", async t => {
+  const root = await setup(t);
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  const messages = [];
+  t.mock.method(console, "log", (...args) => messages.push(args));
+  await enqueue(root, video, 0, () => 100_000_000);
+  now += 90000;
+  await drain(root, "n1", ["large"], 1, async (...args) => {
+    now += 5000;
+    await convert(...args);
+  });
+  const output = messages.flat().join(" ");
+  assert.match(output, /"waitMs":90000/);
+  assert.match(output, /"convertMs":5000/);
+  assert.ok(!output.includes("https"));
+});

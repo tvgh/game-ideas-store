@@ -101,3 +101,10 @@ test("catalog handles backfills, duplicate links and aborts on inconsistent pagi
   await assert.rejects(readCatalog(3, async () => pages[0]), /duplicate page/);
   await assert.rejects(readCatalog(3, async () => pages[1]), /incomplete/);
 });
+
+test("empty catalogs are valid and paged IDs stay exact decimal strings", async () => {
+  assert.deepEqual(await readCatalog(0, async () => ({ total: 0, ideas: [], next_cursor: null })), []);
+  for (const postid of [1, "x", "9".repeat(31)]) {
+    await assert.rejects(readCatalog(1, async () => ({ total: 1, ideas: [{ postid }], next_cursor: null })));
+  }
+});
