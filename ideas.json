@@ -1,6 +1,123 @@
 {
   "ideas": [
     {
+      "postid": 2138983831101472816,
+      "title": "霍格沃茨首次飞行：可骑扫帚或鹰马、室内探索并参加魁地奇比赛的浏览器游戏",
+      "who": "@diegocabezas01",
+      "llm": "用GPT-6.3 Astra将霍格沃茨重建为可玩的游戏，可飞扫帚或骑鹰马。",
+      "models": [
+        "GPT-6.3 Astra"
+      ],
+      "tools": [
+        "Three.js",
+        "WebGL 2",
+        "Blender"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "可进入大厅、图书馆和楼梯，参加7对7魁地奇比赛并抓住金飞贼。",
+      "hype_note": null,
+      "post_url": "https://x.com/diegocabezas01/status/2138983831101472816",
+      "play_url": "https://gptaiacademy.com/experiments/hogwarts-first-flight/",
+      "media_url": "https://video.twimg.com/amplify_video/2138888504645918720/vid/avc1/1920x1080/iPduGriQpyyw0_2q.mp4",
+      "repo_url": "https://github.com/diegocp01/hogwarts-game",
+      "posted_at": "2027-01-01T13:01:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-01T13:05:00Z"
+    },
+    {
+      "postid": 2138983600230174834,
+      "title": "地球上空420公里的超写实彩虹之路卡丁车竞速游戏",
+      "who": "@anstapnever",
+      "llm": "用Opus 5.6制作超写实彩虹之路，10小时工作，无游戏引擎纯代码，浏览器可玩",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "10小时无游戏引擎纯代码制作的超写实彩虹之路，位于地球上空420公里。",
+      "hype_note": "正文称无游戏引擎纯代码制作，标题中的AAA为夸大。",
+      "post_url": "https://x.com/anstapnever/status/2138983600230174834",
+      "play_url": "https://anstap-kart.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2138979627054026752/vid/avc1/1280x720/FW3FBUpJgVNjetJ-.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T13:00:05Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-01T13:05:00Z"
+    },
+    {
+      "postid": 2138983598300783015,
+      "title": "豆腐ロック：用放大器向害羞豆腐传递AYUKA的「ドゥ」的连锁拼图游戏",
+      "who": "@ItoIto11ItoIto",
+      "llm": "SEの私が Claude と作っている推しの曲のゲーム、第2弾はパズルです。題して「豆腐ロック」。",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "免费无注册的拼图游戏，向害羞的豆腐用放大器传递AYUKA的「ドゥ」。",
+      "hype_note": null,
+      "post_url": "https://x.com/ItoIto11ItoIto/status/2138983598300783015",
+      "play_url": "https://ayuka.pages.dev/game/tofu/?from=sns-x",
+      "media_url": "https://video.twimg.com/amplify_video/2138960836353986560/vid/avc1/1080x1920/QkHacbTCyO0deUQy.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T13:00:04Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-01T13:05:00Z"
+    },
+    {
+      "postid": 2138980075194466312,
+      "title": "青蛙过河：浏览器中的经典掌机过河游戏重制，十关后无尽模式",
+      "who": "@Vanderinaa",
+      "llm": "用Opus 5.6和three.js在浏览器中制作自己的青蛙过河游戏。",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "十个关卡后进入无尽模式的青蛙过河游戏，可在手机或电脑上玩。",
+      "hype_note": null,
+      "post_url": "https://x.com/Vanderinaa/status/2138980075194466312",
+      "play_url": "https://meshy.land/games/frog-crossing-jg6ivbhb7cbc?share_origin=agent-desktop&utm_medium=referral-program&utm_content=COJMSE&utm_source=meshy&share_type=games&utm_campaign=agent-desktop&utm_term=agent-desktop",
+      "media_url": "https://video.twimg.com/amplify_video/2138979482983927808/vid/avc1/1920x1080/T9TAVGwNC9V8NmhY.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T12:46:04Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-01T13:05:00Z"
+    },
+    {
+      "postid": 2138964173925331417,
+      "title": "血弹射击：生命即弹药的浏览器WASM射击游戏，16枪7关35基因",
+      "who": "@drxc000",
+      "llm": "用Opus 5.6在Blood语言中制作关于血的游戏，生命即弹药。",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "Blood",
+        "WASM"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "16支枪、7个关卡、35个基因的射击游戏，生命就是弹药，浏览器WASM运行。",
+      "hype_note": null,
+      "post_url": "https://x.com/drxc000/status/2138964173925331417",
+      "play_url": "https://bleedshot.com",
+      "media_url": "https://video.twimg.com/amplify_video/2138963865010593792/vid/avc1/1280x720/aZYiJ_gSSkCD6riE.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T11:42:53Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-01T13:05:00Z"
+    },
+    {
       "postid": 2138802969336508565,
       "title": "用ChatGPT、Claude和Muse制作的可玩新年贺卡：包含年贺电影、抽签和找Chapy迷你游戏",
       "who": "@GuchyWorks",
@@ -82021,7 +82138,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2026-12-31T17:10:00-08:00",
-  "last_updated": "2027-01-01T01:13:25.684034+00:00",
-  "total_count": 4356
+  "last_generated_at": "2027-01-01T13:05:00Z",
+  "last_updated": "2027-01-01T13:02:12.162164+00:00",
+  "total_count": 4361
 }
