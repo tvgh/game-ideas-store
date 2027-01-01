@@ -38,7 +38,22 @@ gh workflow run app-build.yml --ref main -f platform=ios
 gh workflow run app-build.yml --ref main -f platform=both
 ```
 
-以上命令依次为单独发布网站、单独热更新、临时打包 Android、iOS、双端。临时包由 [Mobile apps](.github/workflows/app-build.yml) 保留 14 天，默认构建双端。
+以上命令依次为单独发布网站、单独热更新、手动打包 Android、iOS、双端。手动打包默认构建双端，Actions 构件保留 14 天。**在 main 手动打包成功会更新公开下载**。仅需内部测试时，选择非 main 分支手动打包。
+
+## 首页安装包下载
+
+PC 网页首页的「下载 APP」面板在展开时才读取版本清单。安卓二维码和按钮使用同一个固定直链。以下三个地址由独立的标准存储桶 `ke-wan-ji-downloads` 和 Cloudflare CDN 直接提供，均不经过业务 Worker。
+
+| 对象 | 用途 | CDN 缓存 |
+| --- | --- | --- |
+| [android/latest.apk](https://download.gameidea.net/android/latest.apk) | 调试签名 APK | 300 秒 |
+| [ios/latest.ipa](https://download.gameidea.net/ios/latest.ipa) | 未签名 IPA | 300 秒 |
+| [latest.json](https://download.gameidea.net/latest.json) | 各平台版本、工作流运行序号、提交、发布时间、字节数和 SHA-256 | 60 秒 |
+
+- [Mobile apps](.github/workflows/app-build.yml) 在 main 手动构建成功或正式原生标签归档成功后运行 `downloads`。双端都成功才发布双端包。单平台仅替换对应文件。网站和热更新流程不发布安装包。手动构建显示工作流编号，正式标签显示发布版本号，原生版本号仍按项目配置。
+- [发布脚本](scripts/publish-downloads.mjs) 在同一队列中读取 R2 源站清单，按各平台的工作流运行序号跳过旧任务。先验证所有目标安装包，再上传并回读比对，最后写清单。若上传中断，在原运行重试失败的下载发布任务即可。各地缓存独立过期，清单和文件短时间内可能不同步。历史正式包保留在 GitHub Releases。
+- 仓库 Secret `DOWNLOADS_R2_TOKEN` 为仅允许读写下载桶对象的 R2 用户 API 令牌，账号沿用 `CLOUDFLARE_ACCOUNT_ID`。与私有热更新桶及其凭据隔离。下载桶只放上述公开文件，绑定 `download.gameidea.net`，CORS 允许任意来源匿名 GET、HEAD。站点缓存规则仅匹配该域名的三个路径，允许缓存并遵循源站的 `s-maxage`，浏览器遵循 `max-age=0`。
+- 验收时用 GET 请求清单和两个安装包，核对下载响应的 `Content-Disposition`、文件大小和 SHA-256。连续 GET 验证 CDN 命中，单独的 HEAD 请求可能显示 DYNAMIC。
 
 ## 按标签正式发布
 
@@ -54,11 +69,11 @@ gh workflow run app-build.yml --ref main -f platform=both
 | `app-v1.2.0` | 同时构建 Android 和 iOS | APK、IPA、模拟器 ZIP、热更新 ZIP 和签名清单 |
 | `v1.2.0` | 保留原有双端发布入口，行为与 `app-v1.2.0` 相同 | 同上 |
 
-网站和热更新标签会写入生产环境。原生标签只打包和归档，双端包中附带的热更新文件不会上传 R2。标签不会改写原生版本号，也不会触发苹果签名或商店上架。
+网站和热更新标签会写入生产环境。原生标签打包归档后会更新首页下载，双端包中附带的热更新文件不会上传 R2。标签不会改写原生版本号，也不会触发苹果签名或商店上架。
 
 ### 示例与验收
 
-以下示例从远端 `main` 创建一个仅 Android 的正式版本。执行前将 `tag` 换成目标范围和未使用的版本号，核对提交后再推送。日常临时打包继续使用上面的手动命令。
+以下示例从远端 `main` 创建一个仅 Android 的正式版本。执行前将 `tag` 换成目标范围和未使用的版本号，核对提交后再推送。手动打包时注意区分公开下载和内部测试分支。
 
 ```bash
 git fetch origin main --tags

@@ -21,6 +21,7 @@ import type { Idea } from "../lib/ideas";
 import { fetchTrends, type TrendDays, type TrendKind } from "../lib/trends";
 import { recordSearchClick } from "../lib/game-link";
 import { FilterBar, hasFilters, SelectedFilters } from "./filters";
+import { AppDownload } from "./app-download";
 import { HeaderCover } from "./header-cover";
 import { IdeaCard, IdeaDetail } from "./idea";
 import { MobileUpdate } from "./mobile-update";
@@ -292,7 +293,8 @@ export function Gallery({ authResult }: { authResult: ReturnType<typeof readAuth
           ) : (
             <a href="/" className={logoClass}>{logo}</a>
           )}
-          <div className="flex items-center gap-2">
+          <div className="relative flex items-center gap-2">
+            {import.meta.env.MODE !== "mobile" && !isTrends && !game && <AppDownload />}
             <button
               type="button"
               onClick={load}

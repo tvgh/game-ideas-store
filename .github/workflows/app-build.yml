@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       platform:
-        description: 临时打包平台
+        description: 打包平台（main 构建成功后会更新公开下载）
         type: choice
         options: [both, android, ios]
         default: both
@@ -79,3 +79,37 @@ jobs:
       actions: read
       contents: write
     uses: ./.github/workflows/archive-release.yml
+
+  downloads:
+    needs: [build, release]
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'push' && github.ref_type == 'tag' && needs.release.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    # Read, merge and write the shared manifest in one queue, including single-platform builds.
+    concurrency:
+      group: mobile-downloads
+      queue: max
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: gameidea-*-${{ github.sha }}
+          path: packages
+          merge-multiple: true
+      - name: Publish verified installers and version info to the public download bucket
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DOWNLOADS_R2_TOKEN: ${{ secrets.DOWNLOADS_R2_TOKEN }}
+          DOWNLOAD_PLATFORM: ${{ inputs.platform }}
+        run: node scripts/publish-downloads.mjs
