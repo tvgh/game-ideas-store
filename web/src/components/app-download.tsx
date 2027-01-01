@@ -102,7 +102,7 @@ export function AppDownload() {
       <button
         ref={button}
         type="button"
-        className="key key-square bg-accent"
+        className="key key-square"
         aria-label="下载 APP"
         title="下载 APP"
         aria-expanded={!!open}
