@@ -1,6 +1,215 @@
 {
   "ideas": [
     {
+      "postid": 2139166995723469113,
+      "title": "无重力F1赛车：爬摩天楼、倒立与穿越传送门的浏览器竞速游戏",
+      "who": "@allachaithanya",
+      "llm": "I gave Claude Opus 5.6 the prompt and instructions. It built an entire racing game. Code generated every car, cloud, and engine sound. No 3D models. No textures. Just code and AI",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "纯代码生成汽车、云和引擎声，无3D模型无贴图，支持2圈、3个AI对手、4种相机模式",
+      "hype_note": null,
+      "post_url": "https://x.com/allachaithanya/status/2139166995723469113",
+      "play_url": "https://formula-x-gravity.pages.dev/",
+      "media_url": "https://video.twimg.com/amplify_video/2139166475554361344/vid/avc1/1920x1080/b7OFk7rcbw84ODyh.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-02T01:08:50Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139166599286550900,
+      "title": "Tokyo Night Racer：每次随机轨道、天际线、天气与音乐的浏览器竞速游戏",
+      "who": "@RuHRabin",
+      "llm": "Built with Claude Opus 5.6",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "每次运行生成新轨道、天际线、天气、对手和音乐，支持手机或桌面浏览器游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/RuHRabin/status/2139166599286550900",
+      "play_url": "https://tokyo-night-racer.vercel.app",
+      "media_url": "https://video.twimg.com/amplify_video/2136700411788795904/vid/avc1/1280x720/4O11RGunvnuEv6NU.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-02T01:07:15Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139155557198286941,
+      "title": "记者侧视角的囲み取材游戏：用Claude AI制作的免费浏览器游戏",
+      "who": "@karina_kazama",
+      "llm": "囲み取材を、記者の側から遊ぶゲームをClaude AIで作りました。",
+      "models": [],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "从记者角度游玩囲み取材场景，免费浏览器即玩",
+      "hype_note": null,
+      "post_url": "https://x.com/karina_kazama/status/2139155557198286941",
+      "play_url": "https://claude.ai/artifact/QsL3aDi1xJEPrRLbhSNRPg",
+      "media_url": "https://video.twimg.com/amplify_video/2139155523073437696/vid/avc1/1080x1440/FIG10Mxj6P8U0qkv.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-02T00:23:23Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139151734794485931,
+      "title": "Pure Brutalism：受Speedball 2启发的3D竞技场体育浏览器游戏",
+      "who": "@HeadFake99",
+      "llm": "Claude Opus 5.6 writes most of the code. I design, play and decide: AI can't tell if a tackle feels good.",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "作者负责设计与手感判断，AI写大部分代码，浏览器桌面或手机均可游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/HeadFake99/status/2139151734794485931",
+      "play_url": "https://marcolefrancois.github.io/pure-brutalism/",
+      "media_url": "https://marcolefrancois.github.io/pure-brutalism/",
+      "repo_url": "https://github.com/MarcoLefrancois/pure-brutalism",
+      "posted_at": "2027-01-02T00:08:11Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139146067773894885,
+      "title": "100只企鹅对抗1个雪人：纯代码HTML文件的浏览器围攻游戏",
+      "who": "@0vVane",
+      "llm": "one html file. no game engine. every penguin, every window, every snowflake is code. made by claude opus 5.6 with three.js, no downloaded models or sounds",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "单HTML文件纯代码，无引擎无下载模型音效，静止会被企鹅包围",
+      "hype_note": null,
+      "post_url": "https://x.com/0vVane/status/2139146067773894885",
+      "play_url": "https://claude.ai/artifact/ANm6ueWifvDJnENxa4qNE3",
+      "media_url": "https://video.twimg.com/amplify_video/2139145968972926976/vid/avc1/1080x1350/zJRmQkZbhXRb23PH.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T23:45:40Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139098335109894631,
+      "title": "1600英尺纽约市高空秋千：用Opus 5.6制作的浏览器刺激游戏",
+      "who": "@ektelligence",
+      "llm": "i built a 1,600 ft swing in New York city with opus 5.6",
+      "models": [
+        "opus 5.6"
+      ],
+      "tools": [],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "在纽约市搭建1600英尺高空秋千，挑战屏住呼吸",
+      "hype_note": null,
+      "post_url": "https://x.com/ektelligence/status/2139098335109894631",
+      "play_url": "https://highwire-1600.vercel.app/",
+      "media_url": "https://video.twimg.com/amplify_video/2138556737590624256/vid/avc1/1920x1080/FE-cxrrJPVyCBXIG.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T20:36:00Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139096478178013545,
+      "title": "Land the Rocket：13秒燃料降落14层火箭到移动船上的真实物理浏览器游戏",
+      "who": "@tomreilly_ai",
+      "llm": "Real physics, built with Opus 5.6, all code.",
+      "models": [
+        "Opus 5.6"
+      ],
+      "tools": [
+        "WebGL 2"
+      ],
+      "platform": "browser",
+      "source_lang": "en",
+      "evidence": "playable",
+      "highlight": "实时物理模拟240次/秒，无法悬停，支持夜航与风暴模式，纯代码生成",
+      "hype_note": null,
+      "post_url": "https://x.com/tomreilly_ai/status/2139096478178013545",
+      "play_url": "https://tomreilly.dev/land-the-rocket/",
+      "media_url": "https://video.twimg.com/ext_tw_video/2139096434741743616/pu/vid/avc1/1920x1080/3muY7m6-upPL7xD8.mp4?tag=14",
+      "repo_url": "https://github.com/thom-reilly/opus-demos/tree/main/land-the-rocket",
+      "posted_at": "2027-01-01T20:28:37Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139012926749249687,
+      "title": "Sheep Rally：AI团队用GPT-6 Luna Max与Astra制作的羊主题3D牧场竞速浏览器游戏",
+      "who": "@hAru_mAki_ch",
+      "llm": "ThreebotでAIにチーム編成から任せて、3Dゲームの開発からGitHub公開まで走り切ってみた。GPT-6 Luna Max, GPT-6.3 Astra Low",
+      "models": [
+        "GPT-6 Luna Max",
+        "GPT-6.3 Astra Low"
+      ],
+      "tools": [
+        "Threebot",
+        "T3 Code",
+        "Codex"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "9人AI团队分工完成622米3D牧场赛道、6台羊车、5个AI对手，支持手机PC双语",
+      "hype_note": null,
+      "post_url": "https://x.com/hAru_mAki_ch/status/2139012926749249687",
+      "play_url": "https://sunwood-ai-labs.github.io/sheep-rally/?lang=ja",
+      "media_url": "https://video.twimg.com/amplify_video/2139012860831526912/vid/avc1/1080x1920/c-weWqF_Ex6pKpEp.mp4",
+      "repo_url": "https://github.com/Sunwood-ai-labs/sheep-rally",
+      "posted_at": "2027-01-01T14:56:37Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
+      "postid": 2139004673965330526,
+      "title": "Abyss Current：Claude Opus 5.6与Three.js制作的潜水艇3D海底浏览器游戏",
+      "who": "@mypaceotoko2021",
+      "llm": "Claude Opus 5.6 × Three.jsで、潜水艦3Dゲームを作ってしまった。コードだけで、サンゴ礁からクジラの回遊、発光クラゲ、深海の怪物まで。",
+      "models": [
+        "Claude Opus 5.6"
+      ],
+      "tools": [
+        "Three.js"
+      ],
+      "platform": "browser",
+      "source_lang": "ja",
+      "evidence": "playable",
+      "highlight": "纯代码生成珊瑚礁、鲸鱼回游、发光水母与深海怪物，浏览器直接游玩",
+      "hype_note": null,
+      "post_url": "https://x.com/mypaceotoko2021/status/2139004673965330526",
+      "play_url": "https://abyss-current.pages.dev",
+      "media_url": "https://video.twimg.com/amplify_video/2139004576401592320/vid/avc1/720x1266/hF0EbRuc_vjwHSbL.mp4",
+      "repo_url": null,
+      "posted_at": "2027-01-01T14:23:49Z",
+      "_window": "过去约16小时",
+      "_generated_at": "2027-01-02T01:11:00Z"
+    },
+    {
       "postid": 2138983831101472816,
       "title": "霍格沃茨首次飞行：可骑扫帚或鹰马、室内探索并参加魁地奇比赛的浏览器游戏",
       "who": "@diegocabezas01",
@@ -82138,7 +82347,7 @@
       "_generated_at": "2026-12-28T00:35:11Z"
     }
   ],
-  "last_generated_at": "2027-01-01T13:05:00Z",
-  "last_updated": "2027-01-01T13:02:12.162164+00:00",
-  "total_count": 4361
+  "last_generated_at": "2027-01-02T01:11:00Z",
+  "last_updated": "2027-01-02T01:13:36.875433+00:00",
+  "total_count": 4370
 }
